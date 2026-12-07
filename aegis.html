@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>05 Aegis &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">05 &middot; Research portfolio</p>
+  <h1>Aegis</h1>
+  <p class="ptag">A closed-form cooling law, then a second solver built only so it could disagree.</p>
+  <span class="pstate ">Manuscript</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To let a wafer-scale processor run at full power along its whole length, instead of being capped by coolant that has already warmed on the way.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="aegis">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">05</div>
+      <div>
+        <h2><span class="vh">05 </span>Aegis</h2>
+        <p class="psub">A closed-form cooling law, checked three ways</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Coolant crossing a hot surface warms as it goes, so the far end of a processor is cooled by warmer
+      fluid than the near end. I derived a closed form for how to grade power along that surface, then spent
+      longer checking it than deriving it.</p>
+    </div>
+
+    <p class="steps-title">Three checks</p>
+    <ol class="steps">
+      <li class="ok"><span class="h">Manufactured solution</span>Pushed through the same solver over seven meshes, with the error halving as the cell halves.<span class="v" style="margin-top:10px">order 1.000</span></li>
+      <li class="ok"><span class="h">Physical gain</span>Converging and settling below the one-dimensional closed form, with the shortfall reported as a conduction correction and not rounded away.</li>
+      <li class="ok"><span class="h">Registered hypotheses</span>Four registered before the sweep ran.<span class="v" style="margin-top:10px">2 of 4 rejected</span></li>
+    </ol>
+
+    <figure class="reveal">
+      <img src="img/fig_aegis_conv.jpg" width="1600" height="800" loading="lazy" alt="Two panels: error against mesh spacing on log axes for a manufactured solution, and the grading gain against mesh with the closed-form value marked">
+      <figcaption>Error against mesh spacing on a manufactured solution, and the grading gain as the
+      mesh is refined. Every value is produced by running the repository&rsquo;s own grid-convergence
+      code for this figure instead of being read out of a saved log, because an earlier version of
+      this work differenced two printed six-figure values and drew a conclusion from the rounding.
+      Observed order 1.000 against a claimed 1.000; at the finest mesh the solver sits 0.63&nbsp;percent
+      below the closed form. <a class="full" href="img/fig_aegis_conv.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p><span class="lab">Four claims registered before the sweep was run.</span> Two were rejected,
+    and both rejections are in the manuscript.</p>
+
+    <p><span class="lab">H1, rejected.</span> Lateral extent was predicted to change the ceiling. The
+    healing length is 3.65&nbsp;mm against a 29&nbsp;mm reticle edge, so the ceiling is local and the
+    extent does not reach it.</p>
+
+    <p><span class="lab">H2, supported.</span> The wafer term sits on the coolant side. The coolant
+    share is 1.0&nbsp;percent at reticle scale and 36.4&nbsp;percent at wafer scale, on the same stack
+    and the same flow.</p>
+
+    <p><span class="lab">H3, supported.</span> Memory binds before cooling does, at
+    35.6&nbsp;W&nbsp;per&nbsp;cm&sup2; memory-limited against about 79 from the cooling.</p>
+
+    <p><span class="lab">H4, rejected in its strong form.</span> Bonding was predicted to outrank
+    cooling improvement. Flow outranks bonding, 38&nbsp;percent against 15&nbsp;percent at wafer
+    scale.</p>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 114 commits in version control. The design and reading came first, before any code existed.</p>
+
+  <figure class="reveal">
+    <img src="img/plate_fig_aegis.jpg" alt="Wafer thermal design, an engineering sheet from the Aegis work" loading="lazy">
+    <figcaption><b>Wafer thermal design.</b> Thermal theory.</figcaption>
+  </figure>
+
+  <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="at.html">&larr; 04 AirTouch</a><span class="sp"></span><a href="felt.html">06 FELT &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

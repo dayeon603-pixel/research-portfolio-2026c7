@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>10 Landauer &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">10 &middot; Research portfolio</p>
+  <h1>Landauer</h1>
+  <p class="ptag">Two defensible ways to count the energy of one request, ranking the same hardware opposite.</p>
+  <span class="pstate ">Provisional being prepared</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To make every energy claim about model inference falsifiable, so a joule figure can be checked by the person it is quoted to.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="land">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">10</div>
+      <div>
+        <h2><span class="vh">10 </span>Landauer</h2>
+        <p class="psub">Two honest ways to count the energy of one request, ranked opposite</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Nobody can currently answer how many joules one inference request cost. Providers meter at the
+      rack, serving frameworks report tokens per second, and papers report joules per token at a batch size
+      of one, which is the single regime production never runs in. Every efficiency claim in the field is
+      therefore unfalsifiable, which is the real problem.</p>
+      <p><span class="lab">The result.</span> Two defensible ways of attributing energy to a request can
+      rank the same two configurations in opposite orders. The paper proves the exact condition under which
+      that happens, and then measures it on hardware. The GPU board that drew 4.65&nbsp;percent more energy
+      per request, in 8 of 8 sessions, is reported as using 4.25&nbsp;percent less.</p>
+      
+  <figure class="reveal">
+    <img src="img/fig_land_inversion.jpg" width="1700" height="705" loading="lazy" alt="Two bar charts of the per-session energy difference between board 1 and board 0: positive on total energy drawn in all eight sessions, and negative per request once idle draw is excluded">
+    <figcaption>Board 1 against board 0 over eight sessions, six repetitions each. Every value is
+    read from <code>board_followups.json</code> when the figure is drawn. Pooled across all eight
+    sessions the gap is +4.65&nbsp;percent on total energy and &minus;4.25&nbsp;percent per request:
+    the board that drew more is reported as using less.</figcaption>
+  </figure>
+
+  <p><span class="lab">Why both halves are needed.</span> The proof covers the general case. I measured it on real boards because otherwise this stays algebra. The work also defines the ten-field
+      disclosure record a joule figure needs before it means anything, because a number without that record
+      cannot be checked by the person it is quoted to.</p>
+    </div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on through 2026, 168 commits in version control.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_land_traces.jpg" alt="Two measured power traces for the same request, one including idle draw and one excluding it" loading="lazy">
+    <figcaption>The two traces the argument rests on: the same request, measured once with idle draw
+    counted and once with it excluded. Both are defensible. They do not agree about which board is
+    cheaper.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/fig_land_resolution.jpg" alt="Counter resolution across the boards measured, showing the effective sampling rate of the energy counters" loading="lazy">
+    <figcaption>Counter resolution across the boards. A joule figure means nothing without knowing how
+    finely the meter underneath it can actually sample.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/fig_land_residency.jpg" alt="Residency, the share of wall-clock time the device spends in each power state during a request" loading="lazy">
+    <figcaption>Residency: how much of a request's wall-clock time the device actually spends working.
+    This is the quantity the two conventions disagree about how to charge for.</figcaption>
+  </figure>
+
+  <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="temp.html">&larr; 09 Calibration</a><span class="sp"></span><a href="elder.html">11 Elder-safety city agent &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

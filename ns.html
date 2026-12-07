@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>02 NeuroSwarm &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">02 &middot; Research portfolio</p>
+  <h1>NeuroSwarm</h1>
+  <p class="ptag">A swarm agreeing on a shape with no central controller, instructed by muscle signals.</p>
+  <span class="pstate ">Simulation only</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A swarm that agrees on a goal with no central controller, taking its instruction from the muscle signals of the person directing it.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="ns">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">02</div>
+      <div>
+        <h2><span class="vh">02 </span>NeuroSwarm</h2>
+        <p class="psub">Deciding what a hand is doing from eight muscle channels</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A swarm of small robots has to agree on a goal without a central controller. I asked a narrower
+      version first: how well can eight surface channels on a forearm decide what the hand is doing, and
+      how does that decision hold when it is passed around a group.</p>
+      <p><span class="lab">Measured.</span> A decode accuracy of 0.862 on held-out data, and thirty of
+      thirty simulated coordination loops closing on the intended goal.</p>
+    </div>
+
+    <figure class="reveal">
+      <span class="chip no ftag">Simulation</span>
+      <div class="frame"><img src="img/ns_reconfigure.jpg" width="1400" height="701" loading="lazy" alt="Two simulated hexagonal swarms side by side. Left, labelled shared (ASSEMBLE), shape-match 1.00, all tiles filled. Right, labelled shuffled control, shape-match 0.40, several target tiles left empty"></div>
+      <figcaption>The swarm given the shared command fills the target shape (shape-match 1.00, left). The
+      same swarm given shuffled commands as a control fills part of it (0.40, right). Simulator output.
+      <a class="full" href="img/ns_reconfigure.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure>
+      <span class="chip no ftag">Simulation</span>
+      <div class="frame"><img src="img/ns_motion.jpg" width="1800" height="448" loading="lazy" alt="Five rendered frames of one module moving by a flywheel-driven edge flip: rest, flywheel spins up, brake and momentum kick, tipping over edge, landed in the next cell"></div>
+      <figcaption>How one module moves, from the renders: rest, flywheel spins up, brake, tipping over an
+      edge, landed in the next cell. No wheels and nothing on the ground.
+      <a class="full" href="img/ns_motion.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="grid3" style="margin-top:32px">
+      <figure>
+        <span class="chip no ftag">Render, design target</span>
+        <div class="frame" style="padding:0;overflow:hidden"><img src="img/ns_goal_open.jpg" width="640" height="837" loading="lazy" alt="Render of a hand-shaped assembly of many small modules, fingers open, the shape the swarm is meant to form"></div>
+      </figure>
+      <figure>
+        <span class="chip no ftag">Render, design target</span>
+        <div class="frame" style="padding:0;overflow:hidden"><img src="img/ns_goal_fist.jpg" width="640" height="837" loading="lazy" alt="Render of the same modular assembly closed into a fist"></div>
+      </figure>
+      <figure>
+        <figcaption style="margin-top:34px">The shapes the swarm is designed to take, open hand and
+        fist. These are renders of the target, and no module of this kind exists.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="dense">
+      <div class="frame" tabindex="0" role="region" aria-label="NeuroSwarm decode figure, scrolls sideways on small screens"><img src="img/fig_ns_closeup.jpg" width="2000" height="900" loading="lazy" alt="The electromyography decode and the simulated coordination loop"></div>
+      <span class="hint">Scroll the figure sideways to read it &rarr;</span>
+      <figcaption>The decode and the simulated coordination loop. Everything here is simulation and public
+      data. No hardware exists.
+      <a class="full" href="img/fig_ns_closeup.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="absent"><span class="k">What exists</span>Every figure in this section is simulation, public
+    data or a render of the design.</div>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 673 commits in version control. The design and reading came first, before any code existed.</p>
+
+  <figure class="reveal">
+    <img src="img/plate_ns_shape.jpg" alt="Shuffled-command control, an engineering sheet from the NeuroSwarm work" loading="lazy">
+    <figcaption><b>Shuffled-command control.</b> Negative control.</figcaption>
+  </figure>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="nv.html">&larr; 01 NeuroVoice</a><span class="sp"></span><a href="hg.html">03 HarvestGuard &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

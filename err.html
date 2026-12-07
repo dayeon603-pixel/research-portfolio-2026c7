@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>13 Errata &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">13 &middot; Research portfolio</p>
+  <h1>Errata</h1>
+  <p class="ptag">Whether a trial can decide anything at all, checked before it is run.</p>
+  <span class="pstate conf">Confidential, counts only</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A screening engine that decides which rare-disease trials can settle anything at all, before money and patients are committed to one that cannot.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="err">
+  <figure class="reveal">
+    <img src="img/dev_errata.jpg" alt="The Errata summary on a laptop: one card per question, each with its chart and the numbers behind it" loading="lazy">
+    <figcaption>One card per question, each carrying its own chart and the numbers behind it. The banner on the screen says the studies are sample data and that no customer uses it.</figcaption>
+  </figure>
+
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">13</div>
+      <div>
+        <h2><span class="vh">13 </span>Errata</h2>
+        <p class="psub">Whether a rare-disease trial can decide anything</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A rare disease has too few patients for an ordinary trial, so a design either borrows strength from
+      somewhere or it decides nothing. I built a tool that sizes six trial designs using only inputs whose
+      provenance is measured, registered or certified, and that refuses to return a number when the data
+      cannot support one, naming the missing input instead of guessing it.</p>
+    </div>
+
+    <p class="steps-title">Counts</p>
+    <div class="bars" role="img" aria-label="Twenty screening cycles across eleven disease areas examined 6,406 studies, of which 84 survived sizing">
+      <div class="bar"><span class="t">Studies examined</span><span class="track"><span class="fill" style="display:block;width:100%"></span><span class="val">6,406</span></span></div>
+      <div class="bar"><span class="t">Survived sizing</span><span class="track"><span class="fill acc" style="display:block;width:1.31%"></span><span class="val out" style="left:16px">84</span></span></div>
+    </div>
+    <div class="col">
+      <p style="margin-top:14px">Twenty screening cycles across eleven disease areas examined
+      6,406&nbsp;studies, of which 84 survived sizing. None has been shown to work, which is itself the result.</p>
+      <p><span class="lab">The correction worth reporting.</span> A within-patient design was sized far
+      smaller than the paired test supports, because the sizing rested on a normal approximation. Simulating
+      the test properly, with four samples per patient, the design needs 13. The right comparison is 230
+      against 13. I found this in my own
+      prior work and the correction is in the record.</p>
+    </div>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/sw_errata_check.jpg" alt="The Errata trial-design checker, step 4 of 5, showing power at the assumed standard deviation against power at the measured standard deviation" loading="lazy">
+    <figcaption><b>Confidential &middot; shared for review.</b> The checker running on public data. At the
+    assumed standard deviation of 3.00 years, 37 per arm reaches power 0.81 and reads Powered. At the
+    measured standard deviation the same design reads 0.21 and needs 210 per arm. The banner on the
+    screen states that this is a demo on public data with no customer data in it.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_errata_certificate.jpg" alt="A signed Certificate of Assay Measurement Noise showing assay standard deviation, confidence interval, replicate pairs and an intraclass correlation" loading="lazy">
+    <figcaption><b>Confidential &middot; shared for review.</b> A certificate of assay measurement noise,
+    ERR-2026-0005. Assay standard deviation 1.943 years, 95 percent CI 1.576 to 2.535, from 36 replicate
+    pairs, with ICC(A,1) of 0.945 and a signature that verifies. Built on the public Horvath 2013 data
+    and the public GSE55763 accession, so no patient data appears anywhere in it.</figcaption>
+  </figure>
+
+  <p class="tl"><b>The record.</b> Worked on through 2026, 496 commits in version control.</p>
+
+  <figure class="reveal">
+    <img src="img/sw_errata_trialrisk.jpg" alt="The trial risk screen showing registered trials with power at the assumed noise and at the measured noise" loading="lazy">
+    <figcaption><b>Confidential &middot; shared for review.</b> Trial risk across registered trials:
+    power at the assumed noise against power at each trial's own measured noise. Labelled public data
+    on the screen.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_errata_qc.jpg" alt="A laboratory quality-control chart with warning and failure bands and rule violations marked" loading="lazy">
+    <figcaption><b>Confidential &middot; shared for review.</b> The lab check: a quality-control chart
+    with its warning and failure bands and the rule violations marked. The method follows standard
+    precision and QC design concepts.</figcaption>
+  </figure>
+
+
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="olyak.html">&larr; 12 올약 (Olyak)</a><span class="sp"></span><a href="caravan.html">14 Caravan &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

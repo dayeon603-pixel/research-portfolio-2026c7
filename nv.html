@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>01 NeuroVoice &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">01 &middot; Research portfolio</p>
+  <h1>NeuroVoice</h1>
+  <p class="ptag">Reading open-vocabulary words off surface electrodes on the face, on a bill of materials under $160.</p>
+  <span class="pstate ">In progress</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A $150 non-invasive device that lets someone who has lost speech talk in open vocabulary, where commercial units cost $5,000 to $20,000 and implants reach almost nobody.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="nv">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">01</div>
+      <div>
+        <h2><span class="vh">01 </span>NeuroVoice</h2>
+        <p class="psub">Reading words off facial muscle signals</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Commercial communication devices for people who have lost speech cost $5,000 to $20,000 and
+      support one to three languages. Implanted interfaces work and are available to almost nobody. The
+      question is whether eight cheap electrodes on the face carry enough information to read open
+      vocabulary text.</p>
+      <p><span class="lab">The result that mattered.</span> For months the answer looked like no. A
+      phoneme-route model floored at a word error rate of 0.947. Two interventions that should have worked
+      did not: a larger decoder made it worse at 0.802, and adding an auxiliary phoneme-unit task moved
+      0.634 to 0.6335, which is nothing. Two fixes on the model side doing nothing pointed back at the features going in. Replacing the frontend with forty time-domain features cut the error
+      from 0.634 to 0.407, a 36&nbsp;percent relative reduction, and raised unit accuracy from 0.37 to 0.444.</p>
+    </div>
+
+    <p class="steps-title">How the bottleneck was found &middot; word error rate, lower is better</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Phoneme route</span><span class="v">0.947</span>The model floored here.<span class="chip no r">Floor</span></li>
+      <li class="fail"><span class="h">Larger decoder</span><span class="v">0.802</span>Predicted to help. It made it worse.<span class="chip no r">Did not work</span></li>
+      <li class="fail"><span class="h">Auxiliary phoneme-unit task</span><span class="v">0.634 &rarr; 0.6335</span>Predicted to help. It moved nothing.<span class="chip no r">Did not work</span></li>
+      <li class="ok"><span class="h">Forty time-domain features</span><span class="v">0.634 &rarr; 0.407</span>The frontend was the bottleneck. Unit accuracy 0.37 to 0.444, best validation epoch of fifty.<span class="chip done r">Worked</span></li>
+    </ol>
+
+    <figure class="reveal">
+      <img src="img/nv_ladder.jpg" width="1700" height="651" loading="lazy" alt="Horizontal bar chart of word error rate across seven training runs, with the two interventions that did not move it and the frontend change that did">
+      <figcaption>Each bar is a separate training run evaluated on the same held-out speakers, with
+      every value read from the results files in the repository when the figure is drawn. The bottom
+      bar is the ceiling: what the same decoder scores when it is handed clean audio in place of
+      muscle signals, which is how far the frontend still has to travel.
+      <a class="full" href="img/nv_ladder.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <img src="img/fig_nv_frontend.jpg" width="1400" height="1339" loading="lazy" alt="A four-panel figure: eight band-passed muscle-signal channels over one utterance, one channel enlarged with its low-frequency part and rectified residual drawn separately, and two grey feature maps of eight rows and forty rows on the same frame grid">
+      <figcaption>One recorded silent-speech utterance, eight surface channels at 1&nbsp;kHz over
+      3.3&nbsp;seconds, saying &ldquo;I began to explain my view of our position.&rdquo; Panel c is the
+      frontend the floored runs were fed, one log-RMS value per channel. Panel d is the frontend that
+      replaced it, five time-domain features per channel on the same 100-frames-a-second grid. Each
+      row of the two maps is standardised over the utterance, so the grey carries pattern instead of
+      amplitude. Both are computed at draw time by <code>src/data/frame_features.py</code> over a
+      recording read from the corpus. What shows that one of them decodes better is the word error
+      rates on held-out speakers, in the figure above.</figcaption>
+    </figure>
+
+    <div class="absent"><span class="k">Honest status</span>What has been shown is that eight surface
+    electrodes carry enough information to read open-vocabulary text at a word error rate of 0.407, on
+    a public corpus of recordings made by other researchers. That is a decoding result on a bench. The
+    step from there to something a person who has lost speech could use is a different project, with
+    its own hardware validation, its own clinical supervision and its own approvals, and none of that
+    has started.</div>
+  </div>
+
+  <h3 class="shead">The hardware</h3>
+  <p>Non-invasive surface electromyography at 1&nbsp;kHz, against commercial communication devices
+  at $5,000 to $20,000. Every electrode is a surface Ag/AgCl pad on facial or neck skin. Nothing is
+  percutaneous and nothing is implanted. The eight-channel bill of materials itemises to $154.36, and
+  the current design is a sixteen-channel daisy chain at $231.96, taken to sixteen because the channel
+  count is the next thing the word error rate turns on.</p>
+
+  <p><span class="lab">The sixteen-channel design.</span> Two ADS1299 front ends in a daisy chain, with
+  the first device holding the bias drive and the rest slaved to it. The channel map, the frame
+  geometry and the master and slave roles are derived from the device count instead of being written
+  out, so the same firmware covers 32 channels: the N-device suite runs at four devices and confirms a
+  108-byte frame with the channels mapped device-major.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_nv_board.jpg" width="1700" height="845" loading="lazy" alt="A three-quarter view render of the sixteen-channel main board with six leader lines naming the two front-end chips, the radio module, the anti-alias network, the electrode connectors and the USB-C port">
+    <figcaption>The sixteen-channel main board as designed. This is a CAD render, built by a script
+    from the dimensions in <code>hardware/bom/bom_16ch.md</code> and the part datasheets, so every
+    body on it is the size of the part it stands for and the leader lines are projected through the
+    same camera that made the image. <b>No board has been fabricated.</b> What exists is the design,
+    the $231.96 bill of materials and the firmware, which is verified in software against measured
+    expectations and against recorded signals played through the on-device path.
+    <a class="full" href="img/fig_nv_board.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">The frontend now runs on the device.</span> The board streamed five Hudgins
+  features per channel while the decoder needs the forty time-domain features, and the forty cannot be
+  rebuilt from the five. The fix went in on both sides: a device-side implementation checked against
+  the Python <code>framed_td5</code> sample by sample, a feature-set identifier in the packet header so
+  a receiver knows which frontend it is reading, and a matching path on the phone side.</p>
+
+  <p><span class="lab">The v1 design was scrapped after an audit of my own.</span> The first board
+  fed instrumentation amplifiers into the microcontroller's internal 12-bit converter. Facial sEMG
+  sits at 10 to 500 microvolts, and that converter's noise floor and nonlinearity eat the range it
+  needs. There was no driven-ground circuit, so mains interference dominated; no lead-off detection,
+  so an electrode falling off went unnoticed at runtime; and the channels were multiplexed instead of
+  sampled together, which puts a phase error between channels that no amount of software can remove.
+  The replacement uses a dedicated 24-bit biopotential front end with simultaneous sampling, a driven
+  ground and lead-off detection.</p>
+
+  <p><span class="lab">The firmware is mine and it is in C.</span> The repository holds the
+  front-end driver, the daisy-chain driver for the 16-channel extension, the on-device signal
+  processing and the hardware-in-the-loop tests that run without a board attached.</p>
+
+<pre class="code"><span class="c">// NeuroVoice/hardware/firmware/, the files that drive the front end</span>
+ads1299.h              <span class="c">// register map and channel configuration</span>
+ads1299_daisy.c        <span class="c">// daisy-chained front ends, 16 channels</span>
+emg_dsp.c              <span class="c">// filtering and feature extraction on device</span>
+neurovoice_emg_main.c  <span class="c">// acquisition loop</span>
+hil_daisy.c            <span class="c">// hardware in the loop, runs with no board attached</span>
+test_ads1299.c         <span class="c">// front-end driver tests</span>
+test_emg_main_td5.c    <span class="c">// the 40-feature time-domain frontend, tested</span>
+</pre>
+
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 211 commits in version control. The design and reading came first, before any code existed.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="index.html#work">&larr; All work</a><span class="sp"></span><a href="ns.html">02 NeuroSwarm &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

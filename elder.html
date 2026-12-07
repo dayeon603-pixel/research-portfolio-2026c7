@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>11 Elder-safety city agent &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">11 &middot; Research portfolio</p>
+  <h1>Elder-safety city agent</h1>
+  <p class="ptag">Reading a city's own open data for the places older residents are most at risk, and drafting the action for a human to approve.</p>
+  <span class="pstate">Finalist, model only</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p>To find where a city's existing infrastructure fails its older residents, from data the city already publishes, and to hand a person a drafted action instead of a dashboard.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj">
+  <p><span class="lab">Credit.</span> This one was built with a team and I was a developer on it,
+  Every other project in this portfolio is sole-authored. The
+  analysis and the figures below are the parts I worked on.</p>
+
+  <p>A city already publishes most of what it would need to find its own blind spots: where the
+  shade is, where the crossings are, where the defibrillators are and when they are reachable. Nobody
+  reads it that way, because reading it that way is nobody's job. This agent does the reading and
+  drafts the action, and a person decides.</p>
+
+  <p><span class="lab">Where it got to.</span> Finalist at the 8th Korea Code Fair. Nothing beyond
+  that is recorded, so nothing beyond that is claimed.</p>
+
+  <p><span class="lab">A note on the screens.</span> The application ships in Korean, because the
+  people who would use it are Korean civil servants. Every screen below is the running application
+  with its interface text swapped to English for this portfolio, so the numbers, charts, layout and
+  wording are the application's own. The banner each screen carries is the application's own too:
+  these runs are served from stored snapshots of the experiment output in
+  <code>experiments/silver/out</code> and <code>experiments/aed/out</code>, Seoul only, instead of a
+  live backend.</p>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_map.jpg" alt="An application screen showing a pale map of Seoul covered in small blue dots, with large black discs marking casualty hotspots that fall inside a proposed zone and red rings marking hotspots that fall outside every zone" loading="lazy">
+    <figcaption>Seoul, scored on the 2024 test fold. The small blue dots are the 733 sites the agent
+    proposes inside the city, the black discs are the older-pedestrian casualty hotspots of 2024 that
+    land within 300 m of one, and the red rings are the hotspots nothing covers. Fifty-one of sixty.
+    The reader can switch the map to score the same hotspots against the zones registered today.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_zones.jpg" alt="An application screen headed with a proposal to redraw the zones, showing 15 percent against 89 percent with confidence intervals, above a panel of five coverage bars for five different selection rules" loading="lazy">
+    <figcaption>The same 3,918 sites, chosen five different ways, each scored on the share of next
+    year's casualties falling within 300 m. The agent reaches 89 percent where the zones registered
+    today reach 15. Read the fourth bar before the last one: ranking sites by past casualty count and
+    nothing else reaches 93 percent, which beats the agent.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_notes.jpg" alt="The application's own method and limits panel, open, with three headed notes on the difference from ranking by past casualties, the candidate pool, and how the result is scored" loading="lazy">
+    <figcaption>The application states that against itself, in its own method panel, with the
+    interval: 92.6 percent for the past-casualty rule against 89.1 for the agent, a difference of 3.5
+    percentage points with a 95 percent interval of &minus;4.9 to &minus;2.1. It also reports where
+    the two part company. On hotspots with no past record to rank by, both fall to 21 to 24
+    percent.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_aed.jpg" alt="An application screen reporting that 18 percent of cardiac arrests happen at night while only 49 percent of defibrillators are unlocked then, with an hour-by-hour chart of arrests against the share unlocked" loading="lazy">
+    <figcaption>The defibrillator screen states the gap it is built on, that 18 percent of arrests
+    happen at night while 49 percent of units are unlocked then, and charts it hour by hour: bars for
+    public-place arrests, a line for the share unlocked, a grey band for the night. The two curves
+    cross in the wrong direction at about 18:00.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_cand.jpg" alt="Two application panels side by side, a list of ten Seoul districts ranked by the share of defibrillators unlocked at night, and a table of five named sites proposed for round-the-clock opening with addresses, current hours and an effect score" loading="lazy">
+    <figcaption>The drafted action. On the left the ten districts where the smallest share is unlocked
+    at night, with the screen saying in its own words that the order between them is statistically
+    unstable and so carries no numbers. On the right the named sites, with their addresses and current
+    opening hours, that would do the most good if they opened around the clock. The first candidate
+    has no hours published at all.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_act.jpg" alt="An application screen listing three numbered actions for the day, each with its reason, a why link, and adopt, hold and reject buttons that are greyed out" loading="lazy">
+    <figcaption>The hand-off. Three actions in priority order, each carrying its reason underneath it
+    and a link that opens the sources behind it. Adopt, hold and reject belong to the officer, and the
+    grey text beside them says the record endpoint does not exist on the server yet, so nothing is
+    being stored.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_elder_chan.jpg" alt="An application screen of action channels carrying a drafted emergency text message with a character count, and three further channels reporting that they have no data to work from" loading="lazy">
+    <figcaption>What the agent would send, if a person released it. The emergency text is drafted
+    against the 157-character limit, in two registers, and the badge in the corner reads recommendation
+    draft, not sent. Three of the four channels report that they have no data to work from, which is
+    what those three report. The character counts are counts of the Korean original.</figcaption>
+  </figure>
+
+  <p><span class="lab">From the screens to the numbers.</span> Everything above is the Seoul analysis,
+  scored across the whole city on the 2024 test fold. Everything below is a separate analysis of
+  Seongnam over a longer window, with a smaller sample and a harder test, so the two sets of figures
+  are not the same measurement and are not comparable. The Seongnam numbers are the ones worth
+  arguing about, because that is where the method is pushed until it breaks.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_elder_coverage.jpg" width="1500" height="935" loading="lazy" alt="A bar chart with two groups. For older pedestrians registered zones cover 27.4 percent against 68.3 percent for sites chosen from past casualties. For children the order reverses, 69.3 percent against 34.1 percent.">
+    <figcaption>Both rules pick the same number of sites, and each test year is scored on a rolling
+    origin, using only hotspot rows from before that year. The second group is the one worth looking
+    at. Read from <code>SEONGNAM_REVALIDATION.md</code> when the figure is drawn.</figcaption>
+  </figure>
+
+  <p><span class="lab">Older-pedestrian hotspots, Seongnam, 2013 to 2024.</span> Taking the top
+  twenty-two sites, the officially registered protection zones cover <b>132 of 482</b> incidents,
+  27.4 percent. A rule that simply returns last period's hotspots covers <b>329 of 482</b>, 68.3
+  percent, a difference of <b>+40.9 percentage points with a 95 percent interval of +28 to +57</b>,
+  by paired bootstrap over the test years. With a two-year gap imposed the comparison holds at 25.8
+  percent against 64.2 percent. This measures how well each rule captures past incident locations,
+  and it is not a safety outcome. Each test year is scored using only hotspot data from before it.</p>
+
+  <p><span class="lab">Night access to defibrillators.</span> Across 1,051 units at 735 distinct
+  sites, with night taken as the hours 22:00 to 06:00 and reach taken as a two-minute walk, 144 m at
+  1.2 m/s, residents aged 65 and over are covered in <b>14.9 percent</b> of night states. Converting
+  eleven units, one percent of them, to twenty-four-hour opening raises that to <b>17.4 percent</b>
+  when the eleven are chosen greedily and 15.1 percent when they are chosen at random. Opening every
+  unit around the clock would reach 21.1 percent, which is the ceiling.</p>
+
+  <p>Two things have to be said about that. These are model estimates: the walking network and the
+  opening hours come from published data, and none of it is an outcome measurement. And the greedy
+  picks are optimised on the same demand they are then scored against, so the gap between 17.4 and
+  the random 15.1 is an upper bound on what reordering the opening hours would really buy.</p>
+
+  <p><span class="lab">Where the model loses.</span> On children's protection zones the existing
+  programme beats it outright, <b>61 of 88 casualties against 30 of 88</b>, 69.3 percent against
+  34.1 percent. That result is kept here
+  because leaving it out would misrepresent what the method can do.</p>
+
+  <p><span class="lab">A number that has to be qualified.</span> The public repository headlines a
+  heat-exposure improvement from 49.1 to 59.8 percent. That variant uses same-day observed
+  temperature, which is lookahead and not available at decision time. The forecast-free variant gives
+  <b>35.7 to 47.7 percent</b>, nationally. For Seongnam specifically the gain is +0.8 percentage
+  points with an interval from 0.0 to +2.7, so the national figure is the one quoted.</p>
+  <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> The working repository is not under version control, and the public mirror carries 3 commits. The test suite passes 908 and skips 1.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="land.html">&larr; 10 Landauer</a><span class="sp"></span><a href="olyak.html">12 올약 (Olyak) &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

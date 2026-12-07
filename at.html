@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>04 AirTouch &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">04 &middot; Research portfolio</p>
+  <h1>AirTouch</h1>
+  <p class="ptag">Sight and touch derived from one field, so they are registered by construction.</p>
+  <span class="pstate ">Provisional being prepared</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A screen a hand can touch in mid-air, with what is seen and what is felt registered by construction and never drifting apart.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="at">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">04</div>
+      <div>
+        <h2><span class="vh">04 </span>AirTouch</h2>
+        <p class="psub">One field governing both what you see and what you feel</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Mid-air haptics and the image a user looks at are normally two systems that have to be aligned
+      against each other, and they drift. I asked whether both can be derived from one scalar field, so that
+      what is seen and what is felt are registered by construction instead of by calibration.</p>
+    </div>
+
+    <figure class="reveal">
+      <span class="chip no ftag">Design values, calculated</span>
+      <img src="img/fig_at_sim.jpg" width="1500" height="1815" loading="lazy" alt="Four panels: the 24-transducer array in plan and section, the transducer and driver specification with the drive chain, an acoustic pressure map through the focal plane, and the pressure profiles through the focus">
+      <figcaption>The array in plan and section, the drive chain down to part numbers, the acoustic
+      pressure field through the focal plane and the profiles through it. The acoustics are
+      recomputed from <code>atsi.haptic.field</code> when the figure is drawn, so the focal pressure
+      and the 65&nbsp;mm axial and 11.3&nbsp;mm lateral widths are the model's own output instead of
+      transcribed numbers. These are design values, and the figure labels them as such.
+      Target bill of materials $540 to $1,250. This is research infrastructure and not a medical
+      device. <a class="full" href="img/fig_at_sim.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <img src="img/fig_at_mount.jpg" width="1600" height="1070" loading="lazy" alt="A drawing sheet of the printed transducer mount: an isometric view looking into the spherical cap with its 24 element pockets, a section with every element normal drawn to the common focus, a dimension table and a title block">
+      <figcaption>The printed mount, which is what makes the array confocal: every element sits in a
+      pocket whose axis passes through one point 150&nbsp;mm above the dish. The isometric, the
+      section, the element positions and every dimension on this sheet are computed from
+      <code>atsi.haptic.array_geometry</code> when the figure is drawn. The part is a 3D print, and
+      the 140 unit tests behind the geometry pass.</figcaption>
+    </figure>
+
+    <div class="absent"><span class="k">What exists</span><b>What exists is the design and the acoustic
+    model</b>: the mount geometry, the drive chain down to part numbers, and the field recomputed from the
+    project's own code. The provisional specification is drafted and in preparation.</div>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 147 commits in version control. The design and reading came first, before any code existed.</p>
+
+  <h3 class="shead">The patent drawings</h3>
+  <p>Five drawings prepared to Korean patent-office format, black line art, with every part numbered
+  to match the specification. The specification is drafted and <b>in preparation</b>. Nothing here is
+  granted or issued.</p>
+
+  <figure class="reveal">
+    <img src="img/patent_at_1.jpg" alt="Patent drawing 1 of 5 for the mid-air interface: black line art with numbered parts, drawn to Korean patent-office format" loading="lazy">
+    <figcaption><b>Drawing 1 of 5.</b> The device as a whole. The array, the drive chain, the control path and the working volume above the surface, numbered to the specification.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/patent_at_2.jpg" alt="Patent drawing 2 of 5 for the mid-air interface: black line art with numbered parts, drawn to Korean patent-office format" loading="lazy">
+    <figcaption><b>Drawing 2 of 5.</b> The representative drawing. The element layout and the geometry that puts the focus where the hand will be.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/patent_at_3.jpg" alt="Patent drawing 3 of 5 for the mid-air interface: black line art with numbered parts, drawn to Korean patent-office format" loading="lazy">
+    <figcaption><b>Drawing 3 of 5.</b> The field in section, showing how the trap is formed above the array.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/patent_at_4.jpg" alt="Patent drawing 4 of 5 for the mid-air interface: black line art with numbered parts, drawn to Korean patent-office format" loading="lazy">
+    <figcaption><b>Drawing 4 of 5.</b> The drive and control path, element by element.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/patent_at_5.jpg" alt="Patent drawing 5 of 5 for the mid-air interface: black line art with numbered parts, drawn to Korean patent-office format" loading="lazy">
+    <figcaption><b>Drawing 5 of 5.</b> The rendering step: how one scalar field is turned into both what is shown and what is felt.</figcaption>
+  </figure>
+
+  <h3 class="shead">Metahaptics, the same field put to a second use</h3>
+  <p>If one scalar field can carry both what a surface shows and what a hand feels, the same
+  mathematics should be able to give a running computation a shape. Metahaptics asks whether a bead
+  held in an acoustic trap can be driven fast enough that its path persists as something the hand
+  meets in mid-air.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_mh_scene.jpg" alt="A rendered scene of the mid-air display with a hand reaching into the working volume" loading="lazy">
+    <figcaption>A render of the working volume with a hand in it. A render, not a photograph. The
+    speed the display demands is 12.57&nbsp;m/s for a 200&nbsp;mm ring at ten revolutions per second,
+    where the best reported figures in the literature are 3.75 and 4&nbsp;m/s. Closing that gap is the problem.</figcaption>
+  </figure>
+
+  <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review. The specification is in preparation.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="hg.html">&larr; 03 HarvestGuard</a><span class="sp"></span><a href="aegis.html">05 Aegis &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>14 Caravan &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">14 &middot; Research portfolio</p>
+  <h1>Caravan</h1>
+  <p class="ptag">Classify the goods, stack the live duty, score the supplier, and sign the result before the order ships.</p>
+  <span class="pstate">Engine running, sample data</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p>To give an importer one signed, broker-checkable decision before a purchase order ships, instead of a classification nobody can audit afterwards.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj">
+  <p>An importer has to decide what a good is before they can know what it costs. The classification
+  drives the duty, the duty drives the landed cost, and the supplier drives the exposure. Those four
+  decisions are normally made in four places by four people, and none of them leaves a record the
+  next person can check.</p>
+
+  <figure class="reveal">
+    <img src="img/dev_caravan.jpg" alt="The Caravan screening view shown on a laptop" loading="lazy">
+    <figcaption>The screening view as it is actually used.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_caravan_screen.jpg" alt="A new screening in progress: product, destination, quantity and target landed cost, with the classified code, duty and record laid out on one line and three suppliers ranked beneath" loading="lazy">
+    <figcaption>One screening. The product goes in, and the classified code, the duty and the record
+    come out on a single line, with the suppliers ranked underneath on landed cost instead of unit
+    price. The footer carries the app's own labels: data as of 2026-06-29, engine deterministic,
+    runs in this browser, not legal advice.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_caravan_decisions.jpg" alt="A decisions register of four sample records, each with a route, an HS code, a confidence level and a winning supplier, with one record opened to show its route, content and verification tabs" loading="lazy">
+    <figcaption>The decision register, with one record open. Every decision keeps its route, its
+    content and its verification in one place: Ed25519 signing, a SHA-256 chain, and a count of how
+    many of the four went to manual review. Here three of four did, which is the number that matters
+    more than the accuracy figure.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_caravan_coverage.jpg" alt="A coverage table listing products with their HS codes, tier, confidence and duty, alongside counts of engine-tested lanes, sourced lanes and broker-validated lanes" loading="lazy">
+    <figcaption>Coverage, which is the page that admits what is missing. It counts engine-tested
+    lanes against sourced lanes, and it holds a separate column for broker-validated lanes. That
+    column reads zero.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/sw_caravan_batch.jpg" alt="A batch screening of seven line items, each with quantity, lanes and a flag count, with totals for line items, flags caught and estimated duty savings" loading="lazy">
+    <figcaption>A whole sourcing book screened at once, seven line items with the flags each one
+    raises. The same engine runs each line, so a buyer gets one answer per row and not one answer per
+    meeting.</figcaption>
+  </figure>
+
+  <p><span class="lab">What was measured.</span> The classifier was evaluated offline on 200 held-out
+  CROSS rulings, trained on 18,253. Across the full set it reaches 55.5 percent top-one at six digits
+  and 50.0 percent at ten. That number is inflated, because 130 of the 200 have a near-duplicate in
+  training, and the evaluation script says so itself.</p>
+
+  <p><span class="lab">The honest split.</span> On the 70 products with no training neighbour at or
+  above 0.95 cosine similarity, top-one falls to <b>28.6 percent</b> at six digits and
+  <b>22.9 percent</b> at ten, with top-five at 54.3 and 45.7. The majority-class baseline is zero.
+  That novel-product figure is the one worth quoting, and it is the one that says how much work is
+  left.</p>
+
+  <p><span class="lab">Where it stands.</span> The engine runs on sample data and the reranker's
+  own contribution is reported as part of the whole pipeline's output
+  instead of the reranker's. The provisional specification is drafted and nothing here is granted
+  or issued.</p>
+  <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> Worked on through 2026, 147 commits in version control across all branches.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="err.html">&larr; 13 Errata</a><span class="sp"></span><a href="signet.html">15 Signet &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

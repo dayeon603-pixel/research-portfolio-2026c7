@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>06 FELT &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">06 &middot; Research portfolio</p>
+  <h1>FELT</h1>
+  <p class="ptag">A refreshable tactile display under $500, so a blind student reads a graph by hand.</p>
+  <span class="pstate ">8x8 prototype, still being built</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A refreshable tactile display under $500, so a blind student reads a graph with her hands instead of being told what it says.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="felt">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">06</div>
+      <div>
+        <h2><span class="vh">06 </span>FELT</h2>
+        <p class="psub">A refreshable tactile display for blind students</p>
+      </div>
+    </div>
+
+    <div class="absent" style="margin-top:0"><span class="k">What exists, exactly</span><b>What exists is an 8 by 8 mechanical prototype,
+    assembled and measured by hand.</b> The 32 by 32 display and the drive electronics are the next
+    stage.</div>
+
+    <div class="col" style="margin-top:30px">
+      <p>A refreshable tactile display lets a blind student read a graph instead of being told what it says.
+      The commercial ones cost $5,000 to $12,000. I designed one around a magnetic latch, so a pin holds its
+      height with the power off, and then I built it.</p>
+    </div>
+
+    <p class="steps-title">What building it caught &middot; two assumptions every simulation had passed</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Magnet thickness</span>The drawing assumed 1.5&nbsp;mm. The magnets that arrived were 2.0&nbsp;mm.<span class="chip done r">Collar gained a pocket</span></li>
+      <li class="fail"><span class="h">Solenoid body</span>The datasheet drew a round envelope 12.4&nbsp;mm across. The body is square, 11 by 12&nbsp;mm, and a 16&nbsp;mm diagonal does not pass through that.<span class="chip done r">Redrawn, reprinted</span></li>
+      <li class="fail"><span class="h">Nothing to latch to</span>The magnet had nothing ferrous to latch against.<span class="chip done r">Steel washers added</span></li>
+      <li class="ok"><span class="h">Result</span>Both parts redrawn and reprinted, and all 64 solenoids now seat. The washers are what make the zero-power hold real.</li>
+    </ol>
+
+    <figure class="reveal">
+      <span class="chip part ftag">Photograph of the built pilot</span>
+      <img src="img/fig_felt_build.jpg" width="1600" height="882" loading="lazy" alt="Two photographs of the assembled 8 by 8 pilot: the enclosure with top plate, guide plate and 64 printed pins, and the same unit from above with 16 pins raised on a diagonal">
+      <figcaption>The pilot as built, photographed 9&nbsp;August&nbsp;2026. Mechanical assembly only:
+      the drive electronics are not integrated and the raised pins in the second photograph were
+      placed by hand. <b>No pin has been moved by a solenoid.</b>
+      <a class="full" href="img/fig_felt_build.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p><span class="lab">The part disagreed with the drawing, three times.</span> The 8 by 8 pilot is
+    the one piece of hardware in this portfolio that exists as an object, and assembling it caught
+    three assumptions no simulation had.</p>
+
+    <p><span class="lab">Magnet thickness.</span> The drawing assumed 1.5&nbsp;mm. The magnets that
+    arrived were 3&nbsp;mm across and 2.0&nbsp;mm thick. A pocket 3.3&nbsp;mm across and 2.2&nbsp;mm
+    deep was cut into the pin collar so the magnet drops in and self-aligns, then reprinted and
+    checked.</p>
+
+    <p><span class="lab">Solenoid envelope.</span> The datasheet drew a round body. The LY-0420S that
+    arrived has a square body, 11 by 12&nbsp;mm, whose diagonal is about 16&nbsp;mm and will not enter
+    a 12.4&nbsp;mm round hole. The grid hole was redrawn square at 11.5 by 12.5&nbsp;mm and the mesh
+    regenerated. All 64 solenoids now seat.</p>
+
+    <p><span class="lab">Nothing to latch onto.</span> Plate and pins are both plastic, so the magnet
+    on each pin had no ferrous part to hold against. Thin steel washers were set at the latch
+    positions, and the pin now holds its place with the solenoid off, which is the premise the whole
+    design rests on.</p>
+
+    <p><span class="lab">The one measured quantity.</span> Everything else on this page is designed or
+    simulated. The grid pitch was measured on the object itself: 13.00&nbsp;mm against a tolerance of
+    13&nbsp;&plusmn;&nbsp;0.15&nbsp;mm.</p>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 25 commits in version control. The design and reading came first, before any code existed.</p>
+
+  <figure class="reveal">
+    <img src="img/plate_felt_a.jpg" alt="Pin mask from a distance field, an engineering sheet from the FELT work" loading="lazy">
+    <figcaption><b>Pin mask from a distance field.</b> Tactile display.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/cad_felt_exploded.jpg" alt="Exploded isometric render of the tactile display: top plate with pin holes, 64 pins with magnet collars, lower guide plate, solenoid bank and enclosure" loading="lazy">
+    <figcaption>The assembly, exploded. Top plate, 64 pins each carrying a magnet collar, the lower
+    guide plate with its steel latch washers, the solenoid bank and the enclosure.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/cad_felt_cell.jpg" alt="Section render of a single pin cell showing the pin, its magnet collar, the latch washer and the solenoid beneath" loading="lazy">
+    <figcaption>One cell in section. The magnet pocket is 3.3&nbsp;mm across and 2.2&nbsp;mm deep, One cell in section. The magnet pocket is 3.3 mm across and 2.2 mm deep.</figcaption>
+  </figure>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="aegis.html">&larr; 05 Aegis</a><span class="sp"></span><a href="mm.html">07 MetaMirage &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

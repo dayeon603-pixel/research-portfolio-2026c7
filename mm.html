@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>07 MetaMirage &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">07 &middot; Research portfolio</p>
+  <h1>MetaMirage</h1>
+  <p class="ptag">The better a model answers, the worse it notices it is about to be wrong.</p>
+  <span class="pstate ">Submitted, code public</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To measure whether a model knows when it is wrong, which is the property that matters once its output reaches a person.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="mm">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">07</div>
+      <div>
+        <h2><span class="vh">07 </span>MetaMirage</h2>
+        <p class="psub">Whether a model notices it is about to be wrong</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A model that is accurate and a model that knows when it is wrong are two different things, and the
+      second is what matters when the output reaches a person. I built fifty matched task pairs, each one a
+      clean item and a near-identical item with a planted flaw, and scored seven frontier models on whether
+      they caught the flaw.</p>
+    </div>
+
+    <ol class="steps">
+      <li><span class="h">Build the pairs</span>Fifty pairs, each a clean item and a near-identical item with a planted flaw.</li>
+      <li><span class="h">Score the models</span>Seven frontier models, scored on whether they caught the flaw.</li>
+      <li class="ok"><span class="h">The sign flips</span><span class="v">r = &minus;0.84</span>95&nbsp;percent CI [&minus;0.98, &minus;0.24], p&nbsp;=&nbsp;0.018, on n&nbsp;=&nbsp;7.</li>
+    </ol>
+
+    <div class="col"><p style="margin-top:22px"><span class="lab">Found.</span> The models that answered the clean items best were
+    the worst at noticing the planted flaw.</p></div>
+
+    <figure class="reveal">
+      <img src="img/fig_mm_signflip.jpg" width="1800" height="675" loading="lazy" alt="Three panels: trap detection against accuracy with a fitted line and confidence band, per-model intervals, and a forest plot of correlations by task family">
+      <figcaption>Trap detection against clean accuracy with a fitted line and confidence band,
+      per-model intervals, and a forest plot by task family. Drawn from
+      <code>v3_analysis.json</code>. <a class="full" href="img/fig_mm_signflip.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p><span class="lab">How wide the interval really is.</span> With seven models the interval is
+    wide, and its upper bound of &minus;0.24 is not far from zero, so the sign is stable and the
+    effect size is uncertain. The direction also differs by task family, with confidence reversal
+    going the other way, and the per-family correlations rest on rates over 6 to 9 items. The bars in
+    the figure are 95&nbsp;percent intervals of the trap-detection rate, from a stratified Beta
+    posterior over 17, 9 and 6 items. Accuracy has no per-item data, so it carries no interval.</p>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on through 2026, 139 commits in version control.</p>
+
+  <figure class="reveal">
+    <img src="img/plate_mm_generations.jpg" alt="Trap detection across generations, an engineering sheet from the MetaMirage work" loading="lazy">
+    <figcaption><b>Trap detection across generations.</b> Metacognition.</figcaption>
+  </figure>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="felt.html">&larr; 06 FELT</a><span class="sp"></span><a href="pim.html">08 Korean PIM &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>12 올약 (Olyak) &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">12 &middot; Research portfolio</p>
+  <h1>올약 (Olyak)</h1>
+  <p class="ptag">One place for an older person's medicines from every hospital they attend, checked together instead of separately.</p>
+  <span class="pstate">Demo built, no deployment</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p>To show a family the combined risk across prescriptions from several hospitals, which no clinician in the chain currently sees, and to do it without diagnosing or prescribing anything.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj">
+  <p>An older patient in Korea collects prescriptions from several hospitals. Internal medicine
+  writes for blood pressure, orthopaedics for pain and muscle relaxation, a local clinic for sleep.
+  Each doctor and each pharmacist sees only their own prescription. The national drug-utilisation
+  check catches some combinations at the dispensing counter, but it is built for clinicians, and the
+  person swallowing the tablets has never seen the combined picture.</p>
+
+  <p><span class="lab">The gap in what already exists.</span> The national multi-medication programme
+  covers people taking ten or more drugs, which leaves those on five to nine outside it; it works by
+  pharmacist home visit; and it has no digital tool for the patient or the family.</p>
+
+  <p><span class="lab">The screens.</span> These are the working demo, captured by driving it with a
+  browser through its own guest route and its own example medicines, so nothing on them was entered by
+  hand for the picture. They are in Korean because the people who would use it are Korean.</p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/sw_olyak_signin.jpg" alt="The application sign-in screen in Korean, with a guest option labelled demo only and a note that no personal data is collected" loading="lazy">
+      <figcaption>Sign-in. The guest route is labelled demo only and states that no personal
+      information is collected, stored or used. The footer says the service provides reference
+      information and does not diagnose or prescribe.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/sw_olyak_home.jpg" alt="The entry screen in Korean, offering a prescription-envelope photo, a pill photo, or a direct drug-name search, above three medicines already entered" loading="lazy">
+      <figcaption>Where medicines go in. Three routes: a photograph of the prescription envelope, a
+      photograph of a loose tablet, or a search by name. The text under the search box says a family
+      member or the pharmacy can enter them instead, so the older person does not have to remember
+      any drug name.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/sw_olyak_meds.jpg" alt="The medication list screen in Korean, showing five current drugs with the source of each tagged and three flagged for attention" loading="lazy">
+      <figcaption>The list, with five drugs in it and three flagged. Each row carries where that drug
+      came from, a facility or the family, which is what makes a duplicate across two hospitals
+      visible.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/sw_olyak_card.jpg" alt="A summary card in Korean listing five current drugs and then five findings, three in red and two in amber, each tagged with the kind of evidence behind it" loading="lazy">
+      <figcaption>One card to hand a doctor. Ibuprofen with warfarin and
+      naproxen with warfarin, both flagged for gastrointestinal bleeding, and the two anti-inflammatories
+      flagged as the same class arriving from two different prescribers. Each finding is tagged with the
+      kind of evidence behind it, literature, cross-source, the national list, or the dispensing-counter
+      check.</figcaption>
+    </figure>
+  </div>
+
+  <p><span class="lab">Two decisions made against my own first design.</span> Optical recognition was
+  the headline feature and became a secondary input, because the core path has to work perfectly on
+  one thing before it works adequately on several. And the language-model explanation was removed
+  entirely in favour of rule-based template sentences, which takes the hallucination risk on a
+  medication warning to zero.</p>
+
+  <p><span class="lab">The build does not match that first decision yet.</span> The entry screen above
+  still puts the two photograph routes above the search box, so the demo leads with the input the
+  concept document demoted. The decision is recorded and the screen has not caught up with it.</p>
+
+  <p><span class="lab">Where it stands.</span> The demo runs end to end on its own example
+  medicines. It is not deployed, and the interaction checks it reports are reference information
+  for a family to take to a clinician instead of a clinical decision.</p>
+  <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> Worked on through 2026, 110 commits in version control.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="elder.html">&larr; 11 Elder-safety city agent</a><span class="sp"></span><a href="err.html">13 Errata &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

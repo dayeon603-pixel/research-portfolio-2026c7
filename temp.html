@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>09 Calibration &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">09 &middot; Research portfolio</p>
+  <h1>Calibration</h1>
+  <p class="ptag">Predicting where the one-number fix for an overconfident model stops working.</p>
+  <span class="pstate ">Under review, ICASSP 2027</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To predict where the standard one-number fix for an overconfident model stops working, instead of discovering it after the model is deployed.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="temp">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">09</div>
+      <div>
+        <h2><span class="vh">09 </span>Calibration</h2>
+        <p class="psub">When a single temperature stops repairing confidence</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A trained classifier is usually overconfident, and the standard repair is to divide its scores by
+      one learned number. Nobody can say in advance which models it will fail on. This paper derives one, from the mismatch between the sharpness of what the model
+      represents and the sharpness of what it is asked to predict.</p>
+
+      <p><span class="lab">The claim.</span> The paper defines a sharpening exponent as the ratio of
+      the model&rsquo;s logit to the calibrated logit. One temperature suffices if and only if the
+      calibrated logit can be computed from the model&rsquo;s own features. Where it cannot, the
+      exponent differs between parts of the data by an amount the geometry of the data fixes in
+      advance. On a two-component Gaussian mixture the measured ratio between components is
+      2.99&nbsp;&plusmn;&nbsp;0.10, against 1.00 for a single-exponent model, so the single-exponent
+      account is out by 19 standard errors. The paper's own parameter-free prediction for that ratio is
+      3.46, which the measurement misses by 4.5 standard errors, and the log-loss-optimal form predicts
+      3.68, which it misses by 6.6. The prediction that does land is for a head restricted to an affine
+      map: 8.881 predicted against 8.887&nbsp;&plusmn;&nbsp;0.017 measured over eight seeds, within half
+      a standard error. A head given only the projection the theory is derived for returns
+      3.59&nbsp;&plusmn;&nbsp;0.08, which sits between the two forms and separates neither.</p>
+
+      <p><span class="lab">The language-model test.</span> Qwen2.5-3B-Instruct at 4-bit was run on
+      all 14,042 MMLU questions under seven ways of grouping them, with one temperature fitted per
+      group. Gains are the reduction in expected calibration error against a single global
+      temperature on the same split, and they range from 0.4 to 54.1 percent across the six groupings
+      built from the input. The fitted temperatures differ across groups by a factor of 19 in spread.
+      The order of the gain follows the order of the spread at Spearman &rho;&nbsp;=&nbsp;+0.964,
+      bootstrap interval +0.68 to +1.00. Choosing the grouping with the widest spread using the
+      calibration split alone picked the best test grouping in every split and recovered the whole of
+      an oracle&rsquo;s gain, against 28.9 percent for a random choice. Selecting on validation error or
+      validation likelihood instead picks the same grouping in all 60 splits, so the spread rule is
+      correct and carries no measured advantage over the ordinary choice. With 15 of the 57 subjects
+      held out, subject-label temperatures recovered nothing by construction and a grouping built on
+      the input still cut error by 13.2 percent, against 16.3 percent on an independent split.</p>
+
+      <p><span class="lab">What did not hold.</span> Splitting the same questions into 57 random
+      groups recovers 8.3 percent against 53.0 for the real subject labels, but the gain follows the
+      spread whatever produced the spread, so the ordering does not by itself separate signal from
+      noise. The prediction that a head given the missing radial feature would move to a ratio of 1.00
+      reached 1.96 &plusmn; 0.12, a third of the way. The correction to the turning-point criterion
+      removes 73.4 percent of its error on the Gaussian family over 48 seeds and 11.7 percent on the
+      second geometry. The silent-speech hypothesis was null under its primary analysis and under the
+      robustness check specified for it beforehand. On the MNLI model the 15.2 percent gain has a 95 percent interval
+      of &minus;34.0 to +2.0, which includes zero.</p>
+
+      <p><span class="lab">Limits the paper states about itself.</span> The 57-subject result is
+      replicated on no second model: Qwen2.5-7B-Instruct reproduces the ordering on the four coarse
+      groupings only, and Llama-3.2-3B does not replicate at full sample size. The correction is
+      validated on a synthetic family alone. On the silent-speech task at 84 classes the
+      error-geometry ratio estimates negative with an interval excluding zero, which a ratio of
+      non-negative quantities cannot be, so the paper reports that as a failure of the estimator at
+      about six utterances per class. One baseline the paper carries matches the method outright on
+      calibration error, a grouping by confidence quantile at 54.2 percent against 54.1, and isotonic,
+      histogram and beta calibration all reach 58 to 61 percent. The place the method is ahead is the
+      proper scores: Brier falls 0.1767 to 0.1731 and top-label likelihood 0.5196 to 0.5112, each by
+      about 2 percent relative and each surviving a correction for the dependence between resampled
+      splits. The manuscript is under review, single author, and no decision has been made.</p>
+    </div>
+
+    <ol class="steps">
+      <li><span class="h">Predicted</span>Reducing a head&rsquo;s mismatch lowers calibration error.</li>
+      <li class="fail"><span class="h">Measured</span>The error rose instead, across all three heads over ten seeds.<span class="chip no r">Prediction failed</span></li>
+      <li class="ok"><span class="h">Reported</span>Five negative results, two of them specified in timestamped files before the test was run.<span class="chip done r">In the paper</span></li>
+    </ol>
+
+    <figure class="reveal">
+      <img src="img/fig_neg_icassp.jpg" width="1400" height="785" loading="lazy" alt="Expected calibration error rising across the linear, MLP and MLP-plus-radius heads, with the registered prediction drawn in the opposite direction">
+      <figcaption>The registered prediction and the measurement that contradicted it, over ten
+      seeds. This is N5 of the five negative results the paper reports.
+      <a class="full" href="img/fig_neg_icassp.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on through 2026, 149 commits in version control.</p>
+
+  <figure class="reveal">
+    <img src="img/plate_icassp_spread.jpg" alt="Calibration gain against spread, an engineering sheet from the Calibration work" loading="lazy">
+    <figcaption><b>Calibration gain against spread.</b> Calibration.</figcaption>
+  </figure>
+
+  <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="pim.html">&larr; 08 Korean PIM</a><span class="sp"></span><a href="land.html">10 Landauer &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
