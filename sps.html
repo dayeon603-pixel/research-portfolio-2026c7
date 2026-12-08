@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>08 Structured Perturbation Stability &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">08 &middot; Research portfolio</p>
+  <h1>Structured Perturbation Stability</h1>
+  <p class="ptag">Does the model ignore what it should ignore, and answer what it should answer?</p>
+  <span class="pstate ">Framework v2, manuscript in preparation</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To measure a model's sensitivity only along the changes that should not alter its answer, so that stability means something more than smoothness under noise.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="sps">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">08</div>
+      <div>
+        <h2><span class="vh">08 </span>Structured Perturbation Stability</h2>
+        <p class="psub">Measuring invariance along the transformations that preserve meaning</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Robustness is usually measured under arbitrary or adversarial perturbation, which cannot
+      distinguish a model that understands a sentence from one whose output layer has saturated.
+      This framework measures sensitivity restricted to an admissible family of transformations
+      that preserve meaning, and asks a narrower question: does the model ignore what it should
+      ignore?</p>
+
+      <p><span class="lab">The first version was wrong, and I proved it.</span> The April framework
+      defines a restricted sensitivity and exponentiates its negative expectation, bounded in
+      (0,&nbsp;1]. Working on it through the year, I recorded three defects in my own definition,
+      each with a proof. The measure is maximised by a model that ignores its input entirely, so a
+      constant function scores perfectly. Its relative form cannot express the pathology the
+      framework was built to name. And the global-Lipschitz results do not apply to standard
+      transformers at all, because self-attention has no global Lipschitz constant.</p>
+
+      <p><span class="lab">What replaced it.</span> A two-sided construction: an invariance family
+      whose displacements the model should ignore, and a contrast family whose displacements it
+      should answer. One family alone cannot separate understanding from indifference, which is the
+      defect the first version had.</p>
+    </div>
+
+    <p class="steps-title">What the second version found, including against itself</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Maximised by indifference</span><span class="v">v2 defect 1</span>The original measure is highest for a model that ignores its input.<span class="chip no r">Defect, proved</span></li>
+      <li class="fail"><span class="h">Relative form cannot name its own target</span><span class="v">v2 defect 2</span>The pathology the framework exists to describe is inexpressible in it.<span class="chip no r">Defect, proved</span></li>
+      <li class="fail"><span class="h">Lipschitz results do not apply</span><span class="v">v2 defect 3</span>Self-attention has no global Lipschitz constant, so the bounds are vacuous for transformers.<span class="chip no r">Defect, proved</span></li>
+      <li class="ok"><span class="h">Two-sided index</span><span class="v">invariance + contrast</span>Separates a model that ignores the right things from one that ignores everything.<span class="chip done r">Replacement</span></li>
+    </ol>
+
+    <p><span class="lab">The result that cost me the most.</span> Theorem v2-23 shows that a
+    one-sided measure applied to a contaminated family manufactures a negative correlation between
+    capability and stability out of a model that is perfectly invariant. On that construction the
+    one-sided reading is a Spearman correlation of &minus;1.0000 where the truth is zero, and the
+    two-sided index reads +1.0000. The consequence lands on my own experiment: the sign-flip the
+    E1 study was built to detect is <em>unidentified by its own metric</em>, which is weaker than
+    refuted and far weaker than established. I would rather say that than keep the result.</p>
+
+    <p><span class="lab">Attacking the replacement.</span> The second version carries a
+    counterexample register: eleven attacks written against its own claims, one of which showed a
+    v2 theorem false as applied. Every one of the eleven is now a test in the suite, so the
+    counterexamples run on every change instead of sitting in a document.</p>
+
+    <figure class="reveal">
+      <img src="img/fig_sps_ci.jpg" width="1770" height="951" loading="lazy" alt="Bootstrap confidence-interval width against samples per architecture on a log-2 axis, three sensitivity regimes falling toward a dotted target width of 0.05, with the high-sensitivity curve crossing it at 128 samples">
+      <figcaption>How many samples the estimate needs before it means anything. Each curve is the
+      bootstrap 95&nbsp;percent confidence-interval width for the stability estimate at one
+      sensitivity regime, over a thousand resamples at a fixed seed, with the running minimum drawn
+      heavier than the raw points. The low-sensitivity case is inside the 0.05 target from eight
+      samples. The high-sensitivity case, which is the regime that matters, only reaches it at
+      <code>n&nbsp;=&nbsp;128</code>, at a width of 0.0480. That is why the study budget is 128 and
+      not a number chosen for convenience. Drawn by a script from
+      <code>data/ci_convergence_curve.json</code>.
+      <a class="full" href="img/fig_sps_ci.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="absent"><span class="k">Honest status</span>The framework, the defects and the
+    replacement are mathematics with proofs, and the sampling work above is simulation. The one
+    claim in the second version that is a prediction instead of a theorem, on where a
+    self-attention block can act, is pre-registered with its endpoints, its equivalence band and a
+    decision table over all four outcomes, written down before any measurement existed. It is still
+    unanswered, and no result for it is reported anywhere in the repository. The manuscript is in
+    preparation and nothing here has been peer reviewed.</div>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on through 2026, 149 commits in version control, from the
+  first framework in April to the counterexample register in November.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="mm.html">&larr; 07 MetaMirage</a><span class="sp"></span><a href="pim.html">09 Korean PIM &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
