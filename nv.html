@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>01 NeuroVoice &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
@@ -110,6 +109,15 @@
     <a class="full" href="img/fig_nv_board.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
+  <p><span class="lab">Where the board stands today.</span> The layout is drawn and routed in
+  KiCad, over a netlist taken pin by pin from the ADS1299 and nRF52840 datasheets, and the
+  fabrication package generates: 41 Gerber and drill files, plus a STEP model the renders are built
+  from. It is not manufacturable yet, and the number that says so is the design-rule check. Run on
+  8&nbsp;December&nbsp;2026 over the power-routed board, it returns 161 errors, 12 warnings and 19
+  unconnected nets, most of them clearance and solder-mask bridges from the dense front-end
+  placement. Those have to reach zero before anything is sent to a fabricator, and no board has been
+  ordered or built.</p>
+
   <p><span class="lab">The frontend now runs on the device.</span> The board streamed five Hudgins
   features per channel while the decoder needs the forty time-domain features, and the forty cannot be
   rebuilt from the five. The fix went in on both sides: a device-side implementation checked against
@@ -139,7 +147,7 @@ test_ads1299.c         <span class="c">// front-end driver tests</span>
 test_emg_main_td5.c    <span class="c">// the 40-feature time-domain frontend, tested</span>
 </pre>
 
-  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 211 commits in version control. The design and reading came first, before any code existed.</p>
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 1,973 commits in version control, 211 of them on the main line and the rest on the hardware and experiment branches. The design and reading came first, before any code existed.</p>
 </section>
 </div>
 
