@@ -23,8 +23,8 @@
   <dl class="docmeta">
     <dt>Period</dt><dd>Reading from late 2024; first code February 2026; current</dd>
     <dt>Role</dt><dd>Sole investigator. No supervision, no co-authors, no funding</dd>
-    <dt>Data</dt><dd>A public silent-speech corpus recorded by other researchers. No human subjects, no approvals required</dd>
-    <dt>Best result</dt><dd>Word error rate <strong>0.407</strong> on held-out speakers, open vocabulary</dd>
+    <dt>Data</dt><dd>The Gaddy and Klein facial sEMG corpus, one speaker, 17 sessions, public on Zenodo. No human subjects, no approvals required</dd>
+    <dt>Best result</dt><dd>Word error rate <strong>0.407</strong>, open vocabulary, random split over one speaker's corpus</dd>
     <dt>Hardware</dt><dd>Designed and routed, nothing fabricated</dd>
   </dl>
 </div>
@@ -47,36 +47,37 @@ instead of movement.</p>
 
 <h2 class="sec">Locating the bottleneck</h2>
 
-<p>For most of a year the decoder read nothing. The word error rate floored at 0.947 on speakers it had
-never heard, and the obvious moves were decoder-side, because the decoder is where the architecture
-choices are. Two of them did nothing, and that pair of null results is what located the real limit.</p>
+<p>For most of a year the decoder read nothing. A character-level CTC route floored at 0.947, and the
+obvious moves were decoder-side, because the decoder is where the architecture choices are. Two of them
+did nothing, and that pair of null results is what located the real limit.</p>
 
 <div class="tbl">
 <table>
-  <caption>Every training generation, in order. The metric is word error rate on held-out speakers,
-  lower being better. The last row is the only change that moved it.</caption>
+  <caption>Every training generation, in order. The metric is word error rate on a random 90/10 split
+  over 17 sessions of one speaker, lower being better. The last row is the only change that moved it.</caption>
   <thead>
     <tr><th class="ver">Version</th><th class="d">When</th><th>What changed</th><th class="num">WER</th><th>Outcome</th></tr>
   </thead>
   <tbody>
-    <tr><td class="ver">v1</td><td class="d">2026-02</td><td>Phoneme route, CTC over units</td><td class="num">0.947</td><td><span class="eff-null">Floored</span></td></tr>
-    <tr><td class="ver">v2</td><td class="d">2026-11</td><td>End-to-end, Whisper fine-tuned against a text objective</td><td class="num">0.634</td><td><span class="eff-up">Reads words</span></td></tr>
-    <tr><td class="ver">v3</td><td class="d">2026-11</td><td>Larger decoder (small.en). Predicted to help</td><td class="num">0.802</td><td><span class="eff-down">Worse than v2</span></td></tr>
-    <tr><td class="ver">v4</td><td class="d">2026-11</td><td>Auxiliary phoneme-unit task. Predicted to help</td><td class="num">0.6335</td><td><span class="eff-null">Moved nothing</span></td></tr>
-    <tr><td class="ver">v5</td><td class="d">2026-11</td><td>Frontend replaced, log-RMS to td5 time-domain set</td><td class="num">0.407</td><td><span class="eff-up">36% relative</span></td></tr>
+    <tr><td class="ver">v1</td><td class="d">2026-11-16</td><td>Character-level CTC, full corpus</td><td class="num">0.947</td><td><span class="eff-null">Floored</span></td></tr>
+    <tr><td class="ver">v2</td><td class="d">2026-11-19</td><td>End-to-end, Whisper fine-tuned against a text objective</td><td class="num">0.634</td><td><span class="eff-up">Reads words</span></td></tr>
+    <tr><td class="ver">v3</td><td class="d">2026-11-20</td><td>Larger decoder, small.en. Predicted to help</td><td class="num">0.802</td><td><span class="eff-down">Worse than v2</span></td></tr>
+    <tr><td class="ver">v4</td><td class="d">2026-11-20</td><td>Auxiliary discrete-unit task. Predicted to help</td><td class="num">0.6335</td><td><span class="eff-null">Moved nothing</span></td></tr>
+    <tr><td class="ver">v5</td><td class="d">2026-11-20</td><td>Frontend replaced, log-RMS to td5 time-domain set</td><td class="num">0.407</td><td><span class="eff-up">36% relative</span></td></tr>
   </tbody>
 </table>
 </div>
 
 <p>Two independent changes on the model side bought nothing, so the limit sat upstream of the decoder,
-in what the features carried into it. Unit accuracy moved with the frontend as well, 0.37 to 0.444, at
-the best validation epoch of fifty.</p>
+in what the features carried into it. Discrete-unit accuracy reached 0.444 on the same run, and the
+oracle path, true audio through the identical decoder, sat at 0.126, which is the ceiling this route
+could reach if the encoder were perfect.</p>
 
 <figure>
   <img src="img/nv_ladder.jpg" width="1700" height="651" loading="lazy"
        alt="Horizontal bar chart of word error rate across seven training runs, showing the two interventions that did not move the error and the frontend change that cut it to 0.407">
-  <figcaption>Word error rate across every run, held-out speakers. The two bars that barely move are the
-  larger decoder and the auxiliary task; the frontend change is the only one that falls.
+  <figcaption>Word error rate across every run on the random split. The two bars that barely move are
+  the larger decoder and the auxiliary task; the frontend change is the only one that falls.
   <span class="src">figs/nv_ladder.py</span></figcaption>
 </figure>
 
@@ -115,6 +116,45 @@ was never touched for that run.</p>
   frontend block is the one that changed between v4 and v5.
   <span class="src">diagrams/nv_pipeline.json, rendered by tools/archdiag.py</span></figcaption>
 </figure>
+
+<h2 class="sec">How far it generalises</h2>
+
+<p>The 0.407 is a random split: training and test utterances come from the same seventeen sessions of
+the same speaker. That number says the frontend change worked. It does not say the model would work on
+a new person, and the measurements that ask harder questions all come back worse.</p>
+
+<div class="tbl">
+<table>
+  <caption>What happens as the test set moves away from the training distribution. Every row is one
+  speaker, the Gaddy corpus; no second speaker has ever been evaluated.</caption>
+  <thead>
+    <tr><th>Evaluation</th><th class="num">WER</th><th class="num">95% CI</th><th class="num">n</th><th>Source</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Random split over all sessions</td><td class="num">0.407</td><td class="num">&mdash;</td><td class="num">150</td><td class="src">emg2whisper_td5_open</td></tr>
+    <tr><td>Held-out session, voiced</td><td class="num">0.972</td><td class="num">0.967&ndash;0.977</td><td class="num">222</td><td class="src">xsession_voiced_hold58</td></tr>
+    <tr><td>Held-out session, silent</td><td class="num">0.975</td><td class="num">0.969&ndash;0.981</td><td class="num">222</td><td class="src">xsession_silent_hold58</td></tr>
+    <tr><td>Held-out speaker</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>Never measured</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The voiced and silent intervals overlap, so on an unseen session the two conditions are
+indistinguishable: session shift dominates whether the speech was voiced at all. Few-shot adaptation
+does not rescue it. Fine-tuning the held-out-session checkpoint on 5, 10, 20 or 40 utterances from that
+session never beat using none, under either a full fine-tune or a head-only recipe.</p>
+
+<p>The safety gate built on top behaves correctly, which is the one good result in this section. Raw
+confidence is badly miscalibrated on an unseen session, mean 0.880 against an accuracy near zero, with
+an expected calibration error of 0.854. Temperature scaling fitted on half the session brings held-out
+calibration error to 0.009. Asked then for an operating point with at most 30 percent risk, the gate
+answers one utterance out of 222 and abstains on the rest. A device built on this model today would stay
+silent, which is the right failure.</p>
+
+<p class="note">The leave-one-speaker-out experiment is written and has not been run. The independent
+corpus it needs is downloaded, 28 GB of CSL-EMG_Array, and the harness is tested on the CPU side with
+the GPU run gated. Until it runs, the honest statement of this work is that a frontend change cut error
+by 36 percent on one speaker, and that generalisation to a new person is unmeasured.</p>
 
 <h2 class="sec">Hardware</h2>
 
@@ -161,11 +201,12 @@ A generalisation test at four devices derives 32 channels and a 108-byte frame f
 
 <h2 class="sec">What is true today</h2>
 
-<p>Measured: word error rate 0.407 on held-out speakers from a public corpus, open vocabulary, with
-seeds set before every split and evaluation never on a training speaker. Verified in software: the
-firmware signal path, end to end, against closed-form expectations with no hardware present. Designed
-and unbuilt: both boards, the worn geometry, which has never been fitted to a head, and the Korean
-decoder, which has no data yet.</p>
+<p>Measured: word error rate 0.407, open vocabulary, on a random split of one public speaker's corpus,
+and 0.972 on a session that speaker's model had never seen. Verified in software: the firmware signal
+path, end to end, against closed-form expectations with no hardware present, including a sixteen-channel
+round trip accurate to half a least significant bit. Designed and unbuilt: both boards, the worn
+geometry, which has never been fitted to a head, the leave-one-speaker-out run, and the Korean decoder,
+which has no data yet.</p>
 
 <p class="note">Every result on this page comes from recordings of people who can still articulate. The
 person this is built for cannot, and how much of a model trained on ordinary speech survives weak
