@@ -136,7 +136,7 @@
   </figure>
 
   <figure class="reveal">
-    <img src="img/hg_thermal_annot.jpg" width="1841" height="647" loading="lazy" alt="Two panels: a thermal section through the pod at mid-depth with probe positions and the coil face marked, and a plan of the top level with per-crate temperatures and the sensor position">
+    <img src="img/hg_thermal_annot.jpg" width="2600" height="913" loading="lazy" alt="Two panels: a thermal section through the pod at mid-depth with probe positions and the coil face marked, and a plan of the top level with per-crate temperatures and the sensor position">
     <figcaption>Where the instruments would go. A section at mid-depth at the 13&nbsp;&deg;C setpoint
     with the two probe positions and the coil face marked, and the top-level plan with per-crate
     temperatures, the sensor position and the crates a hot-load test would use. This is the figure
@@ -151,6 +151,59 @@
     which is what decides how long a test has to run before its answer means anything.
     <a class="full" href="img/hg_uncertainty.jpg">Open full size &#8599;</a></figcaption>
   </figure>
+
+  <div class="col">
+    <h3 class="shead">Three cabinets, and why the first two were wrong</h3>
+
+    <p><span class="lab">v1, the one cubic metre pod, retired after a day.</span> Twenty-five
+    crates, a four-degree setpoint, a 200&nbsp;watt panel and fifty millimetres of insulation, on
+    four battery cells and a compressor clone, costed at around four hundred dollars. It survived
+    one day. Running the energy model against Ghana irradiance instead of a guess put the
+    autonomy under a day in February, and the fix was not a better controller, it was a bigger box
+    with more insulation and more battery. The specification is kept in the repository with a line
+    at the top saying it is there as a record of what not to ship. There is no drawing of it.</p>
+
+    <p><span class="lab">v2, the 1.5 cubic metre pod, frozen.</span> Eighty millimetres of
+    polyurethane on all six faces, forty crate slots of which thirty-six sit inside the zone the
+    model validates, sixteen cells for about 4.8&nbsp;kilowatt hours, a 450&nbsp;watt array and
+    roughly eighty hours of hold without sun. Two things changed inside it after the first freeze.
+    The energy audit in July moved the panel and the battery up, because the first pairing did not
+    survive a cloudy week. And in October the compressor changed: the datasheet for the part I had
+    specified does not permit propane at all, so it was replaced with one that does, which also
+    moved the setpoint to thirteen degrees for crops that are injured by cold.</p>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/hg_cabinet.jpg" width="2200" height="786" loading="lazy" alt="Rendered views of the pod cabinet: the closed box, the door open on the crate shelving and the mechanical bay at the back">
+      <figcaption>The frozen cabinet. Crates on four tiers, a sealed bulkhead between the cold
+      volume and the mechanical bay, and the refrigerant unit vented outside that bulkhead.
+      <a class="full" href="img/hg_cabinet.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/hg_thermal_floor.jpg" width="2400" height="733" loading="lazy" alt="A chart of the coldest crate temperature against the chosen setpoint, with crates marked as injured below the assumed chilling floor at ten degrees">
+      <figcaption>Why thirteen degrees and not four. The coldest crate, not the average one, is
+      what decides whether the cargo is damaged, and the injury floor here is an assumption from
+      the literature, not something measured on this cabinet.
+      <a class="full" href="img/hg_thermal_floor.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/hg_interior_3d.jpg" width="2400" height="935" loading="lazy" alt="A three-dimensional temperature field through the loaded interior, showing the gradient from the coil face across the crate stack">
+    <figcaption>The loaded interior as a temperature field, 8,925 cells. The gradient from the coil
+    face across the stack is the whole reason the slot count is forty and the validated count is
+    thirty-six. Modelled; no pod has been built.
+    <a class="full" href="img/hg_interior_3d.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <div class="col">
+    <p><span class="lab">v3, the walk-in hub, proposed and not accepted.</span> A room instead of
+    a cabinet, on a 48&nbsp;volt bus instead of 12, with sealed compressor cassettes and phase
+    change material banks. It is drawn, electrically specified and costed, and its own freeze
+    record still carries five items marked no-go, so it is a proposal standing against the frozen
+    pod and not a replacement for it. The renders and the controller board below belong to it.</p>
+  </div>
 
   <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 61 commits in version control. The design and reading came first, before any code existed.</p>
 
