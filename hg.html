@@ -3,108 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HarvestGuard &middot; Dayeon Kang</title>
+<meta name="robots" content="noindex, nofollow">
+<title>03 HarvestGuard &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
 
-<div class="runhead">
-  <a href="index.html#work">&larr; Research portfolio</a>
-  <span>Dayeon Kang &middot; HarvestGuard</span>
+<div class="phero"><div class="inner">
+  <p class="eyebrow">03 &middot; Research portfolio</p>
+  <h1>HarvestGuard</h1>
+  <p class="ptag">Off-grid cold storage cheap enough that a smallholder stops losing the harvest for want of it.</p>
+  <span class="pstate">Simulation only, no pod built</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p>A 1.5 cubic metre solar cold store that holds produce at 13&nbsp;&deg;C with no grid connection,
+  designed so a change to one dimension regenerates the whole body.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj">
+  <figure class="reveal">
+    <img src="img/dev_harvestguard.jpg" alt="A design render of the HarvestGuard pod, cut away to show two loaded shelves beneath a solar roof" loading="lazy">
+    <figcaption>The pod as designed, cut away. The render carries its own label: no pods are deployed.</figcaption>
+  </figure>
+
+  <p>An averaged thermal model said the pod was fine. A finite-volume model at 8,925 cells disagreed.</p>
+
+  <p><span class="lab">What the finite-volume model found.</span> A transient solve on 8,925 cells
+  at 50&nbsp;mm, backward Euler, at the Ho February ambient of 28.8&nbsp;&deg;C. The evaporator sits
+  above the stack, so the cold air falls and pools at the top level: there is a <b>2.47&nbsp;K spread
+  across the load</b> between the coldest and the warmest crate while the thermostat reads one
+  number. An averaged model cannot represent that spread at all.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_hg_field.jpg" width="1500" height="682" loading="lazy" alt="Two panels: the 36 crates drawn as a stack coloured by mean temperature, and a vertical slice through the centre of the pod with the crate outlines marked and the air channels between them">
+    <figcaption>Crate mean temperature and a vertical slice through the pod centre, both on one
+    temperature scale, recomputed from <code>pod_thermal_3d.py</code> when the figure is drawn. The
+    gaps between the outlined crates are the air channels.</figcaption>
+  </figure>
+
+  <p><span class="lab">Why the setpoint moved.</span> The spread is what sets the setpoint, because
+  the thermostat can only hold the average. Sweeping the setpoint and reading the coldest crate at
+  each one gives the design limit directly: at 11&nbsp;&deg;C, which is where the design started,
+  <b>10 of 36 crates fall below the 10&nbsp;&deg;C chilling-injury floor</b>; at 10&nbsp;&deg;C it is
+  27 of 36. At 13&nbsp;&deg;C the coldest crate sits at 10.85&nbsp;&deg;C and none of the 36 are
+  below the floor, which is why the setpoint moved from 11&nbsp;&deg;C to 13&nbsp;&deg;C.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_hg_setpoint.jpg" width="1300" height="1000" loading="lazy" alt="The coldest crate temperature rising with the setpoint from 10 to 13 degrees, crossing the chilling-injury floor between 12 and 13, above a bar strip of how many of the 36 crates fall below that floor at each setpoint">
+    <figcaption>The coldest crate against the setpoint, with the number of crates below the floor at
+    each one. Four separate 36-hour solves, run when the figure is drawn.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/plate_fig_hg_hw.jpg" alt="Cold-store pod in section, with dimensions, the refrigeration cycle, the power and battery chain and the energy budget" loading="lazy">
+    <figcaption><b>Cold-store pod in section.</b> Hardware design: the envelope, the refrigeration
+    cycle, the power and battery chain, and the energy budget on one sheet.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/plate_fig_hg_fix.jpg" alt="The correction to the crate count after the thermal model was rerun" loading="lazy">
+    <figcaption><b>The crate count that was wrong.</b> I had the crate count wrong before. The old figure is still in the record.</figcaption>
+  </figure>
+
+  <p><span class="lab">The week the battery ran out.</span> The same pod specification that works in
+  Kenya was run through 8,784 hours of real hourly weather at Ho on 2024 NASA POWER data. It spends
+  <b>2,255 hours of the year in brownout</b>, with a longest excursion above 15&nbsp;&deg;C of
+  181&nbsp;hours and a peak box temperature of 24.2&nbsp;&deg;C. The Ghana specification, a larger
+  array at the 13&nbsp;&deg;C setpoint, never browns out and never exceeds 15&nbsp;&deg;C for more
+  than four hours. The worst week of the year is the one below.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_hg_week.jpg" width="1600" height="1067" loading="lazy" alt="Two stacked panels over seven days: box temperature for both pod specifications against the ambient and the quality band, and battery state of charge, with the stretches where the ported specification sits at its usable floor shaded">
+    <figcaption>The seven days with the lowest minimum state of charge, from day 235 of 2024. The
+    ported specification is at the battery floor for most of the week, so the compressor cannot run
+    whatever the thermostat asks, and the box is above 15&nbsp;&deg;C for 161 of the 168 hours.
+    Computed by importing the project's own simulation.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/cad_hg_iso.jpg" alt="Isometric render of the cold-storage pod with its lid lifted, generated from a parametric model" loading="lazy">
+    <figcaption>The pod body, 1400 by 1000 by 1600&nbsp;mm external with an 80&nbsp;mm wall of steel,
+    polyurethane and lining, generated from a parametric model instead of drawn by hand.</figcaption>
+  </figure>
+
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 61 commits in version control. The design and reading came first, before any code existed.</p>
+
+  <p style="margin-top:26px"><b>Where it goes next.</b> A memorandum of understanding for a field pilot
+  at Mwea, Kirinyaga County, Kenya, reference HG-AGR-001, was signed for the African Centre for
+  Technology Studies in Nairobi by its Executive Director on 7&nbsp;December&nbsp;2026. It takes
+  effect on the date of the second signature.</p>
+</section>
 </div>
 
-<main class="sheet">
-
-<div class="titleblock">
-  <h1>Cold storage that runs on sun, for farms with no power</h1>
-  <p class="sub">A smallholder who cannot keep produce cold sells it the day it is picked, at whatever
-  the day's price is. The question is whether a solar cold store can hold its temperature through a
-  week of bad weather on a battery a farm could afford, and what temperature it should hold.</p>
-  <dl class="docmeta">
-    <dt>Period</dt><dd>April to December 2026</dd>
-    <dt>Role</dt><dd>Design and simulation</dd>
-    <dt>Executed</dt><dd>A memorandum with the African Centre for Technology Studies in Nairobi, signed
-    by its Executive Director on 7 December 2026 and countersigned the next day. First steering
-    committee held 9 December</dd>
-    <dt>Measured</dt><dd><strong>Nothing.</strong> No unit has been built, benched, quoted or
-    certified. Every number here is a model of a machine that does not exist, and the files that look
-    like instrument logs are synthetic generators carrying their own injected truth</dd>
-  </dl>
-</div>
-
-<h2 class="sec">Why the thermostat is not enough</h2>
-
-<p class="lead">A simple energy model treats the inside of a cold store as one temperature. Real air
-stratifies: cold falls, and the crates near the cooling coil end up colder than the number on the
-display. Many crops are injured below about 10 degrees, so the error matters in one direction only.</p>
-
-<p>I built an interior model of 8,925 cells and solved it to steady state against the real February
-climate at the proposed site. The spread between the coldest and warmest crate is 2.47 kelvin.</p>
-
-<figure class="wide">
-  <img src="img/hg_thermal.jpg" width="1700" height="566" loading="lazy"
-       alt="Three panels: thirty-six crates coloured by mean temperature with the cold pooling at the top near the evaporator, a vertical temperature slice through the stack, and a plot of coldest crate against setpoint crossing the chilling-injury line between twelve and eleven degrees">
-  <figcaption>The interior at steady state, and what it means for the setting. The right panel is the
-  consequence: lower the setpoint from 13 to 11 degrees and ten of thirty-six crates are in injury
-  territory while the thermostat still reads an acceptable number.
-  <span class="src">HarvestGuard/sim/out/pod_thermal_3d.json, spread_k = 2.47</span></figcaption>
-</figure>
-
-<p>This is why the setpoint is 13 degrees and not lower, and the number does work downstream: the controller's protection trips at the injury limit plus that same 2.47 kelvin plus the
-probe's own uncertainty. The model's weakness is stated in its own write-up, that it has no momentum
-equation, so air circulation enters as a calibrated conductivity instead of being solved.</p>
-
-<h2 class="sec">A design that stopped closing because of six watts</h2>
-
-<p>The energy model runs the full year at five-minute steps on real recorded weather, 8,784 hours
-because 2024 was a leap year. At 450 watts of array and a 13 degree setpoint the site holds with no
-brownout hours and a minimum state of charge of 72 percent.</p>
-
-<figure>
-  <img src="img/hg_energy.jpg" width="1400" height="543" loading="lazy"
-       alt="Daily energy balance across the year showing generation against demand, with the February trough where the margin is smallest">
-  <figcaption>The yearly balance. February is the month that decides the design.</figcaption>
-</figure>
-
-<p>Then a condenser fan was admitted into the model, drawing six watts. February demand rose from
-1,214 to 1,325 watt-hours a day, the margin fell from 388 to 276, and the no-sun endurance dropped from
-81 hours to 74. Under stacked pessimistic assumptions the design stopped closing altogether, at minus
-23 watt-hours a day. A fan nobody had chosen yet moved the answer from holds to does not hold.</p>
-
-<p class="note">Earlier, a specification written for one country was ported to another and failed every
-month of the year, with 3,161 brownout hours and the battery reaching zero. That is what forced the
-setpoint and array changes. A design is not portable just because the hardware is.</p>
-
-<h2 class="sec">The current design</h2>
-
-<figure>
-  <img src="img/hg_hub_hero.jpg" width="1500" height="954" loading="lazy"
-       alt="Rendered view of the walk-in cold hub from the north-east, with a solar canopy over a steel-framed insulated room and a loading side">
-  <figcaption>The current generation, a walk-in two-zone room in place of the earlier cabinet. It is a
-  render of an unbuilt machine.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/hg_hub3d.jpg" width="1500" height="1439" loading="lazy"
-       alt="Six-view composite of the cold hub: plan, elevations and isometric views generated from the parametric model">
-  <figcaption>Six views from the parametric model, which also produces the site plan, the panel layout
-  and the steelwork drawings.</figcaption>
-</figure>
-
-<p>The design freeze goes in with five items still blocked, including fire-rated panels from a
-supplier, a measured refrigerant charge from the coil maker, and three engineering owners unassigned.
-Those are listed as blocked instead of closed, which is the only way a freeze means anything.</p>
-
-<h2 class="sec">What is true today</h2>
-
-<p>Executed: one memorandum, with a committee that has met once. Modelled: a full year on recorded
-weather showing the design holds at the proposed site and fails outright at the site it was ported
-from, an interior model that moved the setpoint by proving a lumped model would have permitted injury
-in ten crates, and an endurance figure that fell by seven hours when a six-watt fan entered the
-accounting. Measured: nothing. Not true: any pilot, any farmer, any partnership beyond the memorandum.
-Documents in this project that say otherwise are retired and marked so.</p>
-
-</main>
+<nav class="pagenav" aria-label="Other projects">
+  <a href="ns.html">&larr; 02 NeuroSwarm</a><span class="sp"></span><a href="at.html">04 AirTouch &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>

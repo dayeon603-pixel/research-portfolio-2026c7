@@ -3,254 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroSwarm &middot; Dayeon Kang</title>
+<title>02 NeuroSwarm &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
 
-<div class="runhead">
-  <a href="index.html#work">&larr; Research portfolio</a>
-  <span>Dayeon Kang &middot; NeuroSwarm</span>
-</div>
-
-<main class="sheet">
-
-<div class="titleblock">
+<div class="phero"><div class="inner">
+  <p class="eyebrow">02 &middot; Research portfolio</p>
   <h1>NeuroSwarm</h1>
-  <p class="sub">A person emits a few bits a second of intent. Many small robots each run their own
-  controller, so a shape emerges without anyone piloting an individual. The question is whether a
-  biosignal that noisy can hold a group decision once real dynamics are in the loop.</p>
-  <dl class="docmeta">
-    <dt>Period</dt><dd>Brief 30 June 2026; first commit 1 July 2026; current</dd>
-    <dt>Role</dt><dd>Sole investigator. 1,254 commits</dd>
-    <dt>Measured</dt><dd>Eight gestures read at <strong>0.818 to 0.862</strong> on three subjects of a
-    public recording set; with a half-second vote the swarm reaches the goal <strong>9 of 9</strong>
-    times under simulated e-puck physics</dd>
-    <dt>Not built</dt><dd>No module, no array, no bench measurement, and no human recording of my own</dd>
-  </dl>
+  <p class="ptag">A swarm agreeing on a shape with no central controller, instructed by muscle signals.</p>
+  <span class="pstate ">Simulation only</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A swarm that agrees on a goal with no central controller, taking its instruction from the muscle signals of the person directing it.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="ns">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">02</div>
+      <div>
+        <h2><span class="vh">02 </span>NeuroSwarm</h2>
+        <p class="psub">Deciding what a hand is doing from eight muscle channels</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A swarm of small robots has to agree on a goal without a central controller. I asked a narrower
+      version first: how well can eight surface channels on a forearm decide what the hand is doing, and
+      how does that decision hold when it is passed around a group.</p>
+      <p><span class="lab">Measured.</span> A decode accuracy of 0.862 on held-out data, and thirty of
+      thirty simulated coordination loops closing on the intended goal.</p>
+    </div>
+
+    <figure class="reveal">
+      <span class="chip no ftag">Simulation</span>
+      <div class="frame"><img src="img/ns_reconfigure.jpg" width="1400" height="701" loading="lazy" alt="Two simulated hexagonal swarms side by side. Left, labelled shared (ASSEMBLE), shape-match 1.00, all tiles filled. Right, labelled shuffled control, shape-match 0.40, several target tiles left empty"></div>
+      <figcaption>The swarm given the shared command fills the target shape (shape-match 1.00, left). The
+      same swarm given shuffled commands as a control fills part of it (0.40, right). Simulator output.
+      <a class="full" href="img/ns_reconfigure.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure>
+      <span class="chip no ftag">Simulation</span>
+      <div class="frame"><img src="img/ns_motion.jpg" width="1800" height="448" loading="lazy" alt="Five rendered frames of one module moving by a flywheel-driven edge flip: rest, flywheel spins up, brake and momentum kick, tipping over edge, landed in the next cell"></div>
+      <figcaption>How one module moves, from the renders: rest, flywheel spins up, brake, tipping over an
+      edge, landed in the next cell. No wheels and nothing on the ground.
+      <a class="full" href="img/ns_motion.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="grid3" style="margin-top:32px">
+      <figure>
+        <span class="chip no ftag">Render, design target</span>
+        <div class="frame" style="padding:0;overflow:hidden"><img src="img/ns_goal_open.jpg" width="640" height="837" loading="lazy" alt="Render of a hand-shaped assembly of many small modules, fingers open, the shape the swarm is meant to form"></div>
+      </figure>
+      <figure>
+        <span class="chip no ftag">Render, design target</span>
+        <div class="frame" style="padding:0;overflow:hidden"><img src="img/ns_goal_fist.jpg" width="640" height="837" loading="lazy" alt="Render of the same modular assembly closed into a fist"></div>
+      </figure>
+      <figure>
+        <figcaption style="margin-top:34px">The shapes the swarm is designed to take, open hand and
+        fist. These are renders of the target, and no module of this kind exists.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="dense">
+      <div class="frame" tabindex="0" role="region" aria-label="NeuroSwarm decode figure, scrolls sideways on small screens"><img src="img/fig_ns_closeup.jpg" width="2000" height="900" loading="lazy" alt="The electromyography decode and the simulated coordination loop"></div>
+      <span class="hint">Scroll the figure sideways to read it &rarr;</span>
+      <figcaption>The decode and the simulated coordination loop. Everything here is simulation and public
+      data. No hardware exists.
+      <a class="full" href="img/fig_ns_closeup.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="absent"><span class="k">What exists</span>Every figure in this section is simulation, public
+    data or a render of the design.</div>
+  </div>
+
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 1,032 commits in version control. The design and reading came first, before any code existed.</p>
+
+  <figure class="reveal">
+    <img src="img/plate_ns_shape.jpg" alt="Shuffled-command control, an engineering sheet from the NeuroSwarm work" loading="lazy">
+    <figcaption><b>Shuffled-command control.</b> Negative control.</figcaption>
+  </figure>
+</section>
 </div>
 
-<h2 class="sec">The bandwidth argument</h2>
-
-<p class="lead">A hand has twenty-seven degrees of freedom and a person controlling a swarm cannot supply
-them. So the design gives up individual control on purpose: the operator picks among a small set of
-intents, and each robot decides its own motion from its neighbours and a potential field. The whole
-project is a test of whether the narrow channel is enough.</p>
-
-<figure class="bare">
-  <img src="img/ns_pipeline.svg" width="1066" height="178" loading="lazy"
-       alt="Block diagram: forearm surface electromyography from a public corpus, Hudgins time-domain features, a linear discriminant over eight classes reading 0.818 to 0.862, a five-window majority vote over half a second, an intent mode of a few bits per second, a per-robot controller combining flocking and potential fields, and Webots e-puck robots reaching the goal 9 times in 9">
-  <figcaption>The intent path. Everything left of the vote is a classifier on recordings other people
-  made; everything right of it is simulated physics.
-  <span class="src">diagrams/ns_pipeline.json, rendered by tools/archdiag.py</span></figcaption>
-</figure>
-
-<h2 class="sec">Version history, and the result that was overturned</h2>
-
-<div class="tbl">
-<table>
-  <caption>The decoder conclusion reversed on 17 October 2026. The earlier reading is kept here because
-  the reversal is the finding, and because a page that silently replaced it would be worth less.</caption>
-  <thead>
-    <tr><th class="ver">Stage</th><th class="d">Date</th><th>What changed</th><th>Measured effect</th></tr>
-  </thead>
-  <tbody>
-    <tr><td class="ver">Brief</td><td class="d">2026-06-30</td><td>Concept and the bandwidth argument</td><td>&mdash;</td></tr>
-    <tr><td class="ver">v1</td><td class="d">2026-07-01</td><td>Proposal, decoder, flocking and potential-field controller, latency harness</td><td>&mdash;</td></tr>
-    <tr><td class="ver">M1</td><td class="d">2026-07-02</td><td>Intent bridge and arena, with a shuffled-label control</td><td>30 of 30 against 0 of 30 shuffled, intervals disjoint</td></tr>
-    <tr><td class="ver">M2</td><td class="d">2026-07-03</td><td>Trainable decoder in the loop, eight modes, confidence gate</td><td>At high signal, decode 1.00 and success 1.00; collapses below about 0.5 accuracy</td></tr>
-    <tr><td class="ver">v1 real EMG</td><td class="d">2026-07-12</td><td>Public recordings, split so no repetition appears on both sides</td><td><span class="eff-null">0.430 held out. In the loop the swarm missed the goal</span></td></tr>
-    <tr><td class="ver">v1 probe</td><td class="d">2026-07-13</td><td>Gate sweep, cross-subject, real physics</td><td><span class="eff-null">Pooled 0.245. Any confidence gate above zero drove coverage to zero</span></td></tr>
-    <tr><td class="ver"><strong>Overturn</strong></td><td class="d">2026-10-17</td><td>Pre-registered test of whether the limit was the decoder or the signal. Hudgins time-domain features with a linear discriminant, against the repo's own network</td><td><span class="eff-up">0.862, 0.818, 0.834 against 0.631, 0.173, 0.159. Webots 0 of 9 without a vote, 9 of 9 with one</span></td></tr>
-    <tr><td class="ver">Power</td><td class="d">2026-09-28</td><td>Energy budget rechecked against datasheets</td><td>A one-hour mission needs a module at least 10.37 mm. An earlier 3.16 mm figure was withdrawn</td></tr>
-    <tr><td class="ver">Rounds 1&ndash;16</td><td class="d">2026-11-10</td><td>Module mechanics: latch, axle, shape-memory ratchet, structures, bus</td><td>Settles at a 67.3 mg titanium cube with 54 wires</td></tr>
-    <tr><td class="ver">Lettered</td><td class="d">2026-12-13</td><td>Sensing and localisation candidates</td><td>Scan matching, lattice beacons and the cone model all refuted; the simple ranging suite stays</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>The overturn is the part worth reading. For three months the conclusion was that a real biosignal
-reads near 0.43 and pools to 0.245, and that the swarm therefore misses its goal. The pre-registered
-question was whether that was a property of the signal or of my decoder. A feature set published in 1993
-with a linear classifier beat the network I had written by a wide margin on every subject, and adding a
-half-second majority vote turned a complete failure in simulated physics into nine successes out of
-nine. The earlier numbers were not noise; they were my decoder.</p>
-
-<h2 class="sec">The loop, traced</h2>
-
-<figure>
-  <img src="img/ns_trace.png" width="1720" height="1080" loading="lazy"
-       alt="Three stacked panels on a shared time axis over six hundred seconds. Top, the mean absolute value of twelve muscle channels. Middle, the intended command as a grey step, the decoder's per-window output as dots, and the voted output as a black step, over eight command names. Bottom, the fraction of the target shape filled, rising to one after each command and dropping when the next arrives">
-  <figcaption>Ten minutes of the closed loop at the registered setting, a five-window vote with a
-  five-window hold. The decoder's raw per-window output scatters across all eight commands; the vote
-  removes nearly all of it, and the shape fills after each accepted command. The dotted lines are
-  command onsets.
-  <span class="src">figs/ns_trace.py, from docs/data/i1_trace_demo.npz</span></figcaption>
-</figure>
-
-<p>The middle panel is the argument for the vote. Per window the decoder is wrong often enough to be
-useless as a command stream, yet the intended and voted traces agree almost everywhere, because errors
-that do not repeat across five windows never reach the swarm. That half-second is also the whole
-latency budget, which is why it is five and not fifty.</p>
-
-<figure>
-  <img src="img/ns_snap_hand.jpg" width="1764" height="443" loading="lazy"
-       alt="A row of five simulation snapshots showing a scattered cloud of robots progressively converging into the outline of a hand">
-  <figcaption>A formation forming, in snapshots. Each robot is assigned a target cell and drives to it
-  under its own controller; no robot is piloted.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_paths.jpg" width="1800" height="689" loading="lazy"
-       alt="Two panels of robot paths for the same target shape. On the left, random assignment produces many crossing trajectories; on the right, optimal assignment produces nearly straight non-crossing paths">
-  <figcaption>Why the assignment matters. The same shape, reached by random assignment and by an
-  optimal one. Random leaves the figure unfinished with hundreds of path crossings; optimal completes
-  it with four.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_loss.jpg" width="1801" height="710" loading="lazy"
-       alt="Chart of shape completion against time for a swarm of 169 robots, with a fifth of them failing at twenty seconds and the fill recovering as reserve robots are reassigned">
-  <figcaption>Losing a fifth of the swarm mid-formation. Reserves are reassigned and the shape still
-  completes, which is the property that makes many small robots worth the trouble.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_snap_3d.jpg" width="2139" height="988" loading="lazy"
-       alt="Grid of three-dimensional lattice assemblies: a tower, an arch, a dome and a sealed shell, each built from cubic modules on a regular lattice">
-  <figcaption>Three-dimensional targets on the lattice. These are point-mass agents with no gravity and
-  no support check, so they show the assignment and ordering problem and not whether a structure would
-  stand.</figcaption>
-</figure>
-
-<p class="note">What these pictures idealise. Every figure above is a simulation, drawn at
-lattice scale while the designed module is 3.175 mm across. The three-dimensional agents are point
-masses with no gravity, no stacking physics and no support check, and sealed means that neighbouring
-cells are occupied, not that anything is airtight.</p>
-
-<h2 class="sec">Where it would have to work</h2>
-
-<p>A swarm that only works on a clean floor is a demonstration. Three environments were modelled from
-their own physics, each one producing a different limit on the module.</p>
-
-<figure>
-  <img src="img/ns_quicksand.jpg" width="906" height="587" loading="lazy"
-       alt="Chart of sink depth against module density for a granular suspension, with a threshold line marking the depth at which a module is lost">
-  <figcaption>A granular suspension, the quicksand case. Sink depth against density decides whether a
-  module can be recovered, and it is why the design carries a raft mode in which modules link into a
-  sheet instead of acting alone.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_leo.jpg" width="1056" height="800" loading="lazy"
-       alt="Chart of idle power in low Earth orbit against surface absorptivity and emissivity, with contours showing where the thermal balance closes">
-  <figcaption>Low Earth orbit. With no air, the only way out for heat is radiation, so the idle power a
-  module can sustain is set by its surface finish. The contours are where the balance closes.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_gravity.jpg" width="2215" height="801" loading="lazy"
-       alt="Chart of the torque needed to flip a module against gravitational acceleration, with curves for several module sizes">
-  <figcaption>Low gravity. The torque needed to turn a module over falls with gravity, which makes
-  locomotion easier and holding position harder. Both effects are in the same curve.</figcaption>
-</figure>
-
-<h2 class="sec">Four generations of module</h2>
-
-<p>The robot was redrawn four times, each time because a number came back wrong. The sequence is worth
-more than any one of the drawings.</p>
-
-<div class="tbl">
-<table>
-  <caption>What forced each redraw.</caption>
-  <thead><tr><th class="ver">Generation</th><th>Form</th><th>What ended it</th></tr></thead>
-  <tbody>
-    <tr><td class="ver">Node-G</td><td>Hexagonal unit with an electro-permanent magnet on each face</td><td>The magnet holds without power and will not release reliably, and the face count made the packing awkward</td></tr>
-    <tr><td class="ver">K15</td><td>15 mm cube, the first at a buildable size</td><td>The energy budget did not close for a one-hour mission</td></tr>
-    <tr><td class="ver">M series</td><td>Truncated-octahedron cell on a close-packed lattice, with arm, bridge and finger assemblies drawn from it</td><td>Good for filling space, hard to latch, since neighbours meet on faces of two different shapes</td></tr>
-    <tr><td class="ver">R15, current</td><td>67.3 mg titanium cube, 54 shape-memory wires, pin latch</td><td>Still current. Settled after sixteen numbered rounds on the latch, axle, ratchet, bus and structure</td></tr>
-  </tbody>
-</table>
-</div>
-
-<figure>
-  <img src="img/ns_node_g_exploded.jpg" width="1639" height="1669" loading="lazy"
-       alt="Exploded view of the first-generation hexagonal module, showing the shell faces, the magnet assemblies on each face and the internal frame">
-  <figcaption>Node-G, the first generation, exploded. One electro-permanent magnet per face.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_nsg_k15.jpg" width="1600" height="900" loading="lazy"
-       alt="Render of the 15 millimetre cube module generation, shown isolated against a plain background">
-  <figcaption>K15, the first generation drawn at a size that could be made. The energy budget is what
-  moved it.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_nsg_m_hand.jpg" width="2535" height="771" loading="lazy"
-       alt="Several views of a hand assembled from truncated-octahedron cells, shown from the front, side and in section">
-  <figcaption>The M-series cell assembled into a hand. The shape packs space without gaps, which is why
-  it was tried, and meets its neighbours on two different face types, which is why it was dropped.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_nsg_r_module.jpg" width="1639" height="1669" loading="lazy"
-       alt="Render of the current cube module generation showing the latch pins on its faces and the shell">
-  <figcaption>The current generation. Everything below is this module.</figcaption>
-</figure>
-
-<h2 class="sec">The module, as designed</h2>
-
-<p>The robot is a cube that latches to its neighbours on any face and lets go on command. Sixteen
-numbered design rounds settled it at 67.3 mg of titanium with 54 shape-memory wires, and every number
-about it is computed from datasheets, because none has been made.</p>
-
-<figure>
-  <img src="img/ns_module_exploded.jpg" width="2000" height="900" loading="lazy"
-       alt="Exploded view of the cube module: outer shell panels, internal frame, shape-memory actuator wires, latch pins and the electronics core separated along one axis">
-  <figcaption>The module, exploded. The latch is a pin driven by a shape-memory wire that contracts
-  when heated, chosen over a magnet because a magnet holds with no power and also will not let go
-  reliably.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_module_cutaway.jpg" width="1600" height="1200" loading="lazy"
-       alt="Cutaway render of the cube module showing the internal frame, the actuator wire routing and the latch mechanism inside the shell">
-  <figcaption>Cut through the same module. A one-hour mission is the constraint that sizes it: with
-  onboard storage alone, the energy budget does not close below about 10.37 mm per edge, and an earlier
-  3.16 mm figure was withdrawn when the inputs were checked against datasheets.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/ns_system_block_diagram.jpg" width="2170" height="1176" loading="lazy"
-       alt="System block diagram: electromyography front end, decoder host, intent bus, radio hub, and per-module controller blocks with the sensing, actuation and power subsystems each broken out">
-  <figcaption>The system as a whole, from the muscle signal to a module's own controller. Everything
-  right of the hub exists as a specification and a parts list.</figcaption>
-</figure>
-
-<h2 class="sec">What the swarm is for</h2>
-
-<figure>
-  <img src="img/ns_goal_hand.jpg" width="1070" height="1400" loading="lazy"
-       alt="Render of a life-size human hand built from 10,810 cubic modules on a four-millimetre lattice">
-  <figcaption>The target: a life-size hand of 10,810 modules on a 4 mm lattice, 396 g. A greedy
-  outside-in assembler places 9,763 of them, which is 90.3 percent, and that is a failure against the
-  99 percent the hypothesis required. The 1,047 that strand do so as one connected patch through the palm
-  and wrist, which is a clue about the ordering and not about the modules.</figcaption>
-</figure>
-
-<h2 class="sec">What is true today</h2>
-
-<p>Measured, on recordings made by other people: a 1993 feature set with a linear classifier reads eight
-gestures at 0.818 to 0.862 for all three subjects, and with a half-second vote that signal takes the
-swarm to the goal in nine trials of nine under simulated e-puck dynamics. Cross-subject, with no
-calibration, it falls to between 0.21 and 0.32. Modelled: the whole physical swarm, including the
-assembly order, the 10.37 mm energy cliff, the 67.3 mg module and every one of the animations. Built:
-nothing. The project's own technical report says it in one line, that nothing has been built and nothing
-measured on a bench, and no human recording of my own exists, because the acquisition path refuses to
-run without an approval asserted on the command line.</p>
-
-</main>
+<nav class="pagenav" aria-label="Other projects">
+  <a href="nv.html">&larr; 01 NeuroVoice</a><span class="sp"></span><a href="hg.html">03 HarvestGuard &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>

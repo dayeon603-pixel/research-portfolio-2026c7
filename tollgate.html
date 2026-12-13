@@ -3,119 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tollgate &middot; Dayeon Kang</title>
+<meta name="robots" content="noindex, nofollow">
+<title>17 Tollgate &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
 
-<div class="runhead">
-  <a href="index.html#work">&larr; Research portfolio</a>
-  <span>Dayeon Kang &middot; Tollgate</span>
+<div class="phero"><div class="inner">
+  <p class="eyebrow">17 &middot; Research portfolio</p>
+  <h1>Tollgate</h1>
+  <p class="ptag">Sanctions screening for stablecoin payments, with every decision written to a chain of signed receipts.</p>
+  <span class="pstate">Demo workspace</span>
+</div></div>
+
+<div class="wrap">
+<section class="block">
+  <figure class="reveal">
+    <img src="img/dev_tollgate.jpg" alt="The Tollgate receipt explorer on a laptop, with a single receipt opened on its verification tab" loading="lazy">
+    <figcaption>The receipt explorer with one receipt open. Every decision is pinned to the list version in force that day, so a check can be replayed exactly as it stood.</figcaption>
+  </figure>
+
+<div class="app" id="sw-tollgate">
+      <div class="apphead"><h3>Tollgate</h3><span class="chip data">Demo workspace</span></div>
+      <p class="appwhat">Sanctions screening for stablecoin payments, with every decision written to a
+      chain of signed receipts. Shown in its demo workspace.</p>
+      <div class="shots two">
+        <figure class="light">
+          <div class="frame"><img src="img/sw_tollgate_dashboard.jpg" width="1280" height="800" loading="lazy" alt="Tollgate dashboard in a demo workspace labelled Demo data: screening totals, open alerts, the list in force, a receipt chain count, a needs-attention list and recent analyst activity"></div>
+          <figcaption>The dashboard, labelled demo data on screen.
+          <a class="full" href="img/sw_tollgate_dashboard.jpg">Open full size &#8599;</a></figcaption>
+        </figure>
+        <figure class="light">
+          <div class="frame"><img src="img/sw_tollgate_livechain.jpg" width="1280" height="800" loading="lazy" alt="Tollgate Live chain screen labelled Real data: Ethereum mainnet, reading public blockchain transfers block by block and checking them against a sanctions list snapshot, with transfers screened and hits on the list per block"></div>
+          <figcaption>Live chain: public Ethereum transfers checked block by block against a dated list
+          snapshot, labelled real data on screen.
+          <a class="full" href="img/sw_tollgate_livechain.jpg">Open full size &#8599;</a></figcaption>
+        </figure>
+      </div>
+    </div>
+</section>
 </div>
 
-<main class="sheet">
-
-<div class="titleblock">
-  <h1>A payment decision a regulator can replay</h1>
-  <p class="sub">Every freeze, block or rejection produces a signed, hash-chained receipt that anyone
-  can re-derive offline, from the sanctions list as it stood at that moment. Signet is the engine that
-  issues and verifies the receipts; Tollgate is the payment rail built on it.</p>
-  <dl class="docmeta">
-    <dt>Period</dt><dd>July to December 2026</dd>
-    <dt>Role</dt><dd>Sole builder</dd>
-    <dt>Verified</dt><dd>Two independent implementations agree across <strong>1,305 tests</strong>,
-    three browsers, 300 fuzzed edits and 45 deliberately injected faults</dd>
-    <dt>Not verified</dt><dd>The market. Zero discovery calls of the ten to fifteen the plan requires,
-    zero customers, zero revenue</dd>
-  </dl>
-</div>
-
-<h2 class="sec">The problem with saying no</h2>
-
-<p class="lead">When a stablecoin issuer freezes an address, the decision is final and the reasoning is
-private. If the rule was applied wrongly, or the list changed afterwards, there is no way for anyone
-outside the issuer to tell. The usual fix is an audit log the issuer also controls, which answers the
-wrong question.</p>
-
-<p>So the design puts the evidence outside. The decision is deterministic, the exact sanctions list is
-pinned by hash, the verdict is cryptographically bound to the action it approved, and the whole thing
-re-derives in a browser with the network switched off. No language model appears anywhere in that
-path, because a probabilistic component cannot be replayed.</p>
-
-<figure class="bare">
-  <img src="img/tollgate_rail.svg" width="914" height="178" loading="lazy"
-       alt="Block diagram: a payment with address and amount, a pinned sanctions snapshot recorded by hash, a deterministic allow or block verdict, a Signet receipt signed and chained and bound to the action, a witnessed log cosigned by several parties, and offline replay reproducing the verdict">
-  <figcaption>The path a decision takes. Everything after the verdict exists so that the verdict can be
-  checked by someone who does not trust the party that made it.
-  <span class="src">diagrams/tollgate_rail.json, rendered by tools/archdiag.py</span></figcaption>
-</figure>
-
-<h2 class="sec">The hole found in my own shipped verifier</h2>
-
-<p>In October a check of the verifier against its own threat model found that an attacker who edited
-the amount in a receipt and correctly recomputed the chain hash passed every check the public verifier
-ran. The signature covered the receipt and not the action it authorised. Closing it meant binding the
-verdict to a digest of the action and shipping a standalone verifying package that borrows nothing from
-the engine, so the two implementations can disagree.</p>
-
-<div class="tbl">
-<table>
-  <caption>Each stage added checks and never modified an earlier test, so the counts accumulate.</caption>
-  <thead><tr><th class="d">Date</th><th>What was added</th><th class="num">Tests passing</th></tr></thead>
-  <tbody>
-    <tr><td class="d">2026-10-17</td><td>Verdict bound to its action; independent verifying package</td><td class="num">29 new</td></tr>
-    <tr><td class="d">2026-11-21</td><td>Replay check: re-screen every payment against the pinned list and refuse if its hash has moved</td><td class="num">294</td></tr>
-    <tr><td class="d">2026-12-08</td><td>Exposure tracing, wallet proofs, a second signature scheme, a witnessed log, sealed transfer data, two-person clearance</td><td class="num">662</td></tr>
-    <tr><td class="d">2026-12-09</td><td>Browser verifier under a policy forbidding every network request; cross-browser parity</td><td class="num">1,183</td></tr>
-    <tr><td class="d">2026-12-09</td><td>Case workflow expressed entirely as receipts, with state derived from the ledger</td><td class="num">1,305</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>The fault injection is the part I would point at. Twenty-five faults were introduced into the
-verifying page and twenty into the case logic. The suite caught forty-one of forty-five, so four tests
-were written for the four it missed, and then all forty-five were caught.</p>
-
-<figure>
-  <img src="img/tollgate_chain.jpg" width="1600" height="1000" loading="lazy"
-       alt="Screenshot of the demo showing a chain of receipts, each displaying its own hash and the hash of the one before it, with the verification state shown for each link">
-  <figcaption>The chain as the demo shows it. Each receipt carries the previous one's hash, so removing
-  or editing any receipt breaks every link after it.</figcaption>
-</figure>
-
-<h2 class="sec">What the measurements say about the problem</h2>
-
-<figure>
-  <img src="img/tollgate_lag.png" width="1473" height="400" loading="lazy"
-       alt="Two horizontal quartile ranges on a logarithmic day axis. One issuer's freezes have a median of 0.64 days with quartiles from about half a day to two and a half days. The other's median is 396.50 days with an upper quartile near 489. Both froze 201 of 201 addresses">
-  <figcaption>How long after a sanctions listing each issuer actually froze the address, over 201
-  addresses across 40 designations. Both issuers eventually froze everything, and they are three orders
-  of magnitude apart in when. The long tail is mostly one sweep: 140 of 201 were frozen on a single day.
-  <span class="src">figs/tollgate_lag.py, from results/freeze_lag/report.json</span></figcaption>
-</figure>
-
-<p>This study was pre-registered, and it carries a known-answer control: a set of 38 addresses whose
-treatment is publicly documented, all 38 of which came back as expected. That control is the only
-reason the rest of the numbers are worth anything.</p>
-
-<h2 class="sec">A claim I withdrew</h2>
-
-<p>An earlier study of the same question produced a headline figure that went into a funding
-application. It read freeze times against OFAC's recent-actions pages, which carry a date and no time of
-day. A pre-registered recheck against the service that timestamps every publication to the second
-reordered the events, and the effect disappeared. The claim was retired four weeks after it was
-submitted, and the submission file keeps the original numbers with a retraction banner, because
-rewriting the record of what was sent would be the wrong repair.</p>
-
-<h2 class="sec">What is true today</h2>
-
-<p>Verified: a cryptographic core that two independent implementations reproduce byte for byte across
-1,305 tests, three browsers, 300 fuzzed edits and 45 injected faults, with a hole in the original design
-found and closed by its own threat model. Measured: freeze behaviour across 201 addresses and 40
-designations, with a known-answer control that passed 38 of 38. Withdrawn: the proof-gap claim that
-anchored the pitch. Unproven: every commercial assumption, with the discovery calls still at zero.</p>
-
-</main>
+<nav class="pagenav" aria-label="Other projects">
+  <a href="signet.html">&larr; 16 Signet</a><span class="sp"></span><a href="index.html#work">All work &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>

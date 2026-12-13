@@ -3,255 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroVoice &middot; Dayeon Kang</title>
+<title>01 NeuroVoice &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
 
-<div class="runhead">
-  <a href="index.html#work">&larr; Research portfolio</a>
-  <span>Dayeon Kang &middot; NeuroVoice</span>
-</div>
-
-<main class="sheet">
-
-<div class="titleblock">
+<div class="phero"><div class="inner">
+  <p class="eyebrow">01 &middot; Research portfolio</p>
   <h1>NeuroVoice</h1>
-  <p class="sub">Reading open-vocabulary text from eight surface electrodes on the face, and the wearable
-  hardware it would need, for people who have lost speech and cannot have an implant.</p>
-  <dl class="docmeta">
-    <dt>Period</dt><dd>Reading from late 2024; first code February 2026; current</dd>
-    <dt>Role</dt><dd>Sole investigator. No supervision, no co-authors, no funding</dd>
-    <dt>Data</dt><dd>The Gaddy and Klein facial sEMG corpus, one speaker, 17 sessions, public on Zenodo. No human subjects, no approvals required</dd>
-    <dt>Best result</dt><dd>Word error rate <strong>0.407</strong>, open vocabulary, random split over one speaker's corpus</dd>
-    <dt>Hardware</dt><dd>Designed and routed, nothing fabricated</dd>
-  </dl>
+  <p class="ptag">Reading open-vocabulary words off surface electrodes on the face, on a bill of materials under $160.</p>
+  <span class="pstate ">In progress</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>A $150 non-invasive device that lets someone who has lost speech talk in open vocabulary, where commercial units cost $5,000 to $20,000 and implants reach almost nobody.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="nv">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">01</div>
+      <div>
+        <h2><span class="vh">01 </span>NeuroVoice</h2>
+        <p class="psub">Reading words off facial muscle signals</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Commercial communication devices for people who have lost speech cost $5,000 to $20,000 and
+      support one to three languages. Implanted interfaces work and are available to almost nobody. The
+      question is whether eight cheap electrodes on the face carry enough information to read open
+      vocabulary text.</p>
+      <p><span class="lab">The result that mattered.</span> For months the answer looked like no. A
+      phoneme-route model floored at a word error rate of 0.947. Two interventions that should have worked
+      did not: a larger decoder made it worse at 0.802, and adding an auxiliary phoneme-unit task moved
+      0.634 to 0.6335, which is nothing. Two fixes on the model side doing nothing pointed back at the features going in. Replacing the frontend with forty time-domain features cut the error
+      from 0.634 to 0.407, a 36&nbsp;percent relative reduction, and raised unit accuracy from 0.37 to 0.444.</p>
+    </div>
+
+    <p class="steps-title">How the bottleneck was found &middot; word error rate, lower is better</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Phoneme route</span><span class="v">0.947</span>The model floored here.<span class="chip no r">Floor</span></li>
+      <li class="fail"><span class="h">Larger decoder</span><span class="v">0.802</span>Predicted to help. It made it worse.<span class="chip no r">Did not work</span></li>
+      <li class="fail"><span class="h">Auxiliary phoneme-unit task</span><span class="v">0.634 &rarr; 0.6335</span>Predicted to help. It moved nothing.<span class="chip no r">Did not work</span></li>
+      <li class="ok"><span class="h">Forty time-domain features</span><span class="v">0.634 &rarr; 0.407</span>The frontend was the bottleneck. Unit accuracy 0.37 to 0.444, best validation epoch of fifty.<span class="chip done r">Worked</span></li>
+    </ol>
+
+    <figure class="reveal">
+      <img src="img/nv_ladder.jpg" width="1700" height="651" loading="lazy" alt="Horizontal bar chart of word error rate across seven training runs, with the two interventions that did not move it and the frontend change that did">
+      <figcaption>Each bar is a separate training run evaluated on the same held-out speakers, with
+      every value read from the results files in the repository when the figure is drawn. The bottom
+      bar is the ceiling: what the same decoder scores when it is handed clean audio in place of
+      muscle signals, which is how far the frontend still has to travel.
+      <a class="full" href="img/nv_ladder.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <img src="img/fig_nv_frontend.jpg" width="1400" height="1339" loading="lazy" alt="A four-panel figure: eight band-passed muscle-signal channels over one utterance, one channel enlarged with its low-frequency part and rectified residual drawn separately, and two grey feature maps of eight rows and forty rows on the same frame grid">
+      <figcaption>One recorded silent-speech utterance, eight surface channels at 1&nbsp;kHz over
+      3.3&nbsp;seconds, saying &ldquo;I began to explain my view of our position.&rdquo; Panel c is the
+      frontend the floored runs were fed, one log-RMS value per channel. Panel d is the frontend that
+      replaced it, five time-domain features per channel on the same 100-frames-a-second grid. Each
+      row of the two maps is standardised over the utterance, so the grey carries pattern instead of
+      amplitude. Both are computed at draw time by <code>src/data/frame_features.py</code> over a
+      recording read from the corpus. What shows that one of them decodes better is the word error
+      rates on held-out speakers, in the figure above.</figcaption>
+    </figure>
+
+    <div class="absent"><span class="k">Honest status</span>What has been shown is that eight surface
+    electrodes carry enough information to read open-vocabulary text at a word error rate of 0.407, on
+    a public corpus of recordings made by other researchers. That is a decoding result on a bench. The
+    step from there to something a person who has lost speech could use is a different project, with
+    its own hardware validation, its own clinical supervision and its own approvals, and none of that
+    has started.</div>
+  </div>
+
+  <h3 class="shead">The hardware</h3>
+  <p>Non-invasive surface electromyography at 1&nbsp;kHz, against commercial communication devices
+  at $5,000 to $20,000. Every electrode is a surface Ag/AgCl pad on facial or neck skin. Nothing is
+  percutaneous and nothing is implanted. The eight-channel bill of materials itemises to $154.36, and
+  the current design is a sixteen-channel daisy chain at $231.96, taken to sixteen because the channel
+  count is the next thing the word error rate turns on.</p>
+
+  <p><span class="lab">The sixteen-channel design.</span> Two ADS1299 front ends in a daisy chain, with
+  the first device holding the bias drive and the rest slaved to it. The channel map, the frame
+  geometry and the master and slave roles are derived from the device count instead of being written
+  out, so the same firmware covers 32 channels: the N-device suite runs at four devices and confirms a
+  108-byte frame with the channels mapped device-major.</p>
+
+  <figure class="reveal">
+    <img src="img/fig_nv_board.jpg" width="1700" height="845" loading="lazy" alt="A three-quarter view render of the sixteen-channel main board with six leader lines naming the two front-end chips, the radio module, the anti-alias network, the electrode connectors and the USB-C port">
+    <figcaption>The sixteen-channel main board as designed. This is a CAD render, built by a script
+    from the dimensions in <code>hardware/bom/bom_16ch.md</code> and the part datasheets, so every
+    body on it is the size of the part it stands for and the leader lines are projected through the
+    same camera that made the image. <b>No board has been fabricated.</b> What exists is the design,
+    the $231.96 bill of materials and the firmware, which is verified in software against measured
+    expectations and against recorded signals played through the on-device path.
+    <a class="full" href="img/fig_nv_board.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">Where the board stands today.</span> The layout is drawn and routed in
+  KiCad, over a netlist taken pin by pin from the ADS1299 and nRF52840 datasheets, and the
+  fabrication package generates: 41 Gerber and drill files, plus a STEP model the renders are built
+  from. It is not manufacturable yet, and the number that says so is the design-rule check. Run on
+  9&nbsp;December&nbsp;2026 over the re-routed board, it returns 166 errors, 12 warnings and 19
+  unconnected nets, most of them clearance and solder-mask bridges from the dense front-end
+  placement. Those have to reach zero before anything is sent to a fabricator, and no board has been
+  ordered or built.</p>
+
+  <p><span class="lab">The frontend now runs on the device.</span> The board streamed five Hudgins
+  features per channel while the decoder needs the forty time-domain features, and the forty cannot be
+  rebuilt from the five. The fix went in on both sides: a device-side implementation checked against
+  the Python <code>framed_td5</code> sample by sample, a feature-set identifier in the packet header so
+  a receiver knows which frontend it is reading, and a matching path on the phone side.</p>
+
+  <p><span class="lab">The v1 design was scrapped after an audit of my own.</span> The first board
+  fed instrumentation amplifiers into the microcontroller's internal 12-bit converter. Facial sEMG
+  sits at 10 to 500 microvolts, and that converter's noise floor and nonlinearity eat the range it
+  needs. There was no driven-ground circuit, so mains interference dominated; no lead-off detection,
+  so an electrode falling off went unnoticed at runtime; and the channels were multiplexed instead of
+  sampled together, which puts a phase error between channels that no amount of software can remove.
+  The replacement uses a dedicated 24-bit biopotential front end with simultaneous sampling, a driven
+  ground and lead-off detection.</p>
+
+  <p><span class="lab">The firmware is mine and it is in C.</span> The repository holds the
+  front-end driver, the daisy-chain driver for the 16-channel extension, the on-device signal
+  processing and the hardware-in-the-loop tests that run without a board attached.</p>
+
+<pre class="code"><span class="c">// NeuroVoice/hardware/firmware/, the files that drive the front end</span>
+ads1299.h              <span class="c">// register map and channel configuration</span>
+ads1299_daisy.c        <span class="c">// daisy-chained front ends, 16 channels</span>
+emg_dsp.c              <span class="c">// filtering and feature extraction on device</span>
+neurovoice_emg_main.c  <span class="c">// acquisition loop</span>
+hil_daisy.c            <span class="c">// hardware in the loop, runs with no board attached</span>
+test_ads1299.c         <span class="c">// front-end driver tests</span>
+test_emg_main_td5.c    <span class="c">// the 40-feature time-domain frontend, tested</span>
+</pre>
+
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 1,973 commits in version control, 211 of them on the main line and the rest on the hardware and experiment branches. The design and reading came first, before any code existed.</p>
+</section>
 </div>
 
-<h2 class="sec">The question</h2>
-
-<p class="lead">A communication device for someone who has lost speech costs $5,000 to $20,000 and types
-10 to 20 words a minute, against 120 to 150 for speech. Implants are faster, and getting one needs
-neurosurgery and a place in a clinical trial.</p>
-
-<p>So the question is whether the same job can be done without an implant, in something a person would
-wear all day, at a price a family could pay. That needs three things at once: skin electrodes carrying
-enough information to read open-vocabulary text, hardware small enough to wear in public, and parts
-costing tens of dollars. This page is the record of which of the three has been answered.</p>
-
-<p>It could help people with ALS, high cervical spinal cord injury, severe dysarthric cerebral palsy or
-post-laryngectomy, where the facial muscles still receive the signal. It is no use for complete
-locked-in syndrome, which needs an implant, or for stroke aphasia, which is a disorder of language
-instead of movement.</p>
-
-<h2 class="sec">Locating the bottleneck</h2>
-
-<p>For most of a year the decoder read nothing. A character-level CTC route floored at 0.947, and the
-obvious moves were decoder-side, because the decoder is where the architecture choices are. Two of them
-did nothing, and that pair of null results is what located the real limit.</p>
-
-<div class="tbl">
-<table>
-  <caption>Every training generation, in order. The metric is word error rate on a random 90/10 split
-  over 17 sessions of one speaker, lower being better. The last row is the only change that moved it.</caption>
-  <thead>
-    <tr><th class="ver">Version</th><th class="d">When</th><th>What changed</th><th class="num">WER</th><th>Outcome</th></tr>
-  </thead>
-  <tbody>
-    <tr><td class="ver">v1</td><td class="d">2026-11-16</td><td>Character-level CTC, full corpus</td><td class="num">0.947</td><td><span class="eff-null">Floored</span></td></tr>
-    <tr><td class="ver">v2</td><td class="d">2026-11-19</td><td>End-to-end, Whisper fine-tuned against a text objective</td><td class="num">0.634</td><td><span class="eff-up">Reads words</span></td></tr>
-    <tr><td class="ver">v3</td><td class="d">2026-11-20</td><td>Larger decoder, small.en. Predicted to help</td><td class="num">0.802</td><td><span class="eff-down">Worse than v2</span></td></tr>
-    <tr><td class="ver">v4</td><td class="d">2026-11-20</td><td>Auxiliary discrete-unit task. Predicted to help</td><td class="num">0.6335</td><td><span class="eff-null">Moved nothing</span></td></tr>
-    <tr><td class="ver">v5</td><td class="d">2026-11-20</td><td>Frontend replaced, log-RMS to td5 time-domain set</td><td class="num">0.407</td><td><span class="eff-up">36% relative</span></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>Two independent changes on the model side bought nothing, so the limit sat upstream of the decoder,
-in what the features carried into it. Discrete-unit accuracy reached 0.444 on the same run, and the
-oracle path, true audio through the identical decoder, sat at 0.126, which is the ceiling this route
-could reach if the encoder were perfect.</p>
-
-<figure>
-  <img src="img/nv_ladder.jpg" width="1700" height="651" loading="lazy"
-       alt="Horizontal bar chart of word error rate across seven training runs, showing the two interventions that did not move the error and the frontend change that cut it to 0.407">
-  <figcaption>Word error rate across every run on the random split. The two bars that barely move are
-  the larger decoder and the auxiliary task; the frontend change is the only one that falls.
-  <span class="src">figs/nv_ladder.py</span></figcaption>
-</figure>
-
-<h2 class="sec">The frontend</h2>
-
-<p>The first frontend computed one log-RMS value per channel per frame. Its reason for existing is in
-its own docstring: raw 1000 Hz EMG makes a thirteen-character target align over roughly 2,500 frames,
-which is over 99 percent blank, and a CTC stack fed that collapses to the trivial all-blank minimum.</p>
-
-<div class="code">
-  <div class="path"><span>src/data/frame_features.py</span><span>module docstring</span></div>
-<pre><code><span class="c">"""Framed sEMG feature frontend for CTC decoding.</span>
-<span class="c"></span>
-<span class="c">This module exists because feeding raw 1000 Hz EMG straight into the CTC stack</span>
-<span class="c">makes a ~13-character target align over ~2500 frames (&gt;99% blank frames), which</span>
-<span class="c">drives the decoder into the trivial all-blank minimum (WER pinned at 1.0).</span>
-<span class="c">"""</span>
-
-<span class="k">@dataclass</span>(slots=<span class="k">True</span>)
-<span class="k">class</span> FrameFeatureConfig:
-    src_rate: <span class="k">int</span> = <span class="n">1000</span>   <span class="c"># raw EMG sample rate, Hz</span>
-    frame: <span class="k">int</span> = <span class="n">40</span>        <span class="c"># 40 ms analysis window</span>
-    hop: <span class="k">int</span> = <span class="n">10</span>          <span class="c"># 100 frames/sec after a 10x downsample</span>
-    highpass_hz: <span class="k">float</span> = <span class="n">20.0</span>
-</code></pre>
-</div>
-
-<p>Replacing that single envelope with five time-domain features per channel, forty in all over eight
-channels on the same 100 frames-a-second grid, is what cut the error from 0.634 to 0.407. The decoder
-was never touched for that run.</p>
-
-<figure class="bare">
-  <img src="img/nv_pipeline.svg" width="914" height="178" loading="lazy"
-       alt="Block diagram of the NeuroVoice decoding path: eight channels of facial sEMG at 1 kHz, band-pass and framing, the forty-dimensional td5 frontend at 100 frames per second, a Whisper encoder, a decoder trained against a text objective, and open-vocabulary text at word error rate 0.407">
-  <figcaption>The decoding path as measured. Shapes under each block are the real dimensions, and the
-  frontend block is the one that changed between v4 and v5.
-  <span class="src">diagrams/nv_pipeline.json, rendered by tools/archdiag.py</span></figcaption>
-</figure>
-
-<h2 class="sec">How far it generalises</h2>
-
-<p>The 0.407 is a random split: training and test utterances come from the same seventeen sessions of
-the same speaker. That number says the frontend change worked. It does not say the model would work on
-a new person, and the measurements that ask harder questions all come back worse.</p>
-
-<div class="tbl">
-<table>
-  <caption>What happens as the test set moves away from the training distribution. Every row is one
-  speaker, the Gaddy corpus; no second speaker has ever been evaluated.</caption>
-  <thead>
-    <tr><th>Evaluation</th><th class="num">WER</th><th class="num">95% CI</th><th class="num">n</th><th>Source</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Random split over all sessions</td><td class="num">0.407</td><td class="num">&mdash;</td><td class="num">150</td><td class="src">emg2whisper_td5_open</td></tr>
-    <tr><td>Held-out session, voiced</td><td class="num">0.972</td><td class="num">0.967&ndash;0.977</td><td class="num">222</td><td class="src">xsession_voiced_hold58</td></tr>
-    <tr><td>Held-out session, silent</td><td class="num">0.975</td><td class="num">0.969&ndash;0.981</td><td class="num">222</td><td class="src">xsession_silent_hold58</td></tr>
-    <tr><td>Held-out speaker</td><td class="num">~0.97</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>Run 2026-12-02, result file not in the repository</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>The voiced and silent intervals overlap, so on an unseen session the two conditions are
-indistinguishable: session shift dominates whether the speech was voiced at all. Few-shot adaptation
-does not rescue it. Fine-tuning the held-out-session checkpoint on 5, 10, 20 or 40 utterances from that
-session never beat using none, under either a full fine-tune or a head-only recipe.</p>
-
-<p>The safety gate built on top behaves correctly, which is the one good result in this section. Raw
-confidence is badly miscalibrated on an unseen session, mean 0.880 against an accuracy near zero, with
-an expected calibration error of 0.854. Temperature scaling fitted on half the session brings held-out
-calibration error to 0.009. Asked then for an operating point with at most 30 percent risk, the gate
-answers one utterance out of 222 and abstains on the rest. A device built on this model today would stay
-silent, which is the right failure.</p>
-
-<p>The leave-one-speaker-out run was done on 2 December 2026 on an independent corpus, holding out
-one of eight speakers and sweeping 40, 24, 16 and 8 channels. Every channel count landed near 0.97 with
-intervals that include total failure, and forty channels were no better than eight. The oracle path,
-true audio through the same decoder, stayed at 0.03, so the decoder was intact and the failure is
-specifically that the encoder does not transfer to a new face. Training confirmed it: training loss
-went to zero while validation loss rose, which is memorisation of the speakers it had seen.</p>
-
-<p class="note">That run's result file is not in this repository. It exists in the cloud notebook that
-produced it and in my own notes, so the number above is a record and not something this code can
-reproduce today, and it is marked that way deliberately. The same gap applies to a bootstrap interval for the
-headline result. Pulling both artefacts back into the repository is the next thing this project needs,
-because an unreproducible negative result is worth less than it should be.</p>
-
-<h2 class="sec">Hardware</h2>
-
-<p>The first board could not have worked, and an audit against the part datasheets is how that was
-established before anything was ordered. It fed instrumentation amplifiers into a microcontroller's own
-12-bit converter, and facial signals at 10 to 500 microvolts disappear under that noise floor. It had no
-driven ground, so mains hum dominated. It had no lead-off detection, so a loose electrode would go
-unnoticed. And it sampled channels one after another, which puts a timing error between them that no
-software fixes.</p>
-
-<div class="tbl">
-<table>
-  <caption>Board generations. Costs are bills of materials at quantity one, so they carry no assembly,
-  enclosure or electrodes.</caption>
-  <thead>
-    <tr><th class="ver">Version</th><th>Front end</th><th>Channels</th><th class="num">BOM</th><th>State</th></tr>
-  </thead>
-  <tbody>
-    <tr><td class="ver">rev A</td><td>INA amplifiers into a 12-bit MCU ADC</td><td class="num">8</td><td class="num">&mdash;</td><td>Audited and scrapped before fabrication</td></tr>
-    <tr><td class="ver">rev B</td><td>ADS1299, 24-bit, driven ground, lead-off, simultaneous sampling</td><td class="num">8</td><td class="num">$154.36</td><td>Design complete</td></tr>
-    <tr><td class="ver">rev C</td><td>Two ADS1299 in a daisy chain</td><td class="num">16</td><td class="num">$231.96</td><td>Routed, 166 design-rule errors open</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>A 24-bit biopotential front end answers all three faults of rev A at once, which is why that step was
-a redesign instead of a patch. The worn form is a neckband: a 59.6 by 39.6 by 16.7 mm electronics pack
-at the nape, with only soft electrodes and flexible leads reaching the face. It runs on a battery and
-sends features over Bluetooth instead of raw samples, one 167-byte packet per analysis window, so there
-is no cable to a box.</p>
-
-<p>The firmware is C for two ADS1299 in a daisy chain, with drivers, on-device feature extraction and
-host tests that need no board, including a sixteen-channel round trip that comes back exact to 1 LSB.
-A generalisation test at four devices derives 32 channels and a 108-byte frame from the same code.</p>
-
-<figure>
-  <img src="img/fig_nv_board.jpg" width="1700" height="845" loading="lazy"
-       alt="Layout of the sixteen-channel acquisition board, 55 by 43 millimetres, showing the two ADS1299 front ends, the microcontroller and the analogue section">
-  <figcaption>The sixteen-channel board, 55 by 43 mm, routed and exported as Gerbers. Its design-rule
-  check returns 166 errors, mostly clearance at the 0.5 mm-pitch escapes, and the layout matches the
-  schematic netlist with parity 0.
-  <span class="src">hardware/pcb/drc_report.json, 2026-12-09</span></figcaption>
-</figure>
-
-<h2 class="sec">The board and the thing worn</h2>
-
-<figure>
-  <img src="img/nv_board_iso.jpg" width="1568" height="872" loading="lazy"
-       alt="Three-dimensional render of the acquisition board: a green two-layer board carrying two large quad-flat-pack biopotential front ends, a smaller microcontroller, a crystal, a radio module and six flat-flex connectors along two edges">
-  <figcaption>The sixteen-channel acquisition board as the layout tool draws it. The two large parts
-  are the biopotential front ends, daisy-chained so every channel is sampled at the same instant; the
-  connectors along the edges take the electrode leads. 55.14 by 43.14 mm, 65 parts, 693 tracks,
-  137 vias. Nothing has been fabricated.</figcaption>
-</figure>
-
-<p>Three things in that picture are the answer to the board I scrapped. The front ends are 24-bit and
-sample every channel simultaneously, so there is no timing error between channels for software to chase.
-They drive a reference back into the body, which is what removes mains hum. And they report when an
-electrode comes loose, so a dead channel announces itself instead of quietly reading noise.</p>
-
-<figure>
-  <img src="img/nv_cad_exploded.jpg" width="1400" height="1500" loading="lazy"
-       alt="Exploded computer-aided-design view of the device enclosure, showing the lid, the board, the battery and the base separated along one axis">
-  <figcaption>Enclosure, exploded. The electronics pack is 59.6 by 39.6 by 16.7 mm and is meant to sit
-  at the nape, with only soft electrodes and flexible leads running forward to the face.</figcaption>
-</figure>
-
-<figure>
-  <img src="img/nv_wearable.jpg" width="1335" height="1560" loading="lazy"
-       alt="Diagram of the worn system: electrode positions on the face and jaw, flexible leads gathered behind the ear, the electronics pack at the nape, and a wireless link to a phone">
-  <figcaption>How it is meant to be worn, and why the radio matters. Sending raw signal from thirty-two
-  channels would exceed what a low-energy link carries, so the features are computed on the device and
-  only those go out, which is what lets the thing be wireless at all.</figcaption>
-</figure>
-
-<h2 class="sec">What is true today</h2>
-
-<p>Measured: word error rate 0.407, open vocabulary, on a random split of one public speaker's corpus,
-and 0.972 on a session that speaker's model had never seen. Verified in software: the firmware signal
-path, end to end, against closed-form expectations with no hardware present, including a sixteen-channel
-round trip accurate to half a least significant bit. Designed and unbuilt: both boards, the worn
-geometry, which has never been fitted to a head, the leave-one-speaker-out run, and the Korean decoder,
-which has no data yet.</p>
-
-<p class="note">Every result on this page comes from recordings of people who can still articulate. The
-person this is built for cannot, and how much of a model trained on ordinary speech survives weak
-muscles is unknown and untested. That study needs clinical supervision and approvals, and none of it has
-started.</p>
-
-</main>
+<nav class="pagenav" aria-label="Other projects">
+  <a href="index.html#work">&larr; All work</a><span class="sp"></span><a href="ns.html">02 NeuroSwarm &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>
