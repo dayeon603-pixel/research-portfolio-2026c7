@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two competition entries &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; Competition work</span>
+</div>
+
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>Two entries that produced findings and no placements</h1>
+  <p class="sub">A reasoning fine-tune for a 30-billion-parameter hybrid model, and a game-playing bot.
+  Neither has a rank on record. Both produced something I would still defend.</p>
+  <dl class="docmeta">
+    <dt>Period</dt><dd>June 2026</dd>
+    <dt>Placements</dt><dd><strong>None.</strong> The first missed its deadline during a chain of
+    cloud build failures and was never submitted; the second has only ladder ratings, no standing</dd>
+  </dl>
+</div>
+
+<h2 class="sec">A fine-tune that silently trained nothing</h2>
+
+<p class="lead">The competition's model is a hybrid: 52 layers of which only six are attention, the rest
+a state-space architecture. The standard way to fine-tune cheaply is to attach small adapters to named
+weight matrices, and the organisers' own demo names the state-space projections among its defaults.</p>
+
+<p>Those adapters do nothing. The state-space layers hand their weight tensors straight to custom GPU
+kernels without ever calling the module's forward method, so an adapter attached there is never
+executed. Training runs, loss moves because the other layers move, and the adapter you think you are
+training is inert. The demo appears to work because an untrained adapter is the identity, so nothing
+looks wrong.</p>
+
+<p>Once found, I put it in the code instead of a comment: the trainer raises if any target matches
+those names. That is the part of this entry I would defend, because it is a failure mode with no error
+message.</p>
+
+<div class="code">
+  <div class="path">configs/train.yaml, enforced at src/sft_train.py</div>
+  <pre><code>#  Do NOT target Mamba in_proj / out_proj.
+#  The weights go straight to the fused CUDA kernels, so the module's
+#  forward() never runs and the adapter is a silent no-op at train time.
+#  The trainer raises instead of training something that cannot learn.</code></pre>
+</div>
+
+<h2 class="sec">Reverse-engineering the benchmark</h2>
+
+<p>The hidden benchmark was recoverable from its training data as six families of rule-discovery
+problems. I wrote exact solvers for them, which is what lets a fine-tuning set be built with no label
+noise at all: every answer is produced by a program that is right by construction. Three families solve
+completely, at 1,597 of 1,597, 1,594 of 1,594 and 1,576 of 1,576 against ground truth. One solves to
+about 41 percent in closed form and one only partly. The pipeline carries 509 tests, which I
+re-collected while writing this page.</p>
+
+<p class="note">Four fine-tuning runs are recorded in the engineering log, rising from about 0.53 for
+the untouched model to 0.72, with the step from attention-only adapters to adapters on the feed-forward
+layers worth most of it. I am marking those as unverified: they exist as log prose with no result file,
+no checkpoint metric and no saved run, and they happened after the deadline. They are not a competition
+score and I am not presenting them as one.</p>
+
+<h2 class="sec">A bot, and eleven ideas that lost to it</h2>
+
+<p>The second entry is a bot for a continuous-space strategy game. The step that mattered was building
+an exact copy of the game engine inside the bot, verified to match step for step, so candidate moves
+could be scored by playing them forward instead of by a hand-written heuristic. That took the rating
+from roughly 510 to 819.</p>
+
+<p>After that, two parameters helped and everything else did not. Looking fourteen moves ahead instead
+of twelve, and considering 64 candidate moves instead of 44, reached about 848, the project's best.
+Looking sixteen ahead was worse. So were eleven separate ideas, each measured against the simulator bot
+before being dropped: active defence at 44 percent, funnelling at 5, modelling the opponent at 38,
+two-ply minimax at 10, a learned value function between 0 and 12, a cloned policy network at 6, and
+self-play reinforcement.</p>
+
+<p>The useful mistake is in there. For a while I tuned against self-play, and self-play was mirror
+testing: both sides shared the same flaw of hoarding ships, so aggression looked good and defence looked
+bad. Downloaded ladder replays said otherwise, that the bot was winning 3 of 11 real games while
+deploying only 38 percent of what it had. The lesson is that a test environment sharing your own bug
+confirms you.</p>
+
+<p class="note">Two code comments disagree about the same configuration's rating, 824 in one and 828 in
+the other, and there is no result file to settle it, so I quote a range. The last variant errored out of
+validation on deadline day, so its idea was never tested on the real board.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Established: that adapters on this architecture's state-space projections are a silent no-op, with
+the mechanism and the consequence that the official demo trains nothing, now enforced in code. Measured:
+exact solvers at 100 percent on three of six families over 9,500 rows, and a rollout bot from 510 to
+about 848 with eleven alternatives measured and rejected. Not on record: any placement in either, and no
+artefact behind the fine-tuning numbers.</p>
+
+</main>
+</body>
+</html>

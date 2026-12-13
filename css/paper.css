@@ -164,3 +164,6 @@ td .eff-null{color:var(--ink-3)}
   width:min(100%,var(--page));margin:2rem auto}
 .cmp figure{margin:0}
 @media (max-width:720px){.cmp{grid-template-columns:1fr}}
+
+/* figure allowed to run to full page width */
+figure.wide{width:min(100%,var(--page))}
