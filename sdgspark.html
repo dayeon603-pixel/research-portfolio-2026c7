@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 SDG Spark and SDGTi &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">20 &middot; Research portfolio</p>
+  <h1>SDG Spark, and the test inside it</h1>
+  <p class="ptag">Can a teenager be matched to real opportunities without an account, a login, or anything stored about them?</p>
+  <span class="pstate ">Built and checked, nothing validated about people</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To hand a teenager dated, real opportunities that match what they would actually do, and to collect nothing about them in exchange.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="sdgspark">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">20</div>
+      <div>
+        <h2><span class="vh">20 </span>SDG Spark, and the test inside it</h2>
+        <p class="psub">A sixteen-type test, a daily opportunity scraper, and an audit of my own design</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A teenager answers 36 forced-choice questions, gets one of 16 changemaker types, and is
+      handed real dated opportunities that match. No account, no login, nothing stored about them.
+      Two things share one site: SDGTi is the test, and SDG&nbsp;Spark is everything around it, the
+      result page, the character art, the opportunity feed and the shareable card.</p>
+
+      <p><span class="lab">The test is inherited, and that is worth saying plainly.</span> 36 items
+      over four binary axes of ten, nine, nine and eight questions, scored to one of sixteen
+      four-letter codes. The items and the scoring were ported from an earlier site and only the
+      wording has been touched since, so the test was not designed here and this page does not
+      present it as though it were.</p>
+    </div>
+
+    <figure class="reveal">
+      <img src="img/sdg_map.jpg" width="1280" height="800" loading="lazy" alt="A world map with OpenStreetMap tiles and attribution, scattered markers showing youth opportunities, and a side list of dated entries">
+      <figcaption>Opportunities on a map. The tiles are OpenStreetMap with attribution; the markers
+      come from the daily job below, so every pin on it has a date and a source.
+      <a class="full" href="img/sdg_map.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
+      <p><span class="lab">The opportunity feed is the engineering.</span> A 685-line Python job
+      runs every morning at 05:17 UTC. It reads five public sources over nine feed paths with no API
+      keys, caps each at five megabytes and twenty seconds with a polite delay between requests,
+      drops anything undated or older than sixty days, de-duplicates on fuzzy title match, and tags
+      each item with up to four goals. The tagging is keyword and pattern matching and not a model,
+      which is both the honest description and the right engineering: a wrong tag here sends a
+      teenager to the wrong application. The job runs its tests before it fetches anything and
+      commits only the data file, so a failure leaves yesterday's data in place instead of writing
+      something broken.</p>
+
+      <p><span class="lab">An audit of my own design.</span> In December I went through the site
+      asking which parts of it look the way a generated site looks. Eleven specific tells came out
+      of that, and the fix was not a repaint. The opportunities page had grown to roughly eighteen
+      thousand pixels of scroll and the rebuilt one is about seven. The home page went from roughly
+      five thousand to sixteen hundred.</p>
+    </div>
+
+    <div class="grid2">
+      <figure class="reveal">
+        <img src="img/sdg_before-home-d1280.jpg" width="1280" height="900" loading="lazy" alt="The home page before the rebuild: section after section, each one full width and similar in visual weight, running far down the page">
+        <figcaption>Before. Section after section, each one full width and similar in weight.
+        <a class="full" href="img/sdg_before-home-d1280.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/sdg_after-home-d1280.jpg" width="1280" height="900" loading="lazy" alt="The rebuilt home page at the same width and scale, about a third as tall, with fewer and more differentiated sections">
+        <figcaption>After, at the same width and scale. About a third as tall.
+        <a class="full" href="img/sdg_after-home-d1280.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="col">
+      <p>Three directions were mocked up and one was dropped on an honesty objection: it presented
+      the types as collectible cards, which implies a collection a user cannot actually have. The
+      accessibility and layout checks are part of the build, and the current pass is zero violations
+      across 82 automated checks and 125 of 125 on an overflow sweep.</p>
+
+      <p><span class="lab">What I will not claim.</span> The site's data file carries a string
+      reading several thousand youth connected, and another naming a number of countries. Both are
+      inherited from the earlier site and neither has a source. The code sets the displayed count to
+      null on purpose, with a comment saying a frozen number would read as made up, so nothing is
+      shown. They should be deleted from the data as well, because a string that exists will
+      eventually be wired back up by someone.</p>
+
+      <p><span class="lab">The test has no psychometrics.</span> No reliability, no item analysis,
+      no validation against anything, and no respondent data. Sixteen types is a satisfying
+      structure and that is not evidence that it measures anything.</p>
+    </div>
+
+    <div class="absent"><span class="k">Honest status</span>Built and checked: 36 items and 16 types
+    counted out of the data, five languages agreeing across three files, a daily scraper with its
+    own test suite on a real schedule, share cards whose browser rendering is byte-identical to the
+    original tool across 96 fixtures, and clean accessibility and overflow sweeps. <b>Not
+    validated:</b> everything about people. There is no analytics of any kind in the codebase, by
+    choice, so I cannot tell you how many people have used it, and there is no psychometric evidence
+    for the test. Not shipped: the redesign and every feature branch, none of which is merged, so
+    the deployable site is still the one the audit was written about.</div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> November to December 2026, sole builder. The test is inherited from an earlier site; the feed, the share cards, the checks and the redesign audit are new.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="halo.html">&larr; 19 HALO</a><span class="sp"></span><a href="synaptic.html">21 SYNAPTIC &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

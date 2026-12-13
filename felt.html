@@ -87,6 +87,67 @@
     13&nbsp;&plusmn;&nbsp;0.15&nbsp;mm.</p>
   </div>
 
+  <p><span class="lab">The product as it is now designed.</span> Built as solids in CadQuery and
+  rendered in Blender from those solids. It is a design: no powered device has been assembled.</p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/felt_product_exploded.jpg" width="1400" height="1330" loading="lazy" alt="A seven-layer exploded view: top shell with keys, a perforated face plate, the pin layer, two white guide plates, a copper coil plate, a green circuit board and a base tub">
+      <figcaption>Seven layers. The pins run in the two white guide plates and are driven by the
+      coil plate beneath them.
+      <a class="full" href="img/felt_product_exploded.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/felt_section.jpg" width="1400" height="784" loading="lazy" alt="A corner cutaway showing pins sitting in white guide bores above orange coil bodies, with the circuit board and case wall behind">
+      <figcaption>Cut at the corner: one pin, one bore, one coil, repeated a thousand times.
+      <a class="full" href="img/felt_section.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/felt_hero.jpg" width="1400" height="1008" loading="lazy" alt="A three-quarter render of the finished concept: a cream case with a dark thirty-two by thirty-two pin field, a subset of pins raised, a palm rest, five shaped keys with raised braille, a gold home key and a speaker grille">
+    <figcaption>The device as intended, with a pattern standing on the field. The keys are shaped
+    differently from one another on purpose, so a hand finds the right one without looking, and the
+    home key is the one your thumb lands on first.
+    <a class="full" href="img/felt_hero.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">And the hardware that does exist.</span> These are photographs, not renders.
+  What is in them is a three-dimensionally printed mock-up: a housing, a guide plate and printed
+  pins. <b>There are no electronics in it.</b> It exists to answer whether the geometry can be
+  printed at pitch and whether a hand can read it, and it answered both.</p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/felt_photo_read.jpg" width="2000" height="1500" loading="lazy" alt="A photograph taken side on: a hand lying flat across a printed plate, with a row of green printed pins protruding between the fingers">
+      <figcaption>A hand across the plate, pins standing between the fingers. This is the test the
+      renders cannot do.
+      <a class="full" href="img/felt_photo_read.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/felt_photo_hand.jpg" width="2000" height="1500" loading="lazy" alt="A photograph of a hand resting on the printed housing with fingertips among the raised pins">
+      <figcaption>Resting position. The pins are printed and pushed by hand, not driven.
+      <a class="full" href="img/felt_photo_hand.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/felt_sdf.jpg" width="1496" height="777" loading="lazy" alt="Two panels: a signed-distance-field heatmap of the letter A with a yellow zero contour and a colour scale, and the thirty-two by thirty-two pin mask that results, with the up and down counts given">
+    <figcaption>How a shape becomes a pattern. The letter is turned into a field whose zero contour
+    is its outline, and the pins that fall inside it are the ones raised. Doing it this way means
+    any shape with an outline can be rendered, which is what makes a graph or a circuit diagram
+    possible and not only text.
+    <a class="full" href="img/felt_sdf.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/felt_lesson.jpg" width="1716" height="1276" loading="lazy" alt="A twenty-two panel storyboard of a Korean school lesson on the coordinate plane, each step drawn as a thirty-two by thirty-two pin grid with elements colour-coded and a legend">
+    <figcaption>A whole school lesson on the coordinate plane, every step as a pin grid. This is
+    the simulator and not hardware, which the figure says on its own face, and it is the part of
+    the project that is finished: the content pipeline works even though the device does not exist.
+    <a class="full" href="img/felt_lesson.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 30 commits in version control. The design and reading came first, before any code existed.</p>
 
   <figure class="reveal">

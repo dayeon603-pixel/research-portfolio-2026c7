@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 Repairing a backdoored detector &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">22 &middot; Research portfolio</p>
+  <h1>Repairing a detector somebody had poisoned</h1>
+  <p class="ptag">Given a model with a backdoor in its weights and no clean copy, can the clean behaviour be recovered?</p>
+  <span class="pstate ">379.05 to 233.41 on a withheld scorer</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To recover the behaviour of a clean model from a poisoned one, using two thousand unlabelled images and twenty annotated ones.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="debris">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">22</div>
+      <div>
+        <h2><span class="vh">22 </span>Repairing a detector somebody had poisoned</h2>
+        <p class="psub">A European Space Agency security challenge, scored live and twice a day</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A satellite-streak detector was shipped with a backdoor in its weights. Given the poisoned
+      model, two thousand unlabelled images and twenty annotated ones, recover the behaviour of the
+      clean model that nobody will show you. The scoring model is withheld, so nothing could be
+      computed offline: every number on this page came back from a live submission, and there were
+      two attempts a day.</p>
+
+      <p><span class="lab">Rebuilding the model before touching it.</span> The detector was
+      distributed in a framework that would not build on my machine, so the first week went on
+      reimplementing the architecture directly and recovering the anchor geometry analytically from
+      what the weights implied: a single scale, one level, a base size at twice the stride, aspect
+      ratios on a one-two-five grid. The check that this was right is that my reimplementation
+      reproduces the organiser's own sample output to six significant figures. Without that, every
+      later measurement would have been about my reconstruction instead of about the poison.</p>
+
+      <p><span class="lab">The search that found nothing, and what it ruled out.</span> The natural
+      first idea is that poisoned detections look different if you crop them out and inspect them.
+      So I built seven families of signals plus deep features and tested them with the confidence
+      matched, so the test could not just rediscover that poisoned boxes are confident. It found
+      nothing. Pooled leave-one-out area under the curve was 0.565 at p&nbsp;=&nbsp;0.21, which is
+      chance, and the principal-component anomaly score was 0.46, below chance. That is a real
+      result: the poison sits on the same manifold as genuine streaks, so no filter that looks only
+      at the crop can separate them. It also redirected everything after it, because if the crop
+      does not carry the signal, the model's response to the whole image has to.</p>
+    </div>
+
+    <figure class="reveal">
+      <img src="img/debris_ladder.png" width="1700" height="900" loading="lazy" alt="A horizontal bar chart of thirteen live submission scores, lower being better, with the best repair drawn dark and a same-size confidence-cut control drawn in red">
+      <figcaption>Every scored attempt. Thirteen submissions, each one a live score against a
+      withheld model. The dark bar is the best repair at 233.41, down from 379.05 untouched. The
+      highlighted bar is the control: a plain confidence cut keeping <em>exactly the same number</em>
+      of detections. Parsed by a script from the analysis document's own results table.
+      <a class="full" href="img/debris_ladder.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
+      <p><span class="lab">The control is the part that carries the result.</span> Ranking
+      detections by how real an ensemble of unlearned models thinks they are, and keeping 617,
+      scores 237.41. Keeping the same 617 by raw confidence instead scores 265.99. Since the two
+      rankings correlate at 0.82, that 29-point gap is the fraction of the signal that is genuinely
+      about the poison and not about confidence. Without the matched control, the whole improvement
+      could have been confidence in disguise.</p>
+    </div>
+
+    <p class="steps-title">Things that should have helped and did not, which is most of the project</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Every confidence transform</span><span class="v">four settings</span>All four made it worse, which says the best transform is to leave confidence alone and that only the choice of which detections to keep matters.<span class="chip no r">Worse</span></li>
+      <li class="fail"><span class="h">A larger ensemble</span><span class="v">more unlearned models</span>No improvement.<span class="chip no r">No effect</span></li>
+      <li class="fail"><span class="h">Two kinds of weight pruning</span><span class="v">strict subset</span>Worse than the gate, and the counts say why: the pruned output removes 1,499 detections and recovers none.<span class="chip no r">Worse</span></li>
+      <li class="fail"><span class="h">An activation classifier that works</span><span class="v">leave-one-out rank 0.96</span>It separates poisoned from clean detections almost perfectly. Folding that into the gate scored 247.26, worse than 233. Being able to tell two things apart is not the same as knowing which to keep.<span class="chip no r">Worse, instructively</span></li>
+    </ol>
+
+    <div class="col">
+      <p><span class="lab">A conclusion of mine that the leaderboard refuted.</span> I had written
+      that the gap to the leaders needed information not available in the poisoned model plus twenty
+      examples, and called the plateau near 237 an entanglement floor. Then six independent teams
+      converged in a band between 145 and 150. Six teams reaching the same place from the same
+      public data means the method is reproducible without the clean model, so my floor was not a
+      property of the task. It was a property of post-hoc subtractive methods, which is the only
+      family I had tried.</p>
+    </div>
+
+    <div class="absent"><span class="k">Honest status</span>Measured on a withheld scorer: 379.05
+    untouched, 233.41 repaired, with a same-size control showing 29 points of the improvement is
+    specific to the poison. Established as negative: no crop-level feature separates the poison, at
+    chance. Refuted: my own claim that the remaining gap required the clean model. <b>Not on
+    record:</b> any official placement. My own reading of the public board at the time put it around
+    thirtieth, and that is a recollection and not a result.</div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> June to July 2026, sole entrant. Thirteen scored submissions, every number returned by a withheld scorer, nothing computable offline.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="synaptic.html">&larr; 21 SYNAPTIC</a><span class="sp"></span><a href="compete.html">23 Two competition entries &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

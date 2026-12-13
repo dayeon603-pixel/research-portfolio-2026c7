@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 Vellum &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">18 &middot; Research portfolio</p>
+  <h1>Vellum</h1>
+  <p class="ptag">How small can a nervous system be written down before the thing you rebuild stops behaving like the animal?</p>
+  <span class="pstate ">Two connectomes measured, proxy falsified twice</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To find the smallest record of a real connectome that still rebuilds something behaving like the original, and to establish what that record has to keep.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="vellum">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">18</div>
+      <div>
+        <h2><span class="vh">18 </span>Vellum</h2>
+        <p class="psub">Compressing a connectome until the behaviour breaks, and finding out what broke it</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Take a real connectome, delete and coarsen it until a simulated response stops matching the
+      intact one, and read off the smallest record that still works. Two organisms: a 448-neuron
+      worm, and the whole fly brain at 127,400 neurons and 14,687,178 connections. Then check
+      whether the thing that record rebuilds actually behaves like the animal, which is where the
+      interesting part begins and where the project turned.</p>
+
+      <p><span class="lab">What the number means, stated exactly.</span> The word fidelity invites a
+      reader to imagine more than happened, so the measurement is worth spelling out. The connectome
+      becomes a signed weight matrix. Eight fixed random stimuli are applied. The state is iterated
+      through a saturating nonlinearity eighty times. The response of a reduced matrix is compared
+      against the response of the intact one, on a scale where the intact matrix reads 1.0 and a
+      matrix with its weights shuffled among the same connections reads 0.0. So 0.92 means a heavily
+      reduced record reproduces 92 percent of the distance from a shuffled null to the real thing,
+      <em>on that simulation</em>. It does not mean the fly does 92 percent of anything. No animal
+      was measured anywhere in this work.</p>
+    </div>
+
+    <figure class="reveal">
+      <img src="img/vellum_ladder.png" width="1700" height="600" loading="lazy" alt="Two panels of normalised fidelity: against percentage of connections deleted weakest first, and against size reduction on a log axis. Both curves stay near 1.0 and bend only slightly below a dotted line at 0.9 at the far right">
+      <figcaption>The degradation ladder on the whole fly brain, deleting the weakest connections
+      first with exact weights kept for what remains. Three seeds lie on top of one another. What
+      matters here is what is <em>absent</em>: there is no cliff, so there is no natural place where
+      the wiring stops being compressible. Drawn by a script from
+      <code>results/m0_flywire_ladder/m0_flywire_ladder.json</code>.
+      <a class="full" href="img/vellum_ladder.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
+      <p><span class="lab">Quantising what survives takes it further.</span> A three-level
+      logarithmic code with an exact tail for the largest weights brings the record to 26,670,780
+      bits at a reading of 0.9224, repeatable across three seeds. That is 36.3 times smaller than
+      the full edge list. The ratio excludes the sign bits; counted honestly with them it is 17.5
+      times, and both numbers are given here because only one of them is flattering.</p>
+
+      <p><span class="lab">Every structural prior lost.</span> The appealing idea is that a brain
+      has structure a general-purpose compressor cannot see, so exploiting it should beat plain
+      pruning. Four such ideas were tried. Each one beats its own scrambled control, which is the
+      result that makes it tempting, and each one still loses to deleting the weakest connections
+      and coding the rest generically.</p>
+    </div>
+
+    <p class="steps-title">Four structural priors, each against its own control and against plain pruning</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Bilateral symmetry</span><span class="v">+0.37 over random pairing</span>Beats its control, then loses to plain pruning by 0.044 over ten seeds.<span class="chip no r">Lost</span></li>
+      <li class="fail"><span class="h">Cell-type averages</span><span class="v">+0.32 over shuffled labels</span>Beats its control, then loses by 0.02 to 0.07 at equal size.<span class="chip no r">Lost</span></li>
+      <li class="fail"><span class="h">Mirror completion</span><span class="v">no control applies</span>Worse than leaving the gap empty.<span class="chip no r">Lost</span></li>
+      <li class="fail"><span class="h">Signed connection list alone</span><span class="v">0.384 unpruned</span>Falls to 0.068 once the signs are removed, so the signs carry most of it.<span class="chip no r">Lost</span></li>
+    </ol>
+
+    <div class="col">
+      <p><span class="lab">The result that changed the question.</span> In December the proxy was
+      checked against the things it is supposed to predict. A published whole-brain spiking model of
+      the fly was driven by the record, and a simulated fly body was walked with it. Strong outputs
+      survive. Weak ones do not: one descending neuron falls from 23.4 to 5.2 spikes a second, and a
+      left-right steering signal reverses sign. In the physics simulation the record-driven fly
+      turns the wrong way, 92 degrees one way where the original goes 61 degrees the other. On the
+      worm, a record reading 0.865 crawls backward under every condition and loses the
+      touch-dependent direction entirely, which is the behaviour the original reproduces in six
+      seeds out of six.</p>
+
+      <p><span class="lab">So the headline is a pair, not a number.</span> 36.3 times smaller passes
+      the proxy and loses the behaviour. The smallest record that keeps the behaviour costs 18.0
+      times. The question stopped being how small the record can be and became what the record has
+      to keep, which is a better question and one I did not have in September.</p>
+    </div>
+
+    <div class="absent"><span class="k">Honest status</span>Measured: on two real connectomes, a
+    95&nbsp;percent pruned, 2-bit record reproduces 92.2&nbsp;percent of an 80-step simulated
+    response on a shuffled-to-intact scale across three seeds; the degradation curve has no cliff on
+    either organism; and four structural priors each beat their own control and still lost to
+    generic pruning. Falsified: the proxy itself, twice, as a predictor of behaviour. Not attempted:
+    reading a nervous system or writing one back, both of which exist here only as citations to
+    other people's work, and the spatial axis, which this measurement cannot see at all. Fidelity in
+    every sentence above is a simulated dynamical response and never animal behaviour.</div>
+  </div>
+
+  <p class="tl"><b>The record.</b> September to December 2026, sole investigator, on public
+  connectome releases. Both falsifications were run after the compression result and are reported
+  because they were run, not because they were expected.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="tollgate.html">&larr; 17 Tollgate</a><span class="sp"></span><a href="halo.html">19 HALO &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

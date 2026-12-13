@@ -88,6 +88,34 @@
   <p><span class="lab">Where it stands.</span> The demo runs end to end on its own example
   medicines. It is not deployed, and the interaction checks it reports are reference information
   for a family to take to a clinician instead of a clinical decision.</p>
+  <p><span class="lab">The second product, which the phone app is only half of.</span> A nursing
+  home has the same problem as a household and a worse version of it, because the medicines arrive
+  from four places at once. The facility console is built around that: every drug carries where it
+  came from, and the check runs across the sources instead of inside one list.</p>
+
+  <figure class="reveal">
+    <img src="img/oy_facility_detail.jpg" width="1280" height="2759" loading="lazy" alt="A resident medication-review page in Korean: eighteen condition chips with three selected, five drugs grouped by source as facility prescription, family-brought, over-the-counter and supplement, then a results panel with one out-of-scope item, one red danger card, three amber caution cards each citing a criteria table, and an append-only change log with timestamps">
+    <figcaption>One resident's review. The conditions are chips because the criteria are
+    condition-dependent and the condition is the thing national indicators drop. The five drugs are
+    grouped by where they came from, which is what lets the red card exist at all: it catches the
+    same active ingredient arriving twice under two different brand names from two different
+    sources, once as a facility prescription and once brought in by family. Every amber card names
+    the criteria table it rests on, and the change log underneath is append-only, so a decision
+    cannot be quietly revised after the fact.
+    <a class="full" href="img/oy_facility_detail.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/oy_pill_verify.jpg" width="1100" height="2342" loading="lazy" alt="A verification screen in Korean: a checklist of what the cup should contain, a photograph of a tray with three machine-drawn detection boxes marked uncertain, mismatched and matching, per-pill observations of colour, aspect ratio, fit and confidence, and a final decision dropdown">
+    <figcaption>Checking the cup before the dose. The photograph is real and the three boxes are a
+    real detection result: one match, one mismatch, one the model will not commit on. The per-pill
+    rows show what it actually measured, colour, aspect ratio, fit and confidence, instead of a
+    single score. The last control on the page is a human decision field labelled, in the app's own
+    words, <em>the person decides this, not this tool</em>. The screen also states plainly that it
+    is not an approved medical device and that the pill records behind it are a rehearsal set.
+    <a class="full" href="img/oy_pill_verify.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> Worked on through 2026, 110 commits in version control.</p>
 </section>
 </div>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 914 178" width="914" height="178" class="arch" role="img">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6d76"/></marker></defs>
+<text x="18" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#15161a">NeuroVoice decoding path, as measured</text>
+<rect x="18" y="50" width="118" height="56" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="77" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Facial sEMG</text>
+<text x="77" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">8 ch @ 1 kHz</text>
+<text x="77" y="135" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#6b6d76">10-500 uV</text>
+<path d="M141,78 L164,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="170" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="229" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Band-pass +</text>
+<text x="229" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">frame</text>
+<text x="229" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">10 ms hop</text>
+<path d="M293,78 L316,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="322" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="381" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">td5 frontend</text>
+<text x="381" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">40 dim @ 100 fps</text>
+<text x="381" y="135" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#6b6d76">5 per channel</text>
+<path d="M445,78 L468,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="474" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="533" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Whisper encoder</text>
+<text x="533" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">seq x d</text>
+<path d="M597,78 L620,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="626" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="685" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Decoder, text</text>
+<text x="685" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">objective</text>
+<text x="685" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">tokens</text>
+<path d="M749,78 L772,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="778" y="50" width="118" height="56" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="837" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Open-vocabulary</text>
+<text x="837" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">text</text>
+<text x="837" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">WER 0.407</text>
+</svg>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 SYNAPTIC &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">21 &middot; Research portfolio</p>
+  <h1>A development model that failed its own tests twice</h1>
+  <p class="ptag">Can a country's income and inequality be simulated from structural inputs, and what do you do when the answer is no?</p>
+  <span class="pstate ">Pre-registered twice, failed twice, no projection published</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To test whether structural inputs can simulate development outcomes, under a pass mark written before the model existed.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="synaptic">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">21</div>
+      <div>
+        <h2><span class="vh">21 </span>A development model that failed its own tests twice</h2>
+        <p class="psub">Ethiopia with ten comparators, 2000 to 2023, under a gate written in June</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>Can a country's income and inequality be simulated from structural inputs: internet access,
+      schooling, electricity, the gap between town and countryside? The honest answer this project
+      produced is no. This page is about how that answer was forced out of a model I wanted to
+      work.</p>
+
+      <p><span class="lab">The gate was written first.</span> In June, before any model was fitted,
+      a pass mark went down on paper: hold out the last six years, pass only if average error is
+      under 8&nbsp;percent <em>and</em> the inequality figure lands within 0.04 <em>and</em> the
+      interval covers at least four outcomes in five. All three, not whichever two came out well.
+      The implementation was then frozen in October before the first real run, including the
+      scaling, the integration step, the estimator, the fallback to use if the estimator failed, and
+      the seed. The point of freezing it is that afterwards a bad result cannot be quietly turned
+      into a good one.</p>
+    </div>
+
+    <p class="steps-title">The first test, on six years the model had never seen</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Average error on income per person</span><span class="v">required under 8 %</span>Came back at 19.2 %.<span class="chip no r">Fail</span></li>
+      <li class="fail"><span class="h">Inequality, absolute error</span><span class="v">required within 0.04</span>Came back at 0.055.<span class="chip no r">Fail</span></li>
+      <li class="fail"><span class="h">Interval coverage</span><span class="v">required at least 80 %</span>Came back at 86 %, and it is meaningless, because the interval was wide enough to cover almost anything.<span class="chip no r">Pass, and empty</span></li>
+    </ol>
+
+    <div class="col">
+      <p><span class="lab">The second test, and the baseline that beat it.</span> A second test was
+      registered in December against two more recent years, with the predictions hashed and the hash
+      committed before any value from those years was downloaded. The power was stated in the
+      registration in advance: around twenty observations, so a pass would be weak evidence and a
+      failure would be informative. The structural model was required to beat a random walk. It did
+      not.</p>
+    </div>
+
+    <figure class="reveal">
+      <img src="img/synaptic_d007.png" width="1700" height="700" loading="lazy" alt="A bar comparison of three models: the structural model against a trend baseline and an autoregressive baseline, with the structural model showing the largest error and the lowest interval coverage">
+      <figcaption>The structural model against two baselines that know nothing about electricity,
+      schooling or the internet. It is beaten by both, and its interval is the one that holds least
+      often. Drawn by a script from <code>data/processed/d007_result.json</code>.
+      <a class="full" href="img/synaptic_d007.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
+      <p>Three of the pre-registered checks were evaluated and the one that mattered failed: the
+      structural model is worse than the trend. The diagnosis was written down afterwards and
+      deliberately <em>not</em> used to retune anything. One state variable has a growing
+      coefficient where it was designed to decay. Another equation carries a sign opposite to the
+      hypothesis it was built from. The inequality equation has essentially no signal at all. And
+      there is no channel for either the pandemic or the conflict that ran through the sample.</p>
+
+      <p><span class="lab">What was built instead.</span> The simulator that exists is a scenario
+      laboratory and refuses to be a forecaster. The sandbox shows only the difference between a run
+      with a lever pulled and the same run without it, never a level for a future year, and the
+      exporter strips any future level out of the published data on its way through. The whole front
+      end is plain modules with no framework and no build step, every chart drawn as vector graphics
+      at run time, and a test asserts that the browser's arithmetic matches the original engine to
+      one part in a billion.</p>
+
+      <p>The explanation layer the project is named for was never built. What shipped is a
+      rule-based desk that checks every number in a draft against the observed data, which is an
+      honest substitute and not the thing that was scoped.</p>
+    </div>
+
+    <div class="absent"><span class="k">Honest status</span>Measured: a structural model
+    pre-registered and tested twice on data it had never seen, failing both times, at 19.2&nbsp;percent
+    against an 8&nbsp;percent gate in the first and losing to a random walk in the second, with a
+    rolling check showing every model's intervals too narrow and the structural one worst at every
+    horizon. Built: a tested simulator that will not state a future level, and a fact desk that
+    checks drafts against the data. Spent: both clean windows, so any revision needs a third test on
+    data nobody has touched. <b>Not published: a single projection</b>, which is the correct
+    outcome and the rule still in force.</div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> June to December 2026, sole investigator. Both clean evaluation windows are spent, so any revision needs a third test on data nobody has touched.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="sdgspark.html">&larr; 20 SDG Spark</a><span class="sp"></span><a href="debris.html">22 Backdoor repair &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

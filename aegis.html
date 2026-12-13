@@ -79,6 +79,33 @@
     scale.</p>
   </div>
 
+  <figure class="reveal">
+    <img src="img/aegis_grading.jpg" width="1560" height="900" loading="lazy" alt="Power density against distance along the coolant path over 215 millimetres: a graded allocation falling from 56.0 to 31.6 watts per square centimetre, a flat uniform allocation at 35.6, and the area between them shaded">
+    <figcaption>The whole idea in one line. Coolant arrives cold and leaves warm, so the silicon it
+    passes first can be run harder than the silicon it reaches last. Allocating power to follow the
+    coolant instead of spreading it evenly runs from 56.0 down to 31.6&nbsp;W/cm&sup2; against a flat
+    35.6, and the shaded area between the two curves is the extra power the same cooling will carry.
+    <a class="full" href="img/aegis_grading.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/aegis_split.jpg" width="1560" height="748" loading="lazy" alt="Two stacked horizontal bars of area-specific thermal resistance, one for a wafer of 46,225 square millimetres and one for a reticle of 814, split into stack conduction and coolant temperature rise">
+    <figcaption>Why this only matters at wafer scale. On a single die the coolant's own temperature
+    rise is 1&nbsp;percent of the thermal resistance and can be ignored. On a wafer feeding one
+    coolant stream it is 39&nbsp;percent, and at that point where the heat sits along the flow path
+    stops being a detail.
+    <a class="full" href="img/aegis_split.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/aegis_netpower.jpg" width="1560" height="810" loading="lazy" alt="Power on one wafer in kilowatts against coolant flow on a logarithmic axis, showing a gross thermal limit and a net curve after pumping power, with an optimum marked at 23.6 kilowatts and 45 litres per minute">
+    <figcaption>The answer has to survive its own pump. Pushing more coolant raises the thermal
+    ceiling and costs pumping power, and the net optimum lands at 23.6&nbsp;kW on one wafer at
+    45&nbsp;litres a minute. The useful part is that the curve is flat there, so the design does not
+    depend on hitting the flow rate exactly.
+    <a class="full" href="img/aegis_netpower.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 114 commits in version control. The design and reading came first, before any code existed.</p>
 
   <figure class="reveal">

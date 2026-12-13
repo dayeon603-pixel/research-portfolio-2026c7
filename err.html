@@ -81,6 +81,45 @@
     and the public GSE55763 accession, so no patient data appears anywhere in it.</figcaption>
   </figure>
 
+  <p><span class="lab">The certification console, which is where the work went.</span> The
+  argument is that a laboratory's measurement noise should be a certified quantity, not an
+  assumption. That means an issuer, a sealed document, a verifier, peers to compare against and a
+  ledger that cannot be quietly rewritten. All five exist.</p>
+
+  <div class="shots two">
+    <figure class="light">
+      <div class="frame"><img src="img/er_certs.jpg" width="1440" height="900" loading="lazy" alt="A certification console listing certificates by laboratory, with clock and assay standard-deviation columns, one entry revoked, and a sidebar for certificates, issuing, verifying, peers, registry, ledger and keys"></div>
+      <figcaption>Certificates on file, one of them revoked. Every row names its clock and its
+      measured noise.
+      <a class="full" href="img/er_certs.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="light">
+      <div class="frame"><img src="img/er_ledger.jpg" width="1440" height="900" loading="lazy" alt="A hash-chained ledger of six entries with valid and revoked states, beside a panel showing the signed head, the last entry digest, and three checks confirming the head signature is valid, the ledger reaches the head, and the head is current"></div>
+      <figcaption>The ledger, hash-chained, with a signed head. The three checks on the right are
+      what stop an entry being removed after the fact.
+      <a class="full" href="img/er_ledger.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/er_verify.jpg" width="1440" height="2917" loading="lazy" alt="A verification page: a sealed document checked to a pass verdict over a twenty-nine row table of signature, modification, issuer-chain and key-binding checks, then a change-between-readings section returning indeterminate, then a trial-size section giving forty-seven per arm at eighty percent power">
+    <figcaption>Verifying a sealed certificate, then using it. Twenty-nine checks on the document
+    itself, down to whether anything changed after signing and whether the signer is bound to the
+    key. Then the two questions the certificate exists to answer: is the change between two
+    readings real, which here comes back <b>indeterminate</b> and says so instead of guessing, and
+    how many patients an arm needs, which is 47 once the noise is measured instead of assumed.
+    <a class="full" href="img/er_verify.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/er_trialsize.jpg" width="3550" height="1463" loading="lazy" alt="Three panels: variance of the log rate ratio against between-subject spread with a counting floor, patients required against that spread marking ten assumed against two hundred and thirty measured with the largest cohort ever enrolled drawn at twenty-five, and simulated power against patients per arm for two spreads">
+    <figcaption>The result the console is built to deliver. Size a trial on assumed noise and it
+    needs 10 patients. Size it on measured noise and it needs 230. The line marked across the
+    middle panel is the largest cohort anyone has ever actually enrolled in this setting, at 25, so
+    a whole class of published designs sits on the wrong side of it.
+    <a class="full" href="img/er_trialsize.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> Worked on through 2026, 496 commits in version control.</p>
 
   <figure class="reveal">

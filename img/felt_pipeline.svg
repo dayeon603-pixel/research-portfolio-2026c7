@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1066 178" width="1066" height="178" class="arch" role="img">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6d76"/></marker></defs>
+<text x="18" y="16" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#15161a">FELT image-to-tactile pipeline, generation 2</text>
+<rect x="18" y="50" width="118" height="56" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="77" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Picture or</text>
+<text x="77" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">lesson JSON</text>
+<text x="77" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">any size</text>
+<path d="M141,78 L164,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="170" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="229" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Lighting fit +</text>
+<text x="229" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">despeckle</text>
+<text x="229" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">quadratic / 3x3</text>
+<text x="229" y="135" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#6b6d76">refuses low contrast</text>
+<path d="M293,78 L316,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="322" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="381" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Otsu threshold</text>
+<text x="381" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">binary</text>
+<text x="381" y="135" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#6b6d76">auto-invert</text>
+<path d="M445,78 L468,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="474" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="533" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Contour +</text>
+<text x="533" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">simplify</text>
+<text x="533" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">&lt;=24 points</text>
+<text x="533" y="135" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#6b6d76">Douglas-Peucker</text>
+<path d="M597,78 L620,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="626" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="685" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Signed distance</text>
+<text x="685" y="89" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">field</text>
+<text x="685" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">phi(x)</text>
+<path d="M749,78 L772,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="778" y="50" width="118" height="56" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="837" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Pin mask</text>
+<text x="837" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">32 x 32</text>
+<text x="837" y="135" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="10" fill="#6b6d76">phi &lt; 0 raises</text>
+<path d="M901,78 L924,78" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="930" y="50" width="118" height="56" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="989" y="82" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Driver frame</text>
+<text x="989" y="121" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="10" fill="#6b6d76">TPIC6C596</text>
+</svg>

@@ -61,6 +61,55 @@
 
   </div>
 
+  <p><span class="lab">The whole argument in one figure.</span> The same request, measured two
+  defensible ways, and the gap between them is the project. A board that serves a request in
+  4.2&nbsp;seconds and then sits idle charges that request 378&nbsp;joules if the idle time is
+  amortised onto it and 22 if it is not. Park the board between requests and the numbers become 252
+  and 35, with the latency going from 4.2&nbsp;seconds to 60.6. None of those four numbers is
+  wrong. They answer different questions, and almost nobody says which one they are answering.</p>
+
+  <figure class="reveal">
+    <img src="img/land_f2_request_energy.jpg" width="2100" height="540" loading="lazy" alt="Three panels: a board power trace where a request is served in 4.2 seconds and the board then idles at 30.6 watts, the same axes with the request queued 57.5 seconds before being served and then parked, and a bar chart of request energy under four accounting conventions reading 378, 22, 252 and 35 joules">
+    <figcaption>Measured board power across one window, and what the same request costs under four
+    accounting conventions. The grey area in the first two panels is the idle floor at
+    30.6&nbsp;W, which is the term the whole dispute is about.
+    <a class="full" href="img/land_f2_request_energy.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/land_f1_architecture.jpg" width="2101" height="975" loading="lazy" alt="A system block diagram running from clients through a gateway and a lever pipeline to a serving node, with meters feeding a window attribution step, a reduction ledger, a fleet ledger and signed receipts, and a legend separating what is implemented from what is planned">
+    <figcaption>The system as designed, from the request arriving to a signed receipt leaving. The
+    legend is the part worth reading: it separates what is implemented from what is planned and
+    unmeasured, so the diagram cannot be mistaken for a description of a running fleet.
+    <a class="full" href="img/land_f1_architecture.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/land_f9_lever_stack.jpg" width="2100" height="600" loading="lazy" alt="Two waterfall panels showing energy per output token falling from a baseline to a full stack under two accounting conventions, with some contributions hatched, and a scatter of energy against latency with a feasible frontier">
+    <figcaption>What the levers are worth, stacked. Energy per output token falls from 0.423 to
+    0.279, a 27.3&nbsp;percent cut, when idle time is amortised, and from 0.195 to 0.120, a
+    22.9&nbsp;percent cut, when it is excluded. <b>The hatched contributions are the ones still
+    waiting on a quality gate or a venue probe</b>, so the honest total is the unhatched part.
+    <a class="full" href="img/land_f9_lever_stack.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/land_f7_parking.jpg" width="2100" height="555" loading="lazy" alt="Four panels: paired dot plots of energy per token for resident against parked boards under two conventions, a chart of the percentage change under three accounting conventions with intervals, and a latency cumulative distribution">
+    <figcaption>Parking a board between requests, read three ways. The same intervention is a
+    34.3&nbsp;percent saving, roughly a 15&nbsp;percent saving, or an 87.2&nbsp;percent
+    <em>increase</em>, depending only on the convention chosen. The last panel is the cost nobody
+    puts in the headline: median latency goes from 4.2&nbsp;seconds to 60.6.
+    <a class="full" href="img/land_f7_parking.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/land_f6_consolidation.jpg" width="2100" height="855" loading="lazy" alt="Three panels over a week of trace: boards resident against boards serving, gap energy against idle gap length for five policies with a break-even marked at sixty seconds, and board power against utilisation">
+    <figcaption>A week of real trace. 64 boards stay resident while the offered work needs far
+    fewer, the break-even for releasing a board sits at a 60-second gap, and the marginal cost of
+    one more board of work is 77&nbsp;W against the 2&nbsp;W it costs to keep an idle one warm.
+    <a class="full" href="img/land_f6_consolidation.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> Worked on through 2026, 176 commits in version control.</p>
 
   <figure class="reveal">

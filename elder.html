@@ -149,6 +149,56 @@
   temperature, which is lookahead and not available at decision time. The forecast-free variant gives
   <b>35.7 to 47.7 percent</b>, nationally. For Seongnam specifically the gain is +0.8 percentage
   points with an interval from 0.0 to +2.7, so the national figure is the one quoted.</p>
+  <p><span class="lab">What a civil servant would actually open.</span> The screens above are the
+  analysis. This is the console built on top of it, in the language it would be used in, where
+  every number carries the source it came from and the date that source was current.</p>
+
+  <figure class="reveal">
+    <img src="img/kcf_aed_console.jpg" width="1440" height="2035" loading="lazy" alt="A Korean console page proposing night-time defibrillator sites: a summary of coverage rising from 14.9 to 17.4 percent by converting eleven sites against 0.2 points for a random control, a city map with eleven candidate points, a ranked list with addresses marked as awaiting review, and a three-bar before, after and random comparison">
+    <figcaption>Night-time defibrillator coverage. Converting eleven sites raises coverage from
+    14.9 to 17.4&nbsp;percent. The bar that makes it a result is the third one: eleven sites picked
+    at random move coverage by 0.2 percentage points, so the gain is the choosing and not the
+    spending. Every figure on the page is tagged as a model estimate, and each candidate sits at
+    <em>awaiting review</em>, because a map does not get to install anything.
+    <a class="full" href="img/kcf_aed_console.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/kcf_today.jpg" width="1440" height="2525" loading="lazy" alt="The console home page in Korean: city population tiles each with a source and a reference date, three task cards, a summary of improvement candidates for school zones, night defibrillators and cooling centres each against a control, and road and traffic tiles">
+    <figcaption>The home page. Three candidate improvements, and each one is printed next to the
+    control it has to beat: school zones at 68.3&nbsp;percent against 27.4, night defibrillators at
+    17.4 against 14.9, cooling centres at 26.4 against 12.8 for twenty sites picked at random.
+    Every tile carries its own source and reference date, which is the difference between a
+    dashboard and a document somebody can be held to.
+    <a class="full" href="img/kcf_today.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/kcf_fall.jpg" width="2160" height="750" loading="lazy" alt="Three bar panels with error bars comparing a rule-based fall detector against a learned one: sensitivity rising from 0.27 to 0.93, false alarms rising from 128 to 193 per hour, and F1 rising from 0.32 to 0.74">
+    <figcaption>The fall detector, with the number that stops it shipping. Learning the detector
+    takes sensitivity from 0.27 to 0.93 and F1 from 0.32 to 0.74, which is the part a summary would
+    quote. The middle panel is why it is not deployed: false alarms go from 128 an hour to 193,
+    against a design target of one. A detector that cries wolf 193 times an hour is switched off by
+    lunchtime, and then it detects nothing.
+    <a class="full" href="img/kcf_fall.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">가늠자, the tool that audits a decision model before a city trusts it.</span>
+  Separate from the agent, and built for the question the agent raises: how would anyone know
+  whether an automated decision is fit to be used? It takes a model's decisions and reports what
+  they are actually doing, in the shape a public body would have to answer for.</p>
+
+  <figure class="reveal">
+    <img src="img/gn_overview.jpg" width="1935" height="1215" loading="lazy" alt="A four-panel audit summary in Korean: a reliability curve with the overconfidence gap shaded, horizontal error-rate bars by disability type with ninety-five percent intervals and the worst group in red, a threshold sweep against a target accuracy line it never reaches, and stacked bars of wrong decisions routed to a human">
+    <figcaption>An audit of a decision model, four panels. It overstates its own confidence by
+    7.1&nbsp;percent. Its error rate differs between groups by 18.1 percentage points, with
+    intervals drawn so the gap cannot be read as sharper than it is. Raising the automation
+    threshold never reaches the 90&nbsp;percent accuracy target, which is the answer to the usual
+    proposal to just be stricter. And 369 cases end up back with a person, which is the staffing
+    cost nobody budgets for. Drawn from the audit engine's own result file.
+    <a class="full" href="img/gn_overview.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> The working repository is not under version control, and the public mirror carries 3 commits. The test suite passes 908 and skips 1.</p>
 </section>
 </div>

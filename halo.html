@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 HALO &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">19 &middot; Research portfolio</p>
+  <h1>HALO</h1>
+  <p class="ptag">Can a phone warn an older person about fraud without crying wolf at their own family?</p>
+  <span class="pstate ">Rule backend measured, on-device model not built</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To raise a family member before money moves, while interrupting an ordinary conversation rarely enough that the warning stays switched on.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="halo">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">19</div>
+      <div>
+        <h2><span class="vh">19 </span>HALO</h2>
+        <p class="psub">A fraud agent whose hard problem is the false alarm, not the catch</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>A phone agent reads an older person's incoming messages, sorts them into six kinds of fraud
+      plus benign, and raises a family member before any money moves. The hard part is not catching
+      fraud. It is not crying wolf at a daughter asking for a lift.</p>
+
+      <p><span class="lab">Why false alarms are the metric.</span> A fraud warning that fires on
+      ordinary family messages gets switched off in a week, and then it catches nothing. So the
+      number that decides whether this is usable is not how much fraud it finds. It is how often it
+      interrupts a conversation that was fine.</p>
+
+      <p><span class="lab">The evaluation is built the wrong way round on purpose.</span> Forty
+      benign messages were written to look alarming: a daughter asking for money, a bank notice that
+      is genuine, a delivery message with a link. The set was fixed and committed before anything
+      was scored. Three produced a false classification, 7.5&nbsp;percent with a confidence interval
+      from 2.6 to 19.9, and that interval is wide because forty is a small number and this page
+      should say so instead of rounding it away.</p>
+
+      <p><span class="lab">The useful part is what happened downstream.</span> Of those three, only
+      one crossed the threshold where the user sees anything, because the warning has stages and a
+      weak signal stays silent. That staging is the difference between an annoyance and a product,
+      and it is the only part of the design the measurement actually supports.</p>
+    </div>
+
+    <figure class="reveal">
+      <img src="img/halo_arch.jpg" width="1366" height="1012" loading="lazy" alt="A four-layer block diagram: sensing inputs at the top, a classification layer with an on-device model and a cloud helper, a metacognition probe layer, and an intervention layer with soft, medium and hard responses">
+      <figcaption>The four layers. Everything in the first, second and fourth is running. The third,
+      which judges the classifier's own confidence and is the stated reason the thing stays quiet
+      when unsure, <b>raises an error when called</b>. Several blocks are marked Phase&nbsp;2 in the
+      diagram itself, which is the drawing being honest about what is not wired up.
+      <a class="full" href="img/halo_arch.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <img src="img/halo_dataflow.jpg" width="1366" height="800" loading="lazy" alt="A data-flow diagram showing message content remaining inside the phone boundary, with only a risk level crossing out of it">
+      <figcaption>How the data is meant to move. Message content stays on the phone and only a risk
+      level leaves it, which is the entire reason for wanting a small model on the device instead of
+      a cloud call. It is also the claim the running system does not yet honour.
+      <a class="full" href="img/halo_dataflow.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p class="steps-title">Every version, including one that was announced and never run</p>
+    <ol class="steps">
+      <li class="ok"><span class="h">First working classifier</span><span class="v">v0.1 &middot; 2026-04-20</span>Prompt-based against a Korean cloud model, 25 synthetic messages. Macro F1 0.880, 4 of 4 adversarial variants caught, median 899&nbsp;ms.<span class="chip done r">Measured</span></li>
+      <li class="ok"><span class="h">The same battery, smaller model</span><span class="v">v0.1b &middot; 2026-04-20</span>Same F1 at a median of 1,392&nbsp;ms, so the larger model stayed.<span class="chip done r">Measured</span></li>
+      <li class="fail"><span class="h">A larger battery was specified</span><span class="v">v0.2 &middot; 2026-04-21</span>60 messages and 17 adversarial variants. Never run. Its expected numbers exist and its results do not, and those expectations escaped into external documents as though they were measurements.<span class="chip no r">Never executed</span></li>
+      <li class="ok"><span class="h">Deterministic rule backend</span><span class="v">v0.3 &middot; 2026-04-24</span>No model call, pluggable interface. Unmeasured at the time.<span class="chip done r">Built</span></li>
+      <li class="ok"><span class="h">First held-out measurement</span><span class="v">v0.3 &middot; 2026-11-22</span>Hard negatives fixed in advance. 3 of 40 misclassified, 1 of 40 visible, calibration error 0.090, median latency 0.06&nbsp;ms.<span class="chip done r">The only generalisation result</span></li>
+      <li class="fail"><span class="h">Cross-channel correlator</span><span class="v">v0.4 &middot; 2026-11-22</span>Links signals across channels inside an hour. Design only, labelled as such in its own source.<span class="chip no r">Not implemented</span></li>
+    </ol>
+
+    <div class="col">
+      <p>The fifth row is the only generalisation measurement in the project. An earlier in-sample
+      battery reads better and means nothing, because the rules were written against it. Its
+      calibration error of 0.227 against 0.090 held out is a neat illustration of why, and it is the
+      reason the in-sample number appears nowhere on this page as a result.</p>
+    </div>
+
+    <div class="absent"><span class="k">Honest status</span>Measured: a cloud baseline on 25
+    synthetic Korean messages at macro F1 0.880, and a local rule backend against 40 pre-registered
+    benign messages at 3 false classifications, 1 visible alert and a calibration error of 0.090, at
+    a median latency under a tenth of a millisecond. Built: a message-to-alert path on Android and a
+    networked prototype on iOS. <b>Not built:</b> the on-device model the whole privacy argument
+    depends on, which returns benign and a note that no classifier is loaded; the confidence layer;
+    and the labelled corpus, which is ten lines on disk against a planned several hundred. Said but
+    not true: the word <em>on-device</em> in the project's own summary, which the running system
+    does not do.</div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> April to November 2026, Team Wings, technical lead. Two evaluations run and one specified but never executed, which is listed above because its projected numbers escaped into external documents as though they were results.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="vellum.html">&larr; 18 Vellum</a><span class="sp"></span><a href="sdgspark.html">20 SDG Spark &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "title": "NeuroSwarm intent path, as measured on Ninapro DB2",
+  "stages": [
+    {"label": "Forearm sEMG", "shape": "12 ch, public corpus", "kind": "data"},
+    {"label": "Hudgins features", "shape": "time domain", "note": "MAV, ZC, SSC, WL"},
+    {"label": "Linear discriminant", "shape": "8 classes", "note": "0.818 to 0.862"},
+    {"label": "Majority vote", "shape": "5 windows", "note": "0.5 s"},
+    {"label": "Intent mode", "shape": "a few bits/s", "kind": "data"},
+    {"label": "Per-robot controller", "shape": "boids + field"},
+    {"label": "Webots e-pucks", "shape": "9 of 9 reached", "kind": "data"}
+  ]
+}
