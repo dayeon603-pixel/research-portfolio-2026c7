@@ -109,6 +109,85 @@
     <a class="full" href="img/fig_nv_board.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
+  <p><span class="lab">The board as the layout tool draws it.</span> These two views come straight
+  out of KiCad's 3D viewer over the routed board, so the outline, the pad positions and the part
+  footprints are the ones in the fabrication files. The board is 55.14 by 43.14&nbsp;mm and carries
+  65 parts, 693 tracks and 137 vias.</p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/nv_board_top.jpg" width="1568" height="872" loading="lazy" alt="Top-down view of the sixteen-channel board as rendered by the layout tool, showing the two front-end chips side by side, the radio module between them and electrode connectors along both long edges">
+      <figcaption>Top view. The two large bodies are the biopotential front ends, daisy-chained so
+      every channel is sampled at the same instant.
+      <a class="full" href="img/nv_board_top.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_board_iso.jpg" width="1568" height="872" loading="lazy" alt="Three-quarter view of the same board, showing component height and the connector banks along the edges">
+      <figcaption>The same board in three-quarter view, which is where the component heights that
+      set the 16.7&nbsp;mm case thickness become visible.
+      <a class="full" href="img/nv_board_iso.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/nv_board_photoreal.jpg" width="1700" height="1200" loading="lazy" alt="A ray-traced render of the board at close range: two dark quad-flat-pack chips with gold leads, a shielded radio module, and rows of small passive components">
+      <figcaption>The same geometry ray-traced from the STEP model. It is a render of a design and
+      not a photograph: <b>no board has been fabricated.</b>
+      <a class="full" href="img/nv_board_photoreal.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_board_photoreal_top.jpg" width="1700" height="1200" loading="lazy" alt="A ray-traced top-down render of the whole board showing both front-end chips, the radio module and the full component placement">
+      <figcaption>Top down, same render. The placement is dense around the front ends, which is
+      where most of the 166 open clearance errors sit.
+      <a class="full" href="img/nv_board_photoreal_top.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <p><span class="lab">The thing that is actually worn.</span> The electronics sit in a
+  59.6&nbsp;&times;&nbsp;39.6&nbsp;&times;&nbsp;16.7&nbsp;mm pack at the nape, and only soft
+  electrodes and flexible leads run forward to the face. The enclosure is modelled in CadQuery as
+  manufacturable solids, so the drawing below is projected from the same geometry the STEP and STL
+  files carry, not drawn by hand.</p>
+
+  <div class="grid3">
+    <figure class="reveal">
+      <img src="img/nv_case_closed.jpg" width="1600" height="1200" loading="lazy" alt="Render of the closed enclosure, a rounded rectangular pack with a slot in one side wall">
+      <figcaption>Closed. 59.6 by 39.6 by 16.7&nbsp;mm.
+      <a class="full" href="img/nv_case_closed.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_case_open.jpg" width="1600" height="1200" loading="lazy" alt="Render of the enclosure with the lid removed, showing the board seated on bosses inside the base">
+      <figcaption>Open, with the board seated on its bosses.
+      <a class="full" href="img/nv_case_open.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_case_exploded.jpg" width="1400" height="1500" loading="lazy" alt="Exploded render: lid above, board in the middle, base below, with the battery under the base">
+      <figcaption>Exploded: lid, board, base, battery.
+      <a class="full" href="img/nv_case_exploded.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/nv_case_drawing.jpg" width="1800" height="1275" loading="lazy" alt="A third-angle engineering drawing of the electronics pack with front, side, top and isometric views, overall dimensions in red, and a title block giving the assembly, material, source file and status">
+    <figcaption>The engineering drawing, third angle, dimensions in millimetres. Every view is
+    projected from the CadQuery solids, and the title block carries the source file
+    <code>hardware/bom/bom_16ch.md</code>, the $231.96 bill of materials and the status line that
+    matters: <b>design model, not yet fabricated.</b>
+    <a class="full" href="img/nv_case_drawing.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/nv_worn.jpg" width="1335" height="1560" loading="lazy" alt="A side-view diagram of a head and shoulders wearing the device: four small electrodes on the jaw and neck, a thin flexible lead running back to a pack at the nape, and a soft neckband">
+    <figcaption>How it is meant to be worn. The pack rides on the neck and the face carries only
+    grams of flexible electrode, which is the whole reason for putting the weight at the nape. The
+    radio matters here too: raw signal from thirty-two channels would exceed what a low-energy link
+    carries, so the features are computed on the device and only those go out, one 167-byte packet
+    per analysis window. That is what lets it be wireless at all. <b>A design concept. Nothing has
+    been fabricated and nothing has been fitted to a head.</b>
+    <a class="full" href="img/nv_worn.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p><span class="lab">Where the board stands today.</span> The layout is drawn and routed in
   KiCad, over a netlist taken pin by pin from the ADS1299 and nRF52840 datasheets, and the
   fabrication package generates: 41 Gerber and drill files, plus a STEP model the renders are built
