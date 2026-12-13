@@ -48,6 +48,19 @@
       forty-six are Mamba-2, a state-space architecture. Everything you know about where to attach
       adapters comes from transformers, and six out of fifty-two of these layers are transformers.</p>
 
+    </div>
+
+    <figure class="reveal">
+      <img src="img/nemo_layers.jpg" width="2462" height="1125" loading="lazy" alt="A strip of 52 layer blocks with six of them, at indices 3, 11, 19, 27, 35 and 43, marked green and labelled LoRA; the other 46 are grey and marked as state-space layers where an adapter does nothing. Two boxes give the parameter counts of the two checkpoints on disk.">
+      <figcaption>The six green blocks are the attention layers, the only places in this model where
+      a LoRA adapter does anything. The attention indices come from the base model's own
+      configuration and the parameter counts from the safetensors headers of the two checkpoints on
+      disk, counted and not read off a log.
+      <a class="full" href="img/nemo_layers.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
+
       <h3 class="shead">Step 2. The obvious thing to do is wrong, and the organisers do it</h3>
 
       <p>Low-rank adaptation works by attaching a small trainable pair of matrices to a named

@@ -42,6 +42,16 @@
   browser through its own guest route and its own example medicines, so nothing on them was entered by
   hand for the picture. They are in Korean because the people who would use it are Korean.</p>
 
+  <figure class="reveal">
+    <img src="img/oy_facility_board.jpg" width="3360" height="1782" loading="lazy" alt="The care-home console in Korean: a teal application bar with eight tabs, a banner stating the four residents are example data and not real residents, five count tiles, and four resident rows each carrying an example badge, a risk count, a room number, an age and a drug count">
+    <figcaption>The care-home console, which is the screen a worker actually spends the shift in.
+    Four residents, sorted risk first. The yellow banner is the application's own, and it says these
+    four are example data and not real residents; every row repeats that badge. The footer line names
+    the sources the judgments come from and when each was last refreshed, the national list of 102
+    items, the engine build, and the dispensing-counter list.
+    <a class="full" href="img/oy_facility_board.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <div class="grid2">
     <figure class="reveal">
       <img src="img/sw_olyak_signin.jpg" alt="The application sign-in screen in Korean, with a guest option labelled demo only and a note that no personal data is collected" loading="lazy">
@@ -50,30 +60,34 @@
       information and does not diagnose or prescribe.</figcaption>
     </figure>
     <figure class="reveal">
-      <img src="img/sw_olyak_home.jpg" alt="The entry screen in Korean, offering a prescription-envelope photo, a pill photo, or a direct drug-name search, above three medicines already entered" loading="lazy">
-      <figcaption>Where medicines go in. Three routes: a photograph of the prescription envelope, a
-      photograph of a loose tablet, or a search by name. The text under the search box says a family
-      member or the pharmacy can enter them instead, so the older person does not have to remember
-      any drug name.</figcaption>
+      <img src="img/sw_olyak_card.jpg" alt="A summary card in Korean listing five current drugs and then five findings, three in red and two in amber, each tagged with the kind of evidence behind it" loading="lazy">
+      <figcaption>One card to hand a doctor. Ibuprofen with warfarin and naproxen with warfarin, both
+      flagged for gastrointestinal bleeding, and the two anti-inflammatories flagged as the same class
+      arriving from two different prescribers. Each finding is tagged with the kind of evidence behind
+      it, literature, cross-source, the national list, or the dispensing-counter check.</figcaption>
     </figure>
   </div>
 
-  <div class="grid2">
-    <figure class="reveal">
-      <img src="img/sw_olyak_meds.jpg" alt="The medication list screen in Korean, showing five current drugs with the source of each tagged and three flagged for attention" loading="lazy">
-      <figcaption>The list, with five drugs in it and three flagged. Each row carries where that drug
-      came from, a facility or the family, which is what makes a duplicate across two hospitals
-      visible.</figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/sw_olyak_card.jpg" alt="A summary card in Korean listing five current drugs and then five findings, three in red and two in amber, each tagged with the kind of evidence behind it" loading="lazy">
-      <figcaption>One card to hand a doctor. Ibuprofen with warfarin and
-      naproxen with warfarin, both flagged for gastrointestinal bleeding, and the two anti-inflammatories
-      flagged as the same class arriving from two different prescribers. Each finding is tagged with the
-      kind of evidence behind it, literature, cross-source, the national list, or the dispensing-counter
-      check.</figcaption>
-    </figure>
-  </div>
+  <h3 class="shead">The page it is all for</h3>
+
+  <p>Everything above exists to produce one sheet of A4 that a pharmacist or a contract doctor can
+  read in a visit. It is worth looking at closely, because the thing that makes it a clinical
+  instrument instead of a dashboard is that every line says where it came from and what it does not
+  know. The anticholinergic row reads zero points, and then immediately says three of the drugs are
+  unscored, because the scale is a published sample and a drug absent from the table is unassessed
+  and not a zero. The header says the sheet is decision support and is neither a diagnosis nor a
+  prescription. The warning box names the national list it uses and the exact published dataset
+  behind the dispensing-counter rules, by identifier and edition.</p>
+
+  <figure class="reveal">
+    <img src="img/oy_review_packet.jpg" width="1600" height="6210" loading="lazy" alt="A full A4 medication-review sheet in Korean: a header table of resident, review window and drug count, then rows for drugs of concern in older adults, anticholinergic burden, duplicate class or ingredient, other risk findings, fall-risk drugs, fall records, administration errors, as-needed doses, refusals, changes since last review, and a priority score, each citing the list or source behind it">
+    <figcaption>The printed review sheet, exactly as the application lays it out for A4. Each drug of
+    concern carries the clause it was flagged under and the table it came from. The two warfarin
+    interactions are tagged as literature, the duplicate anti-inflammatory as the national
+    classification. The priority score at the foot shows its own arithmetic, so a reviewer can see
+    which component drove it. The watermark on the sheet marks it as example data.
+    <a class="full" href="img/oy_review_packet.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
 
   <p><span class="lab">Two decisions made against my own first design.</span> Optical recognition was
   the headline feature and became a secondary input, because the core path has to work perfectly on

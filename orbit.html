@@ -69,6 +69,14 @@
       inherits your assumption cannot test your assumption.</p>
     </div>
 
+    <figure class="reveal">
+      <img src="img/orbit_rates.jpg" width="2334" height="1227" loading="lazy" alt="A horizontal bar chart of seven alternatives' win rates against the rollout bot: active defence 44 per cent, opponent modelling 38, self-play 27, learned value function 0 to 12, two-ply minimax 10, cloned policy network 6, funnelling 5, all of them left of a dashed line marking 50 per cent parity.">
+      <figcaption>Nothing reaches the dashed line. The self-play row is the one worth looking at,
+      because inside its own training loop it was winning; 27&nbsp;per&nbsp;cent is what it scored
+      against real opponents, who did not share its flaw.
+      <a class="full" href="img/orbit_rates.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
     <p class="steps-title">Seven of the alternatives, each measured against the rollout bot before being dropped</p>
     <ol class="steps">
       <li class="fail"><span class="h">Active defence</span><span class="v">win rate 44 %</span>Lost to the plain rollout bot.<span class="chip no r">Dropped</span></li>
