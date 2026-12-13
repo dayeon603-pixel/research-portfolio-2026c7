@@ -158,3 +158,9 @@ td .eff-null{color:var(--ink-3)}
   .runhead{display:none}
   figure,table,.code{break-inside:avoid}
 }
+
+/* side-by-side comparison figures */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start;
+  width:min(100%,var(--page));margin:2rem auto}
+.cmp figure{margin:0}
+@media (max-width:720px){.cmp{grid-template-columns:1fr}}
