@@ -1,0 +1,12 @@
+{
+  "title": "FELT image-to-tactile pipeline, generation 2",
+  "stages": [
+    {"label": "Picture or lesson JSON", "shape": "any size", "kind": "data"},
+    {"label": "Lighting fit + despeckle", "shape": "quadratic / 3x3", "note": "refuses low contrast"},
+    {"label": "Otsu threshold", "shape": "binary", "note": "auto-invert"},
+    {"label": "Contour + simplify", "shape": "<=24 points", "note": "Douglas-Peucker"},
+    {"label": "Signed distance field", "shape": "phi(x)"},
+    {"label": "Pin mask", "shape": "32 x 32", "note": "phi < 0 raises"},
+    {"label": "Driver frame", "shape": "TPIC6C596", "kind": "data"}
+  ]
+}

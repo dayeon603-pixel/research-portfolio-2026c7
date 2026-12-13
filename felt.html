@@ -3,125 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>06 FELT &middot; Dayeon Kang</title>
+<title>FELT &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
-<div class="pagetop"><div class="inner">
-  <a href="index.html#work">&larr; All work</a>
-  <span class="who">Dayeon Kang &middot; research portfolio</span>
-</div></div>
 
-<div class="phero"><div class="inner">
-  <p class="eyebrow">06 &middot; Research portfolio</p>
-  <h1>FELT</h1>
-  <p class="ptag">A refreshable tactile display under $500, so a blind student reads a graph by hand.</p>
-  <span class="pstate ">8x8 prototype, still being built</span>
-</div></div>
-
-<div class="aimband"><div class="inner">
-  <span class="lbl">What it is for</span>
-  <p><span class="k">Aim</span>A refreshable tactile display under $500, so a blind student reads a graph with her hands instead of being told what it says.</p>
-</div></div>
-
-<div class="wrap">
-<section class="proj" id="felt">
-  <div class="wrap">
-    <div class="phead">
-      <div class="pnum" aria-hidden="true">06</div>
-      <div>
-        <h2><span class="vh">06 </span>FELT</h2>
-        <p class="psub">A refreshable tactile display for blind students</p>
-      </div>
-    </div>
-
-    <div class="absent" style="margin-top:0"><span class="k">What exists, exactly</span><b>What exists is an 8 by 8 mechanical prototype,
-    assembled and measured by hand.</b> The 32 by 32 display and the drive electronics are the next
-    stage.</div>
-
-    <div class="col" style="margin-top:30px">
-      <p>A refreshable tactile display lets a blind student read a graph instead of being told what it says.
-      The commercial ones cost $5,000 to $12,000. I designed one around a magnetic latch, so a pin holds its
-      height with the power off, and then I built it.</p>
-    </div>
-
-    <p class="steps-title">What building it caught &middot; two assumptions every simulation had passed</p>
-    <ol class="steps">
-      <li class="fail"><span class="h">Magnet thickness</span>The drawing assumed 1.5&nbsp;mm. The magnets that arrived were 2.0&nbsp;mm.<span class="chip done r">Collar gained a pocket</span></li>
-      <li class="fail"><span class="h">Solenoid body</span>The datasheet drew a round envelope 12.4&nbsp;mm across. The body is square, 11 by 12&nbsp;mm, and a 16&nbsp;mm diagonal does not pass through that.<span class="chip done r">Redrawn, reprinted</span></li>
-      <li class="fail"><span class="h">Nothing to latch to</span>The magnet had nothing ferrous to latch against.<span class="chip done r">Steel washers added</span></li>
-      <li class="ok"><span class="h">Result</span>Both parts redrawn and reprinted, and all 64 solenoids now seat. The washers are what make the zero-power hold real.</li>
-    </ol>
-
-    <figure class="reveal">
-      <span class="chip part ftag">Photograph of the built pilot</span>
-      <img src="img/fig_felt_build.jpg" width="1600" height="882" loading="lazy" alt="Two photographs of the assembled 8 by 8 pilot: the enclosure with top plate, guide plate and 64 printed pins, and the same unit from above with 16 pins raised on a diagonal">
-      <figcaption>The pilot as built, photographed 9&nbsp;August&nbsp;2026. Mechanical assembly only:
-      the drive electronics are not integrated and the raised pins in the second photograph were
-      placed by hand. <b>No pin has been moved by a solenoid.</b>
-      <a class="full" href="img/fig_felt_build.jpg">Open full size &#8599;</a></figcaption>
-    </figure>
-
-    <p><span class="lab">The part disagreed with the drawing, three times.</span> The 8 by 8 pilot is
-    the one piece of hardware in this portfolio that exists as an object, and assembling it caught
-    three assumptions no simulation had.</p>
-
-    <p><span class="lab">Magnet thickness.</span> The drawing assumed 1.5&nbsp;mm. The magnets that
-    arrived were 3&nbsp;mm across and 2.0&nbsp;mm thick. A pocket 3.3&nbsp;mm across and 2.2&nbsp;mm
-    deep was cut into the pin collar so the magnet drops in and self-aligns, then reprinted and
-    checked.</p>
-
-    <p><span class="lab">Solenoid envelope.</span> The datasheet drew a round body. The LY-0420S that
-    arrived has a square body, 11 by 12&nbsp;mm, whose diagonal is about 16&nbsp;mm and will not enter
-    a 12.4&nbsp;mm round hole. The grid hole was redrawn square at 11.5 by 12.5&nbsp;mm and the mesh
-    regenerated. All 64 solenoids now seat.</p>
-
-    <p><span class="lab">Nothing to latch onto.</span> Plate and pins are both plastic, so the magnet
-    on each pin had no ferrous part to hold against. Thin steel washers were set at the latch
-    positions, and the pin now holds its place with the solenoid off, which is the premise the whole
-    design rests on.</p>
-
-    <p><span class="lab">The one measured quantity.</span> Everything else on this page is designed or
-    simulated. The grid pitch was measured on the object itself: 13.00&nbsp;mm against a tolerance of
-    13&nbsp;&plusmn;&nbsp;0.15&nbsp;mm.</p>
-  </div>
-
-  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 30 commits in version control. The design and reading came first, before any code existed.</p>
-
-  <figure class="reveal">
-    <img src="img/plate_felt_a.jpg" alt="Pin mask from a distance field, an engineering sheet from the FELT work" loading="lazy">
-    <figcaption><b>Pin mask from a distance field.</b> Tactile display.</figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <img src="img/cad_felt_exploded.jpg" alt="Exploded isometric render of the tactile display: top plate with pin holes, 64 pins with magnet collars, lower guide plate, solenoid bank and enclosure" loading="lazy">
-    <figcaption>The assembly, exploded. Top plate, 64 pins each carrying a magnet collar, the lower
-    guide plate with its steel latch washers, the solenoid bank and the enclosure.</figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <img src="img/cad_felt_cell.jpg" alt="Section render of a single pin cell showing the pin, its magnet collar, the latch washer and the solenoid beneath" loading="lazy">
-    <figcaption>One cell in section. The magnet pocket is 3.3&nbsp;mm across and 2.2&nbsp;mm deep, One cell in section. The magnet pocket is 3.3 mm across and 2.2 mm deep.</figcaption>
-  </figure>
-</section>
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; FELT</span>
 </div>
 
-<nav class="pagenav" aria-label="Other projects">
-  <a href="aegis.html">&larr; 05 Aegis</a><span class="sp"></span><a href="mm.html">07 MetaMirage &rarr;</a>
-</nav>
-<footer class="legal">
-  <div class="wrap">
-    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
-    drawing, specification and screenshot in it is shared in confidence for the review of a single
-    application. Several items are the subject of provisional patent specifications that are
-    in preparation, and none is granted or issued. Please do not circulate,
-    reproduce or post any part of it.</p>
-    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
-    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
-    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
-    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
-  </div>
-</footer>
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>FELT</h1>
+  <p class="sub">A refreshable tactile display a blind student can read a graph on, built around the
+  question of what a pin grid has to do before the reading is accurate instead of merely present.</p>
+  <dl class="docmeta">
+    <dt>Period</dt><dd>From 26 May 2026; current</dd>
+    <dt>Role</dt><dd>Sole investigator. No supervision, no co-authors, no funding</dd>
+    <dt>Built</dt><dd>An 8 by 8, 13 mm-pitch, 64-pin mechanical assembly, 8 August 2026</dd>
+    <dt>Measured</dt><dd>Printed grid pitch <strong>13.00 mm</strong> against a 13 &plusmn; 0.15 mm tolerance</dd>
+    <dt>Not measured</dt><dd>Every actuation gate. No coil has ever been energised</dd>
+  </dl>
+</div>
+
+<h2 class="sec">The question</h2>
+
+<p class="lead">A commercial refreshable tactile display costs $5,000 to $12,000, which puts it out of
+reach of the students who need it. The cheap version is easy to describe and hard to make honest,
+because a grid of pins that merely goes up and down is not yet a thing anybody can read.</p>
+
+<p>So the work splits in two. One half is mechanical and electrical: can a pin array be built at a price
+a school can pay, and can it change state fast enough to be read. The other half is the part most
+low-cost tactile projects skip: whether a given picture, rendered at a given pin pitch, is legible at
+all. This page keeps the two apart, because only one of them has touched a physical object.</p>
+
+<h2 class="sec">Version history</h2>
+
+<div class="tbl">
+<table>
+  <caption>Generations in order. The effect column gives the measurement where one exists and says
+  model or simulation where it does not, because most of this project is still both.</caption>
+  <thead>
+    <tr><th class="ver">Version</th><th class="d">Date</th><th>What changed</th><th>Effect</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="ver">V1</td><td class="d">2026-07-27</td><td>Image to tactile, generation 1: signed distance field, pin mask, differential update, driver framing</td><td>Model: full 32-row refresh 17.70 ms, 16.00 ms of it the latch pulse</td></tr>
+    <tr><td class="ver">V1.1</td><td class="d">2026-07-28</td><td>Pilot strategy after a bill-of-materials error was caught: one solenoid per pin, so 1,024 and not 32</td><td>Prototype cost $210 to $840. This error is why an 8 by 8 pilot exists</td></tr>
+    <tr><td class="ver">V1.3</td><td class="d">2026-07-30</td><td>Pitch refixed 6 mm to 13 mm after the advertised solenoid turned out to be 16 by 10.5 by 8 mm</td><td>8 by 8 active area 48 to 91 mm</td></tr>
+    <tr><td class="ver">V2</td><td class="d">2026-08-08</td><td><strong>The physical pilot.</strong> 64 printed pins, two guide plates, enclosure</td><td><strong>Measured.</strong> Pitch 13.00 mm, error 0; clearance 0.3 mm</td></tr>
+    <tr><td class="ver">V3</td><td class="d">2026-11-22</td><td>Braille, grade 1, and tactile function graphs with touch query</td><td>Simulation</td></tr>
+    <tr><td class="ver">V4</td><td class="d">2026-11-25</td><td>Platform: scene contract, five content engines, teacher and student servers</td><td>Simulation</td></tr>
+    <tr><td class="ver">V6</td><td class="d">2026-11-28</td><td>Lesson schema 1.0. Geometry authored in graph units on a plane, never in pins, so one lesson renders at any resolution</td><td>2 lessons, 37 steps</td></tr>
+    <tr><td class="ver">V7</td><td class="d">2026-11-30</td><td>Per-pin bidirectional drive and an integer-only morph ordering shared with the firmware</td><td>Computed: 8 by 8 full change 390 ms, inside the 500 ms gate at group size 8</td></tr>
+    <tr><td class="ver">V8</td><td class="d">2026-12-05</td><td>Guided reading with evidence-graded comprehension: understood, unsupported, misread, unexplored</td><td>One free parameter, the evidence threshold</td></tr>
+    <tr><td class="ver">V11</td><td class="d">2026-12-09</td><td>Schema 1.1 adds polylines and two subjects; a scripted-finger reachability check; 4 more lessons</td><td>0 legibility errors at both 32 and 8 pins for all four</td></tr>
+    <tr><td class="ver">V13</td><td class="d">2026-12-12</td><td>Hardware v2 as code: matrix tile and controller, KiCad netlists, CadQuery CAD, a nodal sneak-current solver</td><td>Computed: the matrix drive misses the gate, so the per-pin H-bridge stays</td></tr>
+    <tr><td class="ver">V14</td><td class="d">2026-12-12</td><td>Pitch profiles: size rules written in millimetres and converted per profile</td><td>Legibility measured per pitch, below</td></tr>
+    <tr><td class="ver">V16</td><td class="d">2026-12-12</td><td>Preprint, with every person-dependent result marked pending</td><td>&mdash;</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure class="bare">
+  <img src="img/felt_pipeline.svg" width="1066" height="178" loading="lazy"
+       alt="Block diagram of the FELT image-to-tactile pipeline: a picture or lesson file, lighting correction and despeckling, Otsu thresholding, contour extraction simplified to at most 24 points, a signed distance field, a 32 by 32 pin mask where the field is negative, and the shift-register driver frame">
+  <figcaption>The image-to-tactile path. The pipeline refuses a low-contrast picture instead of tracing
+  noise, which matters because the alternative is a page of plausible nonsense under a reader's hand.
+  <span class="src">diagrams/felt_pipeline.json, rendered by tools/archdiag.py</span></figcaption>
+</figure>
+
+<h2 class="sec">The one thing that was measured</h2>
+
+<p>On 8 August 2026 a 64-pin mechanical stack was assembled from printed parts. It is the only physical
+object in this portfolio, and its value is narrow and real: it retired the risk that had been flagged as
+the largest, which was whether a consumer printer can hold a pin pitch at all.</p>
+
+<div class="tbl">
+<table>
+  <caption>Everything measured on the pilot, and the condition it was measured under.</caption>
+  <thead>
+    <tr><th class="d">Date</th><th>Quantity</th><th class="num">Value</th><th>Verdict</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="d">2026-08-01</td><td>Printed grid pitch, centre to centre over five cells</td><td class="num">13.00 mm</td><td><span class="eff-up">Pass, error 0 against &plusmn;0.15</span></td></tr>
+    <tr><td class="d">2026-08-01</td><td>Hole diameter against a 12.4 mm design</td><td class="num">12.3&ndash;12.5 mm</td><td>Within tolerance</td></tr>
+    <tr><td class="d">2026-08-02</td><td>Pin-in-plate clearance</td><td class="num">0.3 mm</td><td>Slides freely, no binding</td></tr>
+    <tr><td class="d">2026-08-02</td><td>Magnet pocket, after the real magnet measured 3 by 2.0 mm</td><td class="num">0.3 mm</td><td>Self-aligning. A CAD assumption caught by a part</td></tr>
+    <tr><td class="d">2026-08-06</td><td>Solenoid body, found square where the datasheet showed round</td><td class="num">11 &times; 12 mm</td><td>Holes redesigned square. A second assumption caught</td></tr>
+    <tr><td class="d">&mdash;</td><td>Latch hold force, actuation time, 100-cycle reliability, full refresh</td><td class="num">&mdash;</td><td><span class="eff-null">Not measured, all four gates open</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>What the pilot does not do is hold a pin up. The magnetic latch has no ferrous target in the design,
+because the plates and the pins are both plastic and the magnet sticks only to iron, so a steel washer
+still has to be added. That was found by building the thing, which is the argument for building it.</p>
+
+<figure>
+  <img src="img/fig_felt_build.jpg" width="1600" height="882" loading="lazy"
+       alt="The assembled 8 by 8 pilot: printed enclosure, upper and lower guide plates and 64 tactile pins, with a diagonal pattern of pins raised">
+  <figcaption>The assembled pilot, 64 pins through two guide plates at 13 mm pitch. The raised pattern
+  was set by hand; no actuator is installed.</figcaption>
+</figure>
+
+<h2 class="sec">Whether a picture is legible at a given pitch</h2>
+
+<p>The half of the project that can be measured without hardware is whether a rendered lesson is
+readable at the resolution a real device would have. Size rules are written in millimetres, taken from
+the braille-graphics standard, and converted to pins for each candidate pitch, so the same lesson can be
+checked against the device it would run on.</p>
+
+<div class="tbl">
+<table>
+  <caption>Legibility of all 19 lessons at four candidate pitches. The pilot's own 13 mm geometry fails
+  most of its own curriculum, which is the finding that set the product target.</caption>
+  <thead>
+    <tr><th>Profile</th><th class="num">Pitch</th><th class="num">Grid</th><th class="num">Lessons passing</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Production target</td><td class="num">2.5 mm</td><td class="num">32 &times; 32</td><td class="num">19 / 19</td></tr>
+    <tr><td>Wide, full grid</td><td class="num">5 mm</td><td class="num">32 &times; 32</td><td class="num">19 / 19</td></tr>
+    <tr><td>Wide, half grid</td><td class="num">5 mm</td><td class="num">16 &times; 16</td><td class="num">11 / 19</td></tr>
+    <tr><td>The built pilot</td><td class="num">13 mm</td><td class="num">8 &times; 8</td><td class="num">4 / 19</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A scripted finger walks each lesson to check that every answer has a pin that can be found inside a
+move budget. Across 19 lessons and 163 steps, all 326 lesson-by-grid runs reached coverage, and 104
+probe runs each had a decisive pin for every answer and every distractor. The check earns its keep by
+failing: it caught three probes whose answer options merged at 8 pins, and a four-second stationary
+segment in a distance-time graph that no 8 by 8 pin could grade.</p>
+
+<p class="note">It also records its own limit. The check passes the Korea landform lesson at 8 by 8
+although the render is visibly unreadable from step three, because a scripted finger has no sense of
+touch. No tactile reading accuracy has ever been measured on a person, and the user-study directory is
+empty.</p>
+
+<h2 class="sec">Drive electronics</h2>
+
+<p>The second board generation exists as code: a matrix tile and a controller with generated KiCad
+netlists, parametric CAD, and a nodal solver for the sneak currents a matrix creates. Its most useful
+output is a negative result. In an 8 by 8 matrix a single crossing draws 4.27 times the coil current, so
+only one tile can pulse at a time, and a full change takes 3.19 seconds against a 500 millisecond
+target. The per-pin H-bridge, computed at 390 milliseconds, stays.</p>
+
+<p>The diode study is the same shape. At the worst duty the small-signal part reaches a junction
+temperature of 528 degrees above its rated forward current, while the heavier part stays at 109 degrees
+inside its rating, and swapping all 2,112 of them changes the bill of materials by about ten dollars
+downward. None of this is measured; it is computed from datasheets, and the bench plan that would check
+it is written and unrun.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Measured: one printed grid at 13.00 mm pitch and 0.3 mm pin clearance, on parts that caught two CAD
+errors drawings had hidden. Simulated or computed: every refresh time, every drive current, every
+thermal number, and the legibility of 19 lessons across four pitches. Never done: no coil has been
+energised, no gate has a number, no board has been fabricated, no braille transcriber has reviewed a
+lesson, and no blind reader has touched any of it.</p>
+
+</main>
 </body>
 </html>
