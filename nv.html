@@ -207,6 +207,37 @@ A generalisation test at four devices derives 32 channels and a 108-byte frame f
   <span class="src">hardware/pcb/drc_report.json, 2026-12-09</span></figcaption>
 </figure>
 
+<h2 class="sec">The board and the thing worn</h2>
+
+<figure>
+  <img src="img/nv_board_iso.jpg" width="1568" height="872" loading="lazy"
+       alt="Three-dimensional render of the acquisition board: a green two-layer board carrying two large quad-flat-pack biopotential front ends, a smaller microcontroller, a crystal, a radio module and six flat-flex connectors along two edges">
+  <figcaption>The sixteen-channel acquisition board as the layout tool draws it. The two large parts
+  are the biopotential front ends, daisy-chained so every channel is sampled at the same instant; the
+  connectors along the edges take the electrode leads. 55.14 by 43.14 mm, 65 parts, 693 tracks,
+  137 vias. Nothing has been fabricated.</figcaption>
+</figure>
+
+<p>Three things in that picture are the answer to the board I scrapped. The front ends are 24-bit and
+sample every channel simultaneously, so there is no timing error between channels for software to chase.
+They drive a reference back into the body, which is what removes mains hum. And they report when an
+electrode comes loose, so a dead channel announces itself instead of quietly reading noise.</p>
+
+<figure>
+  <img src="img/nv_cad_exploded.jpg" width="1400" height="1500" loading="lazy"
+       alt="Exploded computer-aided-design view of the device enclosure, showing the lid, the board, the battery and the base separated along one axis">
+  <figcaption>Enclosure, exploded. The electronics pack is 59.6 by 39.6 by 16.7 mm and is meant to sit
+  at the nape, with only soft electrodes and flexible leads running forward to the face.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/nv_wearable.jpg" width="1335" height="1560" loading="lazy"
+       alt="Diagram of the worn system: electrode positions on the face and jaw, flexible leads gathered behind the ear, the electronics pack at the nape, and a wireless link to a phone">
+  <figcaption>How it is meant to be worn, and why the radio matters. Sending raw signal from thirty-two
+  channels would exceed what a low-energy link carries, so the features are computed on the device and
+  only those go out, which is what lets the thing be wireless at all.</figcaption>
+</figure>
+
 <h2 class="sec">What is true today</h2>
 
 <p>Measured: word error rate 0.407, open vocabulary, on a random split of one public speaker's corpus,

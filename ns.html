@@ -77,34 +77,157 @@ with a linear classifier beat the network I had written by a wide margin on ever
 half-second majority vote turned a complete failure in simulated physics into nine successes out of
 nine. The earlier numbers were not noise; they were my decoder.</p>
 
-<h2 class="sec">Simulations</h2>
-
-<p>Nothing here has been built, so every moving picture is a simulation and is labelled as one. Module
-positions come from the simulation or from a recorded trace, and the camera path is the only authored
-motion in any of them.</p>
+<h2 class="sec">The loop, traced</h2>
 
 <figure>
-  <img src="img/ns_emg_swarm.gif" width="480" height="270" loading="lazy"
-       alt="Animation in two panels: on the left a muscle-signal envelope with intent, decoded and committed strips scrolling; on the right thirty-six simulated robots breaking formation and reforming into a new shape">
-  <figcaption>Decoded intent driving a reformation, 36 modules, three minutes of simulation in
-  twenty-four seconds. The settings in this clip were chosen after looking at the data, so read it as an
-  illustration of the path and not as a measurement of how often the system is right.</figcaption>
+  <img src="img/ns_trace.png" width="1720" height="1080" loading="lazy"
+       alt="Three stacked panels on a shared time axis over six hundred seconds. Top, the mean absolute value of twelve muscle channels. Middle, the intended command as a grey step, the decoder's per-window output as dots, and the voted output as a black step, over eight command names. Bottom, the fraction of the target shape filled, rising to one after each command and dropping when the next arrives">
+  <figcaption>Ten minutes of the closed loop at the registered setting, a five-window vote with a
+  five-window hold. The decoder's raw per-window output scatters across all eight commands; the vote
+  removes nearly all of it, and the shape fills after each accepted command. The dotted lines are
+  command onsets.
+  <span class="src">figs/ns_trace.py, from docs/data/i1_trace_demo.npz</span></figcaption>
+</figure>
+
+<p>The middle panel is the argument for the vote. Per window the decoder is wrong often enough to be
+useless as a command stream, yet the intended and voted traces agree almost everywhere, because errors
+that do not repeat across five windows never reach the swarm. That half-second is also the whole
+latency budget, which is why it is five and not fifty.</p>
+
+<figure>
+  <img src="img/ns_snap_hand.jpg" width="1764" height="443" loading="lazy"
+       alt="A row of five simulation snapshots showing a scattered cloud of robots progressively converging into the outline of a hand">
+  <figcaption>A formation forming, in snapshots. Each robot is assigned a target cell and drives to it
+  under its own controller; no robot is piloted.</figcaption>
 </figure>
 
 <figure>
-  <img src="img/ns_form_hand.gif" width="480" height="270" loading="lazy"
-       alt="Animation of a scattered cloud of 135 simulated robots converging to fill the silhouette of a hand">
-  <figcaption>135 modules filling a hand silhouette by assignment, 73 seconds of simulation in eighteen.
-  The assignment is solved optimally; a random assignment leaves the shape unfinished with hundreds of
-  collisions.</figcaption>
+  <img src="img/ns_paths.jpg" width="1800" height="689" loading="lazy"
+       alt="Two panels of robot paths for the same target shape. On the left, random assignment produces many crossing trajectories; on the right, optimal assignment produces nearly straight non-crossing paths">
+  <figcaption>Why the assignment matters. The same shape, reached by random assignment and by an
+  optimal one. Random leaves the figure unfinished with hundreds of path crossings; optimal completes
+  it with four.</figcaption>
 </figure>
 
-<p class="note">What the animations idealise, stated because they look more finished than the work is.
-The robots are drawn at e-puck scale while the designed module is 3.175 mm, so only the conveyor clip is
-at true size. Three-dimensional agents are point masses with no gravity, no stacking physics and no
-support check. Drawn cubes sometimes intersect, which is a display artefact. Sealed means that
-neighbouring cells are occupied, not that anything is airtight. And in one clip 58 of 2,791 frames draw
-a module partly below the floor, which is logged and unfixed.</p>
+<figure>
+  <img src="img/ns_loss.jpg" width="1801" height="710" loading="lazy"
+       alt="Chart of shape completion against time for a swarm of 169 robots, with a fifth of them failing at twenty seconds and the fill recovering as reserve robots are reassigned">
+  <figcaption>Losing a fifth of the swarm mid-formation. Reserves are reassigned and the shape still
+  completes, which is the property that makes many small robots worth the trouble.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_snap_3d.jpg" width="2139" height="988" loading="lazy"
+       alt="Grid of three-dimensional lattice assemblies: a tower, an arch, a dome and a sealed shell, each built from cubic modules on a regular lattice">
+  <figcaption>Three-dimensional targets on the lattice. These are point-mass agents with no gravity and
+  no support check, so they show the assignment and ordering problem and not whether a structure would
+  stand.</figcaption>
+</figure>
+
+<p class="note">What these pictures idealise. Every figure above is a simulation, drawn at
+lattice scale while the designed module is 3.175 mm across. The three-dimensional agents are point
+masses with no gravity, no stacking physics and no support check, and sealed means that neighbouring
+cells are occupied, not that anything is airtight.</p>
+
+<h2 class="sec">Where it would have to work</h2>
+
+<p>A swarm that only works on a clean floor is a demonstration. Three environments were modelled from
+their own physics, each one producing a different limit on the module.</p>
+
+<figure>
+  <img src="img/ns_quicksand.jpg" width="906" height="587" loading="lazy"
+       alt="Chart of sink depth against module density for a granular suspension, with a threshold line marking the depth at which a module is lost">
+  <figcaption>A granular suspension, the quicksand case. Sink depth against density decides whether a
+  module can be recovered, and it is why the design carries a raft mode in which modules link into a
+  sheet instead of acting alone.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_leo.jpg" width="1056" height="800" loading="lazy"
+       alt="Chart of idle power in low Earth orbit against surface absorptivity and emissivity, with contours showing where the thermal balance closes">
+  <figcaption>Low Earth orbit. With no air, the only way out for heat is radiation, so the idle power a
+  module can sustain is set by its surface finish. The contours are where the balance closes.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_gravity.jpg" width="2215" height="801" loading="lazy"
+       alt="Chart of the torque needed to flip a module against gravitational acceleration, with curves for several module sizes">
+  <figcaption>Low gravity. The torque needed to turn a module over falls with gravity, which makes
+  locomotion easier and holding position harder. Both effects are in the same curve.</figcaption>
+</figure>
+
+<h2 class="sec">Four generations of module</h2>
+
+<p>The robot was redrawn four times, each time because a number came back wrong. The sequence is worth
+more than any one of the drawings.</p>
+
+<div class="tbl">
+<table>
+  <caption>What forced each redraw.</caption>
+  <thead><tr><th class="ver">Generation</th><th>Form</th><th>What ended it</th></tr></thead>
+  <tbody>
+    <tr><td class="ver">Node-G</td><td>Hexagonal unit with an electro-permanent magnet on each face</td><td>The magnet holds without power and will not release reliably, and the face count made the packing awkward</td></tr>
+    <tr><td class="ver">K15</td><td>15 mm cube, the first at a buildable size</td><td>The energy budget did not close for a one-hour mission</td></tr>
+    <tr><td class="ver">M series</td><td>Truncated-octahedron cell on a close-packed lattice, with arm, bridge and finger assemblies drawn from it</td><td>Good for filling space, hard to latch, since neighbours meet on faces of two different shapes</td></tr>
+    <tr><td class="ver">R15, current</td><td>67.3 mg titanium cube, 54 shape-memory wires, pin latch</td><td>Still current. Settled after sixteen numbered rounds on the latch, axle, ratchet, bus and structure</td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <img src="img/ns_node_g_exploded.jpg" width="1639" height="1669" loading="lazy"
+       alt="Exploded view of the first-generation hexagonal module, showing the shell faces, the magnet assemblies on each face and the internal frame">
+  <figcaption>Node-G, the first generation, exploded. One electro-permanent magnet per face.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_nsg_k15.jpg" width="1600" height="900" loading="lazy"
+       alt="Render of the 15 millimetre cube module generation, shown isolated against a plain background">
+  <figcaption>K15, the first generation drawn at a size that could be made. The energy budget is what
+  moved it.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_nsg_m_hand.jpg" width="2535" height="771" loading="lazy"
+       alt="Several views of a hand assembled from truncated-octahedron cells, shown from the front, side and in section">
+  <figcaption>The M-series cell assembled into a hand. The shape packs space without gaps, which is why
+  it was tried, and meets its neighbours on two different face types, which is why it was dropped.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_nsg_r_module.jpg" width="1639" height="1669" loading="lazy"
+       alt="Render of the current cube module generation showing the latch pins on its faces and the shell">
+  <figcaption>The current generation. Everything below is this module.</figcaption>
+</figure>
+
+<h2 class="sec">The module, as designed</h2>
+
+<p>The robot is a cube that latches to its neighbours on any face and lets go on command. Sixteen
+numbered design rounds settled it at 67.3 mg of titanium with 54 shape-memory wires, and every number
+about it is computed from datasheets, because none has been made.</p>
+
+<figure>
+  <img src="img/ns_module_exploded.jpg" width="2000" height="900" loading="lazy"
+       alt="Exploded view of the cube module: outer shell panels, internal frame, shape-memory actuator wires, latch pins and the electronics core separated along one axis">
+  <figcaption>The module, exploded. The latch is a pin driven by a shape-memory wire that contracts
+  when heated, chosen over a magnet because a magnet holds with no power and also will not let go
+  reliably.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_module_cutaway.jpg" width="1600" height="1200" loading="lazy"
+       alt="Cutaway render of the cube module showing the internal frame, the actuator wire routing and the latch mechanism inside the shell">
+  <figcaption>Cut through the same module. A one-hour mission is the constraint that sizes it: with
+  onboard storage alone, the energy budget does not close below about 10.37 mm per edge, and an earlier
+  3.16 mm figure was withdrawn when the inputs were checked against datasheets.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/ns_system_block_diagram.jpg" width="2170" height="1176" loading="lazy"
+       alt="System block diagram: electromyography front end, decoder host, intent bus, radio hub, and per-module controller blocks with the sensing, actuation and power subsystems each broken out">
+  <figcaption>The system as a whole, from the muscle signal to a module's own controller. Everything
+  right of the hub exists as a specification and a parts list.</figcaption>
+</figure>
 
 <h2 class="sec">What the swarm is for</h2>
 

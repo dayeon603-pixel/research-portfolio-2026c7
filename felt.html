@@ -103,10 +103,24 @@ because the plates and the pins are both plastic and the magnet sticks only to i
 still has to be added. That was found by building the thing, which is the argument for building it.</p>
 
 <figure>
-  <img src="img/fig_felt_build.jpg" width="1600" height="882" loading="lazy"
-       alt="The assembled 8 by 8 pilot: printed enclosure, upper and lower guide plates and 64 tactile pins, with a diagonal pattern of pins raised">
-  <figcaption>The assembled pilot, 64 pins through two guide plates at 13 mm pitch. The raised pattern
-  was set by hand; no actuator is installed.</figcaption>
+  <img src="img/felt_IMG_9435.jpg" width="1500" height="1125" loading="lazy"
+       alt="Photograph of the assembled pilot: a printed enclosure holding an upper and a lower guide plate, with 64 tactile pins standing through the top plate">
+  <figcaption>The pilot as built, photographed on 8 August 2026. Enclosure, two guide plates and 64
+  pins. This is pre-electronics: nothing in the picture can move a pin.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/felt_IMG_9444.jpg" width="1500" height="1125" loading="lazy"
+       alt="Photograph looking down on the 8 by 8 pin array, with a diagonal line of pins standing proud of the surface and the rest flush">
+  <figcaption>The same array from above with a diagonal raised. The pins were placed by hand, which is
+  what makes this a photograph of geometry and not of a display.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/felt_IMG_9446.jpg" width="1500" height="1125" loading="lazy"
+       alt="Photograph of a fingertip resting across several raised tactile pins at maximum pin height">
+  <figcaption>A fingertip across the pins at full height. This shows the reading posture the pitch
+  study is about; it is not a measurement of whether anything was read.</figcaption>
 </figure>
 
 <h2 class="sec">Whether a picture is legible at a given pitch</h2>
@@ -150,6 +164,35 @@ netlists, parametric CAD, and a nodal solver for the sneak currents a matrix cre
 output is a negative result. In an 8 by 8 matrix a single crossing draws 4.27 times the coil current, so
 only one tile can pulse at a time, and a full change takes 3.19 seconds against a 500 millisecond
 target. The per-pin H-bridge, computed at 390 milliseconds, stays.</p>
+
+<figure>
+  <img src="img/felt_FELT_v2_blocks.jpg" width="1196" height="442" loading="lazy"
+       alt="Block diagram of the second hardware generation: a controller board carrying the microcontroller, power and bus, feeding eight tile boards each with matrix drive, logic and current sensing">
+  <figcaption>The second generation as blocks: one controller, many identical tiles. Both boards are
+  generated from code, so the schematic and the parts list cannot drift apart.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/felt_fig_circuit.jpg" width="1366" height="746" loading="lazy"
+       alt="Drive circuit diagram showing a solenoid coil with its flyback diode, the switching transistor, the shift-register output driving it, and the current path marked">
+  <figcaption>The per-pin drive. The diode across the coil is the part the thermal study is about: at
+  the worst duty, the small-signal version reaches a junction temperature of 528 degrees above its rated
+  current while the heavier one stays at 109 degrees inside its rating.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/felt_FELT-T8_render.jpg" width="1376" height="1680" loading="lazy"
+       alt="Three-dimensional render of the tile board: a tall rectangular board carrying rows of driver chips, passive components and board-to-board connectors at each end">
+  <figcaption>One tile board as the layout tool draws it. It has not been fabricated, and the design
+  rule check is still being cleared.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/felt_product_exploded.jpg" width="1400" height="1330" loading="lazy"
+       alt="Exploded computer-aided-design view of the 32 by 32 product: top plate with the pin field, guide plate, actuator layer, boards and base enclosure separated along one axis">
+  <figcaption>The 32 by 32 product at 5 mm pitch, exploded. The interference check on this assembly
+  returns no overlaps, which is a statement about the drawing.</figcaption>
+</figure>
 
 <p>The diode study is the same shape. At the worst duty the small-signal part reaches a junction
 temperature of 528 degrees above its rated forward current, while the heavier part stays at 109 degrees
