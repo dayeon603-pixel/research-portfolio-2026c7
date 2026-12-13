@@ -833,3 +833,41 @@ footer.legal .legal__bar{font:400 11.5px/1.6 var(--sans); color:#9a9aa2; margin:
 /* ---------- the work list runs in time order, so each tile carries its span ---------- */
 .tile .id{display:flex; align-items:baseline; justify-content:space-between; gap:14px}
 .tile .id s{text-decoration:none; color:var(--faint); font-variant-numeric:tabular-nums}
+
+/* ---------- papers read in place: a PDF embedded in the page, with a way out ---------- */
+.docview{
+  margin:48px 0 0; max-width:var(--wide);
+  border:1px solid var(--rule); background:#fff;
+}
+.docbar{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:13px 16px; border-bottom:1px solid var(--rule); background:#faf9f6;
+}
+.docbar .nm{
+  font:500 11px/1.5 var(--sans); letter-spacing:var(--ls); text-transform:uppercase;
+  color:var(--mute); overflow-wrap:anywhere;
+}
+.docbar .acts{display:flex; gap:18px; flex-shrink:0}
+.docbar .acts a{
+  font:500 11px/1.5 var(--sans); letter-spacing:var(--ls); text-transform:uppercase;
+  color:var(--accent); white-space:nowrap; border:0; background:none; padding:0;
+}
+.docview object, .docview iframe{display:block; width:100%; height:880px; border:0; background:#fff;
+  overflow:auto}  /* the stand-in page scrolls in the same pane, so nothing is cut off */
+/* shown only when the browser will not render a PDF inline, which is most phones */
+.docview .nope{
+  display:block; padding:40px 22px; font:400 16px/1.6 var(--serif); color:var(--body); max-width:34em;
+}
+.docview .nope a{color:var(--accent); font-weight:600}
+@media(max-width:980px){
+  .docview object, .docview iframe{height:620px}
+}
+@media(max-width:720px){
+  .docview object, .docview iframe{height:460px}
+  .docbar{gap:10px}
+}
+/* the rendered first page stands in when the browser will not open a PDF inline */
+.docview object img{display:block; width:100%; height:auto; border:0; max-height:none}
+.docnote{padding:14px 16px; margin:0; border-top:1px solid var(--rule); background:#faf9f6;
+  font:400 14px/1.6 var(--sans); color:var(--mute); max-width:none}
+.docnote a{color:var(--accent); font-weight:500}
