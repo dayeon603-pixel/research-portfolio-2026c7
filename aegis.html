@@ -3,108 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>05 Aegis &middot; Dayeon Kang</title>
+<title>Aegis &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
-<div class="pagetop"><div class="inner">
-  <a href="index.html#work">&larr; All work</a>
-  <span class="who">Dayeon Kang &middot; research portfolio</span>
-</div></div>
 
-<div class="phero"><div class="inner">
-  <p class="eyebrow">05 &middot; Research portfolio</p>
-  <h1>Aegis</h1>
-  <p class="ptag">A closed-form cooling law, then a second solver built only so it could disagree.</p>
-  <span class="pstate ">Manuscript</span>
-</div></div>
-
-<div class="aimband"><div class="inner">
-  <span class="lbl">What it is for</span>
-  <p><span class="k">Aim</span>To let a wafer-scale processor run at full power along its whole length, instead of being capped by coolant that has already warmed on the way.</p>
-</div></div>
-
-<div class="wrap">
-<section class="proj" id="aegis">
-  <div class="wrap">
-    <div class="phead">
-      <div class="pnum" aria-hidden="true">05</div>
-      <div>
-        <h2><span class="vh">05 </span>Aegis</h2>
-        <p class="psub">A closed-form cooling law, checked three ways</p>
-      </div>
-    </div>
-
-    <div class="col">
-      <p>Coolant crossing a hot surface warms as it goes, so the far end of a processor is cooled by warmer
-      fluid than the near end. I derived a closed form for how to grade power along that surface, then spent
-      longer checking it than deriving it.</p>
-    </div>
-
-    <p class="steps-title">Three checks</p>
-    <ol class="steps">
-      <li class="ok"><span class="h">Manufactured solution</span>Pushed through the same solver over seven meshes, with the error halving as the cell halves.<span class="v" style="margin-top:10px">order 1.000</span></li>
-      <li class="ok"><span class="h">Physical gain</span>Converging and settling below the one-dimensional closed form, with the shortfall reported as a conduction correction and not rounded away.</li>
-      <li class="ok"><span class="h">Registered hypotheses</span>Four registered before the sweep ran.<span class="v" style="margin-top:10px">2 of 4 rejected</span></li>
-    </ol>
-
-    <figure class="reveal">
-      <img src="img/fig_aegis_conv.jpg" width="1600" height="800" loading="lazy" alt="Two panels: error against mesh spacing on log axes for a manufactured solution, and the grading gain against mesh with the closed-form value marked">
-      <figcaption>Error against mesh spacing on a manufactured solution, and the grading gain as the
-      mesh is refined. Every value is produced by running the repository&rsquo;s own grid-convergence
-      code for this figure instead of being read out of a saved log, because an earlier version of
-      this work differenced two printed six-figure values and drew a conclusion from the rounding.
-      Observed order 1.000 against a claimed 1.000; at the finest mesh the solver sits 0.63&nbsp;percent
-      below the closed form. <a class="full" href="img/fig_aegis_conv.jpg">Open full size &#8599;</a></figcaption>
-    </figure>
-
-    <p><span class="lab">Four claims registered before the sweep was run.</span> Two were rejected,
-    and both rejections are in the manuscript.</p>
-
-    <p><span class="lab">H1, rejected.</span> Lateral extent was predicted to change the ceiling. The
-    healing length is 3.65&nbsp;mm against a 29&nbsp;mm reticle edge, so the ceiling is local and the
-    extent does not reach it.</p>
-
-    <p><span class="lab">H2, supported.</span> The wafer term sits on the coolant side. The coolant
-    share is 1.0&nbsp;percent at reticle scale and 36.4&nbsp;percent at wafer scale, on the same stack
-    and the same flow.</p>
-
-    <p><span class="lab">H3, supported.</span> Memory binds before cooling does, at
-    35.6&nbsp;W&nbsp;per&nbsp;cm&sup2; memory-limited against about 79 from the cooling.</p>
-
-    <p><span class="lab">H4, rejected in its strong form.</span> Bonding was predicted to outrank
-    cooling improvement. Flow outranks bonding, 38&nbsp;percent against 15&nbsp;percent at wafer
-    scale.</p>
-  </div>
-
-  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 114 commits in version control. The design and reading came first, before any code existed.</p>
-
-  <figure class="reveal">
-    <img src="img/plate_fig_aegis.jpg" alt="Wafer thermal design, an engineering sheet from the Aegis work" loading="lazy">
-    <figcaption><b>Wafer thermal design.</b> Thermal theory.</figcaption>
-  </figure>
-
-  <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review.</p>
-</section>
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; Aegis</span>
 </div>
 
-<nav class="pagenav" aria-label="Other projects">
-  <a href="at.html">&larr; 04 AirTouch</a><span class="sp"></span><a href="felt.html">06 FELT &rarr;</a>
-</nav>
-<footer class="legal">
-  <div class="wrap">
-    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
-    drawing, specification and screenshot in it is shared in confidence for the review of a single
-    application. Several items are the subject of provisional patent specifications that are
-    in preparation, and none is granted or issued. Please do not circulate,
-    reproduce or post any part of it.</p>
-    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
-    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
-    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
-    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
-  </div>
-</footer>
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>Getting more compute out of the same cooling</h1>
+  <p class="sub">Coolant warms as it crosses a chip, so the far end hits its temperature limit while the
+  near end is still cold. Put more power where the coolant is cold and less where it is warm, exactly
+  enough that every point reaches the limit together, and the same plumbing carries more.</p>
+  <dl class="docmeta">
+    <dt>Period</dt><dd>September to December 2026</dd>
+    <dt>Role</dt><dd>Sole investigator</dd>
+    <dt>Result</dt><dd>A closed-form allocation law with a <strong>19.72 percent</strong> gain at wafer
+    scale, agreeing with an independent forward march to one part in 75,000 and reproduced at 24.25
+    percent by a separately written fluid simulation</dd>
+    <dt>Not measured</dt><dd>Anything. The water bench that would test this costs about 600,000 won in
+    parts and has never been ordered</dd>
+  </dl>
+</div>
+
+<h2 class="sec">The law</h2>
+
+<p class="lead">Write down that the coolant's temperature rise is driven by the power upstream of it,
+require that every point along the path sits exactly at the junction limit, and the allocation that
+results has a closed form. It is not a heuristic or a fitted profile; it falls out of the constraint.</p>
+
+<figure>
+  <img src="img/aegis_profile.jpg" width="1560" height="900" loading="lazy"
+       alt="Power density against distance along the coolant path: a flat uniform line at 35.6 watts per square centimetre, and the graded allocation falling from 56.0 at the inlet to 31.6 at the outlet, crossing the flat line about three quarters of the way along">
+  <figcaption>The allocation, at wafer scale. It runs from 56.0 watts per square centimetre at the
+  inlet to 31.6 at the outlet, a ratio of 1.77 to 1, against an even 35.6 everywhere. The area between
+  the curves is the gain.</figcaption>
+</figure>
+
+<p>Two things make me trust the number. The closed form is checked against an explicit forward march
+that never touches it and converges on it to 1.3 parts in a hundred thousand at sixteen thousand cells.
+And the two-dimensional solver that adds sideways heat conduction in the silicon was verified by a
+manufactured solution over seven meshes, each twice as fine as the last, with the observed order coming
+out at 1.000.</p>
+
+<h2 class="sec">What survives contact with a real machine</h2>
+
+<p>The honest part of this project is the descent. Each row below adds one thing a real system has
+and the previous row did not.</p>
+
+<figure class="wide">
+  <img src="img/aegis_ladder.png" width="1479" height="647" loading="lazy"
+       alt="Six horizontal bars descending from the law's ceiling at 29.84 percent, through 19.72 at wafer scale, 18.86 with lateral conduction, 17.65 split into tiles, 15.40 with regulator heat, to 14.20 with a voltage margin">
+  <figcaption>From the ceiling to something buildable. Each step is read from the result file that
+  produced it. <span class="src">figs/aegis_ladder.py, from results/sweep.json, asi_wafer.json and
+  asi_vrm_thermal.json</span></figcaption>
+</figure>
+
+<p>Two more steps sit beyond the chart and both are worth saying. An independently written fluid
+simulation, built from the published expression by a separate codebase and run in a resolved channel,
+reaches 24.25 percent against the 29.84 ceiling, which is the clearest evidence that the ceiling is
+real and that the law describes something physical. And on a published floorplan of an actual chip,
+where the hot blocks are where the designers put them and not where the coolant wants them, about
+6.67 percent of the ideal gain survives. That figure is a worst case and its own document says it must
+not be quoted as achievable, so I am quoting it as what it is: the bound at the pessimistic end.</p>
+
+<h2 class="sec">The hypothesis that keeps failing</h2>
+
+<p>Everything above is computation. The one thing I tried to test on real hardware was whether the
+temperature responses of separate heat sources add, which the whole tile-level design assumes. It has
+failed or been untestable on every completed attempt: 60.5 percent error against a 20 percent band on
+one run, 35.8 on another, and two further runs thrown out because the repeatability check itself failed
+at 27.6 percent and 270 percent against 10 percent allowed. A sixth run is half finished.</p>
+
+<p class="note">The repeatability failures were caused by other work loading the same laptop, which is
+a measurement-conditions problem and not a physics result. That is also why it is still open. An
+assumption the design rests on, with four attempts and no clean answer, is the thing I would fix first.</p>
+
+<h2 class="sec">A number that was wrong by four times</h2>
+
+<p>In October I started writing convergence studies to a result file at full precision instead of
+reading them off printed output. A figure that had been formatted to six significant digits turned out
+to be wrong by a factor of four, and the corrected value strengthened the claim. The lesson I kept is
+the one in the file's commit message, that a log line is not a number.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Derived and verified: a closed-form allocation and a 19.72 percent wafer-scale gain, cross-checked
+by an independent march to one part in 75,000, by a manufactured solution at order 1.000 over seven
+meshes, and by a separately implemented fluid simulation at 24.25 percent. Modelled: everything
+downstream, down to 14.20 percent with the regulators and the margin, and 6.67 percent as a worst case
+on a real floorplan. Unmeasured: all of it. A conference abstract was written in September; the
+repository holds no confirmation it was submitted, so I claim nothing about it.</p>
+
+</main>
 </body>
 </html>
