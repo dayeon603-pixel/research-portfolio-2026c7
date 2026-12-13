@@ -85,24 +85,56 @@
 
   <p><span class="lab">The module as it is now designed.</span> The renders above are the swarm.
   This is one unit of it, modelled in CadQuery as manufacturable solids and rendered from those
-  solids, so the gasket beads, the electropermanent magnet faces and the pogo contacts are where
+  solids, so the gasket beads, the magnet faces and the pogo contacts are where
   the model puts them.</p>
+
+  <p><span class="lab">Revised, December 2026: a cube that drives.</span> The earlier module
+  stood on its own magnets and contact pins, 0.05&nbsp;mm above the floor, so it could not cross
+  a step thicker than a sheet of paper. Rounding the edges or changing the outer shape did not fix
+  that. The revision puts a four-petal wheel in two opposite faces. A small extra motor pushes the
+  petals out to a 19.3&nbsp;mm radius for driving and pulls them back below the face plane for
+  latching, so the flat faces still latch and seal. In the model it rides 3.1&nbsp;mm off the
+  floor, weighs 29.1&nbsp;g and keeps the full latch force on every face. It climbs a
+  4.2&nbsp;mm step on its own; the 6&nbsp;mm target failed and needs a grippier tyre. All of it is
+  CAD and calculation, estimates still to be checked on hardware.</p>
 
   <div class="grid2">
     <figure class="reveal">
-      <img src="img/ns_patch_iso.jpg" width="1800" height="1500" loading="lazy" alt="Eight machined-looking modules latched into a two-layer staggered patch, with orange gasket beads, dark magnet wheel faces and gold contact pins">
-      <figcaption>Eight modules latched into a staggered two-layer patch. The dark discs are the
-      magnet faces that hold one module to the next; the gold pins carry power and messages across
-      the joint.
-      <a class="full" href="img/ns_patch_iso.jpg">Full size &#8599;</a></figcaption>
+      <img src="img/ns_b30_5_single_deployed.jpg" width="1600" height="900" loading="lazy" alt="A white 30 millimetre cube module with a large wheel of four petals and a dark rubber band spread out beyond two opposite faces, standing on the wheel rims">
+      <figcaption>Wheels out. The petals open past the cube so it stands on the two rims and
+      drives like a two-wheeled robot.
+      <a class="full" href="img/ns_b30_5_single_deployed.jpg">Full size &#8599;</a></figcaption>
     </figure>
     <figure class="reveal">
-      <img src="img/ns_exploded.jpg" width="1400" height="1800" loading="lazy" alt="A single module exploded vertically into lid, sliding platen flap, guide rod and roller, two magnet wheel faces, core body, circuit board, battery block and contact face plate">
-      <figcaption>One module, exploded. Lid, the sliding flap and its roller, the two magnet
-      faces, the board, the cell and the contact plate.
-      <a class="full" href="img/ns_exploded.jpg">Full size &#8599;</a></figcaption>
+      <img src="img/ns_b30_5_single_retracted.jpg" width="1600" height="900" loading="lazy" alt="The same module with the wheel petals drawn back inside the face, leaving a flat cube with magnet discs, gasket rings and gold contact pins">
+      <figcaption>Wheels in. The same module with the petals drawn below the face plane, ready to
+      latch to a neighbour.
+      <a class="full" href="img/ns_b30_5_single_retracted.jpg">Full size &#8599;</a></figcaption>
     </figure>
   </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/ns_b30_5_pair_latched.jpg" width="1600" height="900" loading="lazy" alt="Two retracted modules latched face to face, their flat faces flush against each other">
+      <figcaption>Two modules latched face to face with their wheels stowed. The gasket ring
+      between them is what keeps the joint sealed.
+      <a class="full" href="img/ns_b30_5_pair_latched.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/ns_b30_5_group_step.jpg" width="1600" height="900" loading="lazy" alt="Three modules with wheels out driving toward a low grey step, the front one with its wheel against the step edge">
+      <figcaption>Three modules driving up to a step. This is a posed scene, not a climb
+      simulation.
+      <a class="full" href="img/ns_b30_5_group_step.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/ns_exploded.jpg" width="1400" height="1800" loading="lazy" alt="A single module exploded vertically into lid, sliding platen flap, guide rod and roller, two magnet wheel faces, core body, circuit board, battery block and contact face plate">
+    <figcaption>The inside, exploded, from the version before the petal wheel. Lid, the
+    sliding flap and its roller, the two magnet faces, the board, the cell and the contact plate.
+    The revision keeps these parts.
+    <a class="full" href="img/ns_exploded.jpg">Full size &#8599;</a></figcaption>
+  </figure>
 
   <figure class="reveal">
     <img src="img/ns_b30_blocks.jpg" width="1676" height="705" loading="lazy" alt="A block diagram running from four face contacts through a battery charger, cell, buck-boost converter and microcontroller to wheel and hinge motor drivers, with a magnet latch block">
@@ -142,6 +174,16 @@
     contacts where one latches to the next, so what looks like skin is a lattice of machines
     touching. This is the goal image and not a result.
     <a class="full" href="img/ns_hand_hero.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <video src="media/ns_hand_assembly.mp4" width="1920" height="1080" controls muted loop preload="metadata" playsinline poster="img/ns_hand_assembly_half.jpg"></video>
+    <figcaption>The same hand, all 10,810 modules, built from three loose piles on a table.
+    Modules roll to the hand and climb its surface one lattice site at a time, from the wrist up,
+    and each one only settles where a placed neighbour supports it. A planner checks those rules
+    for every move. The motion is an illustration of that plan, rendered in Blender, and not a
+    physics simulation.
+    <a class="full" href="media/ns_hand_assembly.mp4">Open full size &#8599;</a></figcaption>
   </figure>
 
   <div class="col">
