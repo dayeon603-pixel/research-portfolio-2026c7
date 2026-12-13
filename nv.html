@@ -134,7 +134,7 @@ a new person, and the measurements that ask harder questions all come back worse
     <tr><td>Random split over all sessions</td><td class="num">0.407</td><td class="num">&mdash;</td><td class="num">150</td><td class="src">emg2whisper_td5_open</td></tr>
     <tr><td>Held-out session, voiced</td><td class="num">0.972</td><td class="num">0.967&ndash;0.977</td><td class="num">222</td><td class="src">xsession_voiced_hold58</td></tr>
     <tr><td>Held-out session, silent</td><td class="num">0.975</td><td class="num">0.969&ndash;0.981</td><td class="num">222</td><td class="src">xsession_silent_hold58</td></tr>
-    <tr><td>Held-out speaker</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>Never measured</td></tr>
+    <tr><td>Held-out speaker</td><td class="num">~0.97</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>Run 2026-12-02, result file not in the repository</td></tr>
   </tbody>
 </table>
 </div>
@@ -151,10 +151,18 @@ calibration error to 0.009. Asked then for an operating point with at most 30 pe
 answers one utterance out of 222 and abstains on the rest. A device built on this model today would stay
 silent, which is the right failure.</p>
 
-<p class="note">The leave-one-speaker-out experiment is written and has not been run. The independent
-corpus it needs is downloaded, 28 GB of CSL-EMG_Array, and the harness is tested on the CPU side with
-the GPU run gated. Until it runs, the honest statement of this work is that a frontend change cut error
-by 36 percent on one speaker, and that generalisation to a new person is unmeasured.</p>
+<p>The leave-one-speaker-out run was done on 9 December 2026 on an independent corpus, holding out
+one of eight speakers and sweeping 40, 24, 16 and 8 channels. Every channel count landed near 0.97 with
+intervals that include total failure, and forty channels were no better than eight. The oracle path,
+true audio through the same decoder, stayed at 0.03, so the decoder was intact and the failure is
+specifically that the encoder does not transfer to a new face. Training confirmed it: training loss
+went to zero while validation loss rose, which is memorisation of the speakers it had seen.</p>
+
+<p class="note">That run's result file is not in this repository. It exists in the cloud notebook that
+produced it and in my own notes, so the number above is a record and not something this code can
+reproduce today, and it is marked that way deliberately. The same gap applies to a bootstrap interval for the
+headline result. Pulling both artefacts back into the repository is the next thing this project needs,
+because an unreproducible negative result is worth less than it should be.</p>
 
 <h2 class="sec">Hardware</h2>
 
