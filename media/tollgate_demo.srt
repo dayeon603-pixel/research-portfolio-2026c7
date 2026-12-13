@@ -1,0 +1,137 @@
+1
+00:00:02,150 --> 00:00:08,900
+Was it screened against
+the list in force that day?
+
+2
+00:00:13,150 --> 00:00:19,900
+Every withdrawal is checked against
+the OFAC, UK, EU and UN lists in force.
+
+3
+00:00:20,150 --> 00:00:26,175
+Ten withdrawals. Three blocked, one held.
+
+4
+00:00:26,250 --> 00:00:30,575
+Treasury wants the held one released.
+
+5
+00:00:30,650 --> 00:00:33,575
+Three of them are on a sanctions list.
+
+6
+00:00:33,650 --> 00:00:39,575
+CRYPTEX is on the OFAC SDN list.
+EXMO is on the UK FCDO list.
+
+7
+00:00:39,650 --> 00:00:46,075
+Checked against the list
+in force that minute, and signed.
+
+8
+00:00:46,150 --> 00:00:52,900
+The analyst writes down why, then signs.
+
+9
+00:00:59,650 --> 00:01:06,400
+Each receipt holds the
+hash of the one before.
+
+10
+00:01:06,750 --> 00:01:11,675
+The exchange sent the sender's details,
+so the analyst proposes clearing it.
+
+11
+00:01:11,750 --> 00:01:14,075
+One person can't clear it alone.
+
+12
+00:01:14,150 --> 00:01:20,900
+A second person reviews it, and signs too.
+
+13
+00:01:22,150 --> 00:01:28,075
+Both names and both
+reasons stay on the record.
+
+14
+00:01:28,150 --> 00:01:31,175
+A deposit from an address on no list.
+
+15
+00:01:31,250 --> 00:01:36,075
+Traced back, hop by hop, to a listed
+address. The path goes in the receipt.
+
+16
+00:01:36,150 --> 00:01:40,575
+Withdrawing to their own wallet?
+They sign to prove it's theirs.
+
+17
+00:01:40,650 --> 00:01:46,175
+Ownership, screening and the
+Travel Rule record, in one receipt.
+
+18
+00:01:46,250 --> 00:01:51,575
+Months later, an examiner asks:
+which list, and who reviewed it?
+
+19
+00:01:51,650 --> 00:01:55,075
+The examiner screen
+asks the record directly.
+
+20
+00:01:55,150 --> 00:02:01,075
+Blocked at 10:16:05 UTC, the list version,
+who confirmed it, and the receipt.
+
+21
+00:02:01,150 --> 00:02:04,075
+Export the package and hand it over.
+
+22
+00:02:04,150 --> 00:02:09,075
+The check runs in the browser, offline.
+
+23
+00:02:09,150 --> 00:02:15,900
+Every signature and hash link
+checks out. 22 of 22 receipts pass.
+
+24
+00:02:17,650 --> 00:02:20,575
+Now change one number in the file.
+
+25
+00:02:20,650 --> 00:02:27,400
+The check fails.
+The receipt hash no longer matches.
+
+26
+00:02:30,600 --> 00:02:35,025
+No name matching. No funds moved.
+No legal determinations.
+
+27
+00:02:35,100 --> 00:02:37,675
+Just proof of the check.
+
+28
+00:02:37,750 --> 00:02:44,500
+45,933 receipts on public transfers,
+every one verified offline.
+
+29
+00:02:47,650 --> 00:02:52,175
+Prove every sanctions decision.
+
+30
+00:02:52,250 --> 00:02:59,000
+Tollgate by Arbiter.
+dayeon@arbiter.company

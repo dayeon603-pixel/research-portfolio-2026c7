@@ -89,15 +89,6 @@
   </figure>
 
   <figure class="reveal">
-    <img src="img/aegis_split.jpg" width="1560" height="748" loading="lazy" alt="Two stacked horizontal bars of area-specific thermal resistance, one for a wafer of 46,225 square millimetres and one for a reticle of 814, split into stack conduction and coolant temperature rise">
-    <figcaption>Why this only matters at wafer scale. On a single die the coolant's own temperature
-    rise is 1&nbsp;percent of the thermal resistance and can be ignored. On a wafer feeding one
-    coolant stream it is 39&nbsp;percent, and at that point where the heat sits along the flow path
-    stops being a detail.
-    <a class="full" href="img/aegis_split.jpg">Open full size &#8599;</a></figcaption>
-  </figure>
-
-  <figure class="reveal">
     <img src="img/aegis_netpower.jpg" width="1560" height="810" loading="lazy" alt="Power on one wafer in kilowatts against coolant flow on a logarithmic axis, showing a gross thermal limit and a net curve after pumping power, with an optimum marked at 23.6 kilowatts and 45 litres per minute">
     <figcaption>The answer has to survive its own pump. Pushing more coolant raises the thermal
     ceiling and costs pumping power, and the net optimum lands at 23.6&nbsp;kW on one wafer at
@@ -106,12 +97,37 @@
     <a class="full" href="img/aegis_netpower.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
-  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 114 commits in version control. The design and reading came first, before any code existed.</p>
+  <div class="col">
+    <h3 class="shead">The thing itself, drawn</h3>
+
+    <p>This is the whole design on one sheet, in third-angle projection with a materials legend
+    and a title block, because the argument is about a physical stack and the stack has to be
+    drawn to be argued about. The plan shows where the fourteen zones sit along a single
+    215&nbsp;mm coolant channel. Section A-A cuts through the stack along the channel centreline:
+    775&nbsp;&micro;m of silicon substrate, the logic layer that generates the heat and is held to
+    105&nbsp;&deg;C, eight DRAM dies at 55&nbsp;&micro;m each, 250&nbsp;&micro;m of thermal
+    interface material, then the 450&nbsp;&micro;m coolant cavity. Section B-B cuts across it:
+    channels 300&nbsp;&micro;m wide on a 600&nbsp;&micro;m pitch, 358 of them across the wafer,
+    hydraulic diameter 360&nbsp;&micro;m.</p>
+
+    <p><span class="lab">What the sheet is honest about, on its own face.</span> The title block
+    lists what the repository does not specify, the logic layer thickness, the bond, the cold
+    plate, the manifold, and leaves those blank instead of filling them in. Every dimension on it
+    is a value recorded in the repository. The temperature curves are a model calculation at a
+    40&nbsp;&deg;C inlet and ten litres a minute, and <b>no silicon has been fabricated and no
+    water has been through anything</b>.</p>
+  </div>
 
   <figure class="reveal">
-    <img src="img/plate_fig_aegis.jpg" alt="Wafer thermal design, an engineering sheet from the Aegis work" loading="lazy">
-    <figcaption><b>Wafer thermal design.</b> Thermal theory.</figcaption>
+    <img src="img/aegis_sheet.jpg" width="3240" height="1380" loading="lazy" alt="A four-panel engineering sheet: a plan of fourteen zones along a coolant channel, sections A-A and B-B through the wafer stack with dimensions in micrometres, a curve of allowable power density along the channel, a bar chart of total power for uniform, fourteen-zone and continuously graded allocation, and a streamwise temperature plot, with a materials legend and a title block">
+    <figcaption>The wafer thermal design sheet. The gain the whole project exists to test is in
+    panel&nbsp;c: 16.5&nbsp;kW if the power is spread uniformly, 19.7&nbsp;kW if it is graded
+    along the channel, which is the 19.7&nbsp;per&nbsp;cent. Panel&nbsp;b shows why, the allowable
+    density falls from 56.0 to 31.6&nbsp;W/cm&sup2; as the coolant warms on its way across.
+    <a class="full" href="img/aegis_sheet.jpg">Open full size &#8599;</a></figcaption>
   </figure>
+
+  <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 114 commits in version control. The design and reading came first, before any code existed.</p>
 
   <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review.</p>
 </section>

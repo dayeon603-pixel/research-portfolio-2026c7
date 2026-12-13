@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 A bot, and eleven ideas that lost to it &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">23 &middot; Research portfolio</p>
+  <h1>Two entries that produced findings and no placements</h1>
+  <p class="ptag">What is worth keeping from a competition you did not place in?</p>
+  <span class="pstate ">No placements on record</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To record the two findings these entries produced, separately from the standing they did not earn.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="orbit">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">23</div>
+      <div>
+        <h2><span class="vh">23 </span>A bot, and eleven ideas that lost to it</h2>
+        <p class="psub">A rollout player for a continuous-space strategy game, and what a shared bug does to a test</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>This entry has ladder ratings and no standing, so there is no placement to report. What it
+      produced is one engineering step worth defending and one mistake worth more than the step.</p>
+
+      <h3 class="shead">The step: stop guessing, play it forward</h3>
+
+      <p>A bot for a continuous-space game normally scores a candidate move with a hand-written
+      heuristic, some weighted sum of things that look good. I built an exact copy of the game
+      engine inside the bot instead, verified against the real one step for step, so a candidate
+      move could be scored by actually playing it out. The rating went from roughly 510 to 819.
+      After that, two parameters helped and nothing else did: looking fourteen moves ahead instead
+      of twelve, and considering 64 candidate moves instead of 44. That reached the project's best,
+      and sixteen moves ahead was worse than fourteen.</p>
+
+      <p><span class="lab">How far the copy is actually verified.</span> Step-for-step parity is
+      confirmed to step 49, on a prefix of the game with no comets in it. Beyond that point, and in
+      any game containing a comet, the copy is not proven to match. I would not claim more than the
+      test covers.</p>
+
+      <h3 class="shead">The mistake: a test environment that shares your bug confirms you</h3>
+
+      <p>Self-play reinforcement looked like it was working. Aggression scored well, defence scored
+      badly, and the numbers were consistent run after run. Then I pulled replays of real ladder
+      games and the picture inverted: three wins in eleven, while the bot deployed only
+      38&nbsp;per&nbsp;cent of what it had.</p>
+
+      <p>Both sides of my self-play had the same flaw, which was hoarding ships. Against an
+      opponent who also hoards, hoarding is not punished, so the training signal said hoarding is
+      fine and aggression wins fights. Self-play was mirror testing. Only an opponent who did not
+      share my bug could see it, and that is the part I actually took away: a benchmark that
+      inherits your assumption cannot test your assumption.</p>
+    </div>
+
+    <p class="steps-title">Seven of the alternatives, each measured against the rollout bot before being dropped</p>
+    <ol class="steps">
+      <li class="fail"><span class="h">Active defence</span><span class="v">win rate 44 %</span>Lost to the plain rollout bot.<span class="chip no r">Dropped</span></li>
+      <li class="fail"><span class="h">Funnelling</span><span class="v">win rate 5 %</span>Lost badly.<span class="chip no r">Dropped</span></li>
+      <li class="fail"><span class="h">Opponent modelling</span><span class="v">win rate 38 %</span>Lost.<span class="chip no r">Dropped</span></li>
+      <li class="fail"><span class="h">Two-ply minimax</span><span class="v">win rate 10 %</span>Lost.<span class="chip no r">Dropped</span></li>
+      <li class="fail"><span class="h">A learned value function</span><span class="v">0 to 12 %</span>Lost across every variant tried.<span class="chip no r">Dropped</span></li>
+      <li class="fail"><span class="h">A cloned policy network</span><span class="v">win rate 6 %</span>Lost.<span class="chip no r">Dropped</span></li>
+      <li class="fail"><span class="h">Self-play reinforcement</span><span class="v">3 wins in 11 real games</span>Mirror testing: both sides hoarded, so hoarding was never punished. Downloaded ladder replays said otherwise.<span class="chip no r">Dropped, and the useful mistake</span></li>
+    </ol>
+
+    <div class="col">
+      <p><span class="lab">Where the record is thin, stated plainly.</span> Two code comments
+      disagree about the same configuration's rating, 824 in one and 828 in the other, with no
+      result file to settle it, so I quote a range. The highest rating actually on disk is 847. The
+      last variant errored out of validation on deadline day, so its idea was never tested on the
+      real board. Across all seventeen replays saved on disk the record is six wins and eleven
+      losses; the three-in-eleven above is the first eleven.</p>
+    </div>
+
+    <div class="absent"><span class="k">Honest status</span>Measured: a rollout bot from about 510
+    to the low 800s, with the simulator parity verified to step 49 of a comet-free prefix, and
+    eleven alternatives measured and rejected against it. <b>Not on record:</b> any placement, and
+    no result file behind the two disagreeing rating comments.</div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> June 2026. Ladder ratings only, no standing. Every rating above is either from a replay on disk or quoted as a range because the record disagrees with itself.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="nemotron.html">&larr; 22 A fine-tune that trained nothing</a><span class="sp"></span><a href="index.html#work">All work &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

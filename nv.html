@@ -85,6 +85,24 @@
     has started.</div>
   </div>
 
+  <h3 class="shead">The whole path, electrode to text</h3>
+
+  <p>Every register value, sampling rate, filter corner and byte count in the figure below is a
+  value in the firmware source, not a round number chosen to look tidy. The chain is worth reading
+  left to right because the one decision that mattered most is in the middle of it: the device
+  computes the features and sends those, instead of streaming the raw signal and computing them on
+  the phone. That is what makes the link fit in a Bluetooth channel and what makes the thing
+  wireless at all.</p>
+
+  <figure class="reveal">
+    <img src="img/nv_signal_path.jpg" width="2800" height="1347" loading="lazy" alt="A four-band signal-path diagram: electrodes into two daisy-chained ADS1299 converters with their register values, then on-device frame parsing, a filter chain and td5 feature extraction, then a Bluetooth link at 64 kilobits a second, then a fine-tuned Whisper decoder on the phone reading word error 0.407">
+    <figcaption>Electrode to text. The colours are the four domains the signal passes through,
+    microvolts on the face, digits on the device, radio, then the host. The analogue column is a
+    datasheet and a configuration, the two blue columns are C that runs on the microcontroller and
+    is tested on a desktop without a board, and the green column is a fine-tuned model.
+    <a class="full" href="img/nv_signal_path.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <h3 class="shead">The hardware</h3>
   <p>Non-invasive surface electromyography at 1&nbsp;kHz, against commercial communication devices
   at $5,000 to $20,000. Every electrode is a surface Ag/AgCl pad on facial or neck skin. Nothing is

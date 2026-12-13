@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 A fine-tune that trained nothing &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">22 &middot; Research portfolio</p>
+  <h1>Two entries that produced findings and no placements</h1>
+  <p class="ptag">What is worth keeping from a competition you did not place in?</p>
+  <span class="pstate ">No placements on record</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To record the two findings these entries produced, separately from the standing they did not earn.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="nemotron">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">22</div>
+      <div>
+        <h2><span class="vh">22 </span>A fine-tune that trained nothing, and the guard that now catches it</h2>
+        <p class="psub">Reasoning adapters on a 30-billion-parameter hybrid model, and a failure mode with no error message</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>This entry has no placement. It missed its deadline during a chain of cloud build
+      failures and was never submitted. What came out of it is a defect in the standard way of
+      fine-tuning this architecture, which I found by not being able to make training work and
+      then refusing to accept the obvious explanations.</p>
+
+      <h3 class="shead">Step 1. The model is not a transformer</h3>
+
+      <p>The competition's base model has 52 layers of which only six are attention. The other
+      forty-six are Mamba-2, a state-space architecture. Everything you know about where to attach
+      adapters comes from transformers, and six out of fifty-two of these layers are transformers.</p>
+
+      <h3 class="shead">Step 2. The obvious thing to do is wrong, and the organisers do it</h3>
+
+      <p>Low-rank adaptation works by attaching a small trainable pair of matrices to a named
+      weight matrix inside a module. The names that look right on a state-space layer are
+      <code>in_proj</code> and <code>out_proj</code>, the input and output projections, and the
+      organisers' own demonstration configuration names them. Attaching adapters there does
+      nothing at all.</p>
+
+      <p><span class="lab">Why.</span> The Mamba-2 layer never runs the module's
+      <code>forward</code> method on those projections. It hands the weight tensors straight to a
+      fused CUDA kernel. An adapter attached to a module whose forward is never called is simply
+      not on the forward path, so it is never executed, never contributes to the output and never
+      receives a gradient.</p>
+
+      <h3 class="shead">Step 3. Why nobody notices</h3>
+
+      <p>A low-rank adapter is initialised so that its second matrix is all zeros, which makes the
+      whole adapter the identity at step zero. That is deliberate: training should begin from the
+      untouched model. But it also means a <b>dead adapter and a freshly initialised live adapter
+      are indistinguishable</b>. Training runs. The loss falls, because the six attention layers
+      and the feed-forward layers are moving. Nothing errors. The adapter you believe you are
+      training is a few million parameters of zeros that will still be zeros at the end.</p>
+
+      <p>It is dead twice over. Dead at training time for the reason above, and dead again at
+      scoring time, because the inference server's adapter allowlist for this model class does not
+      include those projection names either, so even a hypothetically trained adapter would not be
+      loaded.</p>
+
+      <h3 class="shead">Step 4. Put it in the code, not in a comment</h3>
+
+      <p>A comment saying "do not do this" is a comment somebody will override at two in the
+      morning. The configuration loader refuses the run instead, on both paths by which a target
+      can be named, the explicit list and the regular expression.</p>
+    </div>
+
+<pre class="code"><span class="c"># src/sft_train.py, in the config validator</span>
+bad_modules = [m <span class="k">for</span> m <span class="k">in</span> cfg.lora_target_modules <span class="k">if</span> re.search(<span class="s">r"in_proj|out_proj"</span>, m)]
+<span class="k">if</span> bad_modules:
+    <span class="k">raise</span> ValueError(
+        <span class="s">f"lora_target_modules contains Mamba-2 in_proj/out_proj ({bad_modules}), "</span>
+        <span class="s">"which produce a SILENT no-op adapter (PEFT issue #2274; not in vLLM "</span>
+        <span class="s">"NemotronH LoRA allowlist). Use attention/MLP projections only."</span>
+    )
+</pre>
+
+    <div class="col">
+      <h3 class="shead">Step 5. A static check is not enough, so test the thing itself</h3>
+
+      <p>The guard above only catches the names I already know about. It cannot catch a target
+      that is dead for some other reason. So before training starts, the trainer perturbs every
+      adapter's zero matrix with a small random amount, runs one forward pass with the adapters
+      enabled and one with them disabled, and compares the logits. If the two are identical, the
+      adapters are not on the forward path, whatever they are called, and the run aborts. Then the
+      matrices are zeroed again so training begins from the untouched model.</p>
+    </div>
+
+<pre class="code"><span class="c"># src/sft_train.py, _assert_adapter_changes_output</span>
+<span class="k">with</span> _torch.no_grad():
+    peft_model.enable_adapter_layers()
+    on  = peft_model(ids).logits[:, -<span class="n">1</span>, :].float()
+    peft_model.disable_adapter_layers()
+    off = peft_model(ids).logits[:, -<span class="n">1</span>, :].float()
+    peft_model.enable_adapter_layers()
+
+max_delta = (on - off).abs().max().item()
+<span class="k">if</span> max_delta &lt; <span class="n">1e-6</span>:
+    <span class="k">raise</span> RuntimeError(
+        <span class="s">"Adapter is a SILENT NO-OP: perturbing LoRA weights did not change "</span>
+        <span class="s">"logits. The targeted modules are off the forward path."</span>
+    )
+</pre>
+
+    <div class="col">
+      <p><span class="lab">And it has a hole, which I found writing this page.</span> The probe
+      fires only when <i>every</i> target misses. In the adapter I actually shipped, one of the
+      seven configured targets, <code>gate_proj</code>, produced <b>zero tensors</b>: it matched
+      nothing, silently, while the other six matched and kept the check green. A configured target
+      that quietly contributes nothing is the same class of defect I built the guard for, one
+      level down. The fix is to assert per target, not in aggregate, and it is not written yet.</p>
+
+      <h3 class="shead">Step 6. Build training data with no label noise</h3>
+
+      <p>The hidden benchmark was recoverable from its training data as six families of
+      rule-discovery problems. I wrote exact solvers for them, which is what makes a fine-tuning
+      set with no label noise possible at all: every answer is produced by a program that is right
+      by construction, so there is nothing to disagree with. Three families solve completely, at
+      1,597 of 1,597, 1,594 of 1,594 and 1,576 of 1,576 against ground truth. One solves to about
+      41&nbsp;per&nbsp;cent in closed form and one only partly. The pipeline carries 509 tests,
+      which I re-collected while writing this page.</p>
+
+      <h3 class="shead">Step 7. Split before anything else touches the data</h3>
+
+      <p>The split is seeded, stratified by domain, performed once and persisted, so the
+      validation identifiers are fixed before any prompt is tuned against the training set. It is
+      a random split and the module says why in its own docstring: this data is synthetically
+      generated and is not a time series, with a note to switch to a temporal split if real market
+      data is ever added. I would rather the reason be written down than inferred.</p>
+
+      <p>The configuration is rank 32, alpha 64, dropout 0.05, on the attention and feed-forward
+      projections; learning rate 1e-4 with cosine decay and 3&nbsp;per&nbsp;cent warmup; batch
+      size 1 with gradient accumulation 8; two epochs; bf16; seed 42; gradient clipping at 1.0.
+      Two checkpoint sizes exist, 3,735,552 parameters over exactly six layers for the
+      attention-only run and 869,318,656 for attention plus feed-forward, both read back from the
+      checkpoint headers.</p>
+    </div>
+
+    <div class="absent"><span class="k">What is not on record</span>Four fine-tuning runs appear
+    in the engineering log rising from about 0.53 for the untouched model to 0.72, with the step
+    from attention-only adapters to adapters on the feed-forward layers worth most of it. <b>Those
+    are unverified and I am not presenting them as a score.</b> They exist as log prose with no
+    result file, no checkpoint metric and no saved run, they happened after the deadline, and the
+    evaluation that would have produced them was never run: the persisted validation identifiers
+    do not exist on disk and the output directory is empty. The training set is also larger than
+    the documentation says, 15,500 rows and not the 9,500 claimed, because 6,000 solver-generated rows
+    were added, and those 6,000 cannot be regenerated from the repository as it stands.</div>
+
+  </div>
+
+  <p class="tl"><b>The record.</b> June 2026. Never submitted, after a chain of cloud build failures. The defect, the guard and the solvers are in version control; the scores are not.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="debris.html">&larr; 21 Backdoor repair</a><span class="sp"></span><a href="orbit.html">23 A bot, and eleven ideas &rarr;</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
