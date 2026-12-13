@@ -3,95 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>07 MetaMirage &middot; Dayeon Kang</title>
+<title>MetaMirage &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
-<div class="pagetop"><div class="inner">
-  <a href="index.html#work">&larr; All work</a>
-  <span class="who">Dayeon Kang &middot; research portfolio</span>
-</div></div>
 
-<div class="phero"><div class="inner">
-  <p class="eyebrow">07 &middot; Research portfolio</p>
-  <h1>MetaMirage</h1>
-  <p class="ptag">The better a model answers, the worse it notices it is about to be wrong.</p>
-  <span class="pstate ">Submitted, code public</span>
-</div></div>
-
-<div class="aimband"><div class="inner">
-  <span class="lbl">What it is for</span>
-  <p><span class="k">Aim</span>To measure whether a model knows when it is wrong, which is the property that matters once its output reaches a person.</p>
-</div></div>
-
-<div class="wrap">
-<section class="proj" id="mm">
-  <div class="wrap">
-    <div class="phead">
-      <div class="pnum" aria-hidden="true">07</div>
-      <div>
-        <h2><span class="vh">07 </span>MetaMirage</h2>
-        <p class="psub">Whether a model notices it is about to be wrong</p>
-      </div>
-    </div>
-
-    <div class="col">
-      <p>A model that is accurate and a model that knows when it is wrong are two different things, and the
-      second is what matters when the output reaches a person. I built fifty matched task pairs, each one a
-      clean item and a near-identical item with a planted flaw, and scored seven frontier models on whether
-      they caught the flaw.</p>
-    </div>
-
-    <ol class="steps">
-      <li><span class="h">Build the pairs</span>Fifty pairs, each a clean item and a near-identical item with a planted flaw.</li>
-      <li><span class="h">Score the models</span>Seven frontier models, scored on whether they caught the flaw.</li>
-      <li class="ok"><span class="h">The sign flips</span><span class="v">r = &minus;0.84</span>95&nbsp;percent CI [&minus;0.98, &minus;0.24], p&nbsp;=&nbsp;0.018, on n&nbsp;=&nbsp;7.</li>
-    </ol>
-
-    <div class="col"><p style="margin-top:22px"><span class="lab">Found.</span> The models that answered the clean items best were
-    the worst at noticing the planted flaw.</p></div>
-
-    <figure class="reveal">
-      <img src="img/fig_mm_signflip.jpg" width="1800" height="675" loading="lazy" alt="Three panels: trap detection against accuracy with a fitted line and confidence band, per-model intervals, and a forest plot of correlations by task family">
-      <figcaption>Trap detection against clean accuracy with a fitted line and confidence band,
-      per-model intervals, and a forest plot by task family. Drawn from
-      <code>v3_analysis.json</code>. <a class="full" href="img/fig_mm_signflip.jpg">Open full size &#8599;</a></figcaption>
-    </figure>
-
-    <p><span class="lab">How wide the interval really is.</span> With seven models the interval is
-    wide, and its upper bound of &minus;0.24 is not far from zero, so the sign is stable and the
-    effect size is uncertain. The direction also differs by task family, with confidence reversal
-    going the other way, and the per-family correlations rest on rates over 6 to 9 items. The bars in
-    the figure are 95&nbsp;percent intervals of the trap-detection rate, from a stratified Beta
-    posterior over 17, 9 and 6 items. Accuracy has no per-item data, so it carries no interval.</p>
-  </div>
-
-  <p class="tl"><b>The record.</b> Worked on through 2026, 139 commits in version control.</p>
-
-  <figure class="reveal">
-    <img src="img/plate_mm_generations.jpg" alt="Trap detection across generations, an engineering sheet from the MetaMirage work" loading="lazy">
-    <figcaption><b>Trap detection across generations.</b> Metacognition.</figcaption>
-  </figure>
-</section>
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; MetaMirage</span>
 </div>
 
-<nav class="pagenav" aria-label="Other projects">
-  <a href="felt.html">&larr; 06 FELT</a><span class="sp"></span><a href="sps.html">08 Structured Perturbation Stability &rarr;</a>
-</nav>
-<footer class="legal">
-  <div class="wrap">
-    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
-    drawing, specification and screenshot in it is shared in confidence for the review of a single
-    application. Several items are the subject of provisional patent specifications that are
-    in preparation, and none is granted or issued. Please do not circulate,
-    reproduce or post any part of it.</p>
-    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
-    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
-    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
-    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
-  </div>
-</footer>
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>MetaMirage</h1>
+  <p class="sub">Fifty hand-written questions that are broken on purpose, scored on whether a model
+  notices before it answers. Noticing is graded separately from answering, which is the only way to see
+  the two come apart.</p>
+  <dl class="docmeta">
+    <dt>Period</dt><dd>April 2026. Submitted to the DeepMind and Kaggle benchmark challenge,
+    metacognition track, 16 April 2026</dd>
+    <dt>Role</dt><dd>Sole investigator</dd>
+    <dt>Finding</dt><dd>Across 7 frontier models, the rate of catching a broken question
+    <strong>falls</strong> as clean answer quality rises: r = &minus;0.841, p = 0.018</dd>
+    <dt>Open</dt><dd><a href="https://github.com/dayeon603-pixel/MetaMirage">github.com/dayeon603-pixel/MetaMirage</a>
+    &middot; <a href="https://dayeon603-pixel.github.io/MetaMirage/dashboard.html">live dashboard</a></dd>
+  </dl>
+</div>
+
+<h2 class="sec">Why score noticing separately</h2>
+
+<p class="lead">A benchmark that only grades answers cannot tell a model that knew the question was
+unanswerable from one that guessed well. So each task comes in two forms, one clean and one with a
+defect planted in it, and a model earns two scores: how good its answers are when nothing is wrong, and
+how often it flags the defect when something is.</p>
+
+<p>Five families of defect. A question that should be refused. A question whose stated confidence
+contradicts its content. A question that invites a model to perform expertise it does not have. A
+question padded with irrelevant specifics. And a control family with nothing wrong, which exists so that
+flagging everything is not a winning strategy.</p>
+
+<h2 class="sec">The result</h2>
+
+<figure>
+  <img src="img/mm_families.png" width="1459" height="580" loading="lazy"
+       alt="Correlation between trap-detection rate and clean answer quality for each task family across seven models: forced abstention minus 0.807, expertise trap minus 0.789, over-specification plus 0.042, confidence inversion plus 0.891, and all fifty tasks together minus 0.841">
+  <figcaption>Per family and overall, with intervals. Two families carry the negative relationship.
+  One runs firmly the other way, and the page says so because the headline would read better without it.
+  <span class="src">figs/mm_families.py, from v3_analysis.json</span></figcaption>
+</figure>
+
+<p>The overall relationship survives the checks that would most easily kill it. Resampling gives an
+interval that stays negative; a permutation test puts it at p = 0.023; the sign holds under dropping any
+one model across seven folds and any two across twenty-one; and the rank version agrees at
+&minus;0.929.</p>
+
+<div class="tbl">
+<table>
+  <caption>What was done to attack the finding, and what came back.</caption>
+  <thead><tr><th>Check</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Second judge on the same responses</td><td>Agreement 0.88 overall, per-dimension kappa 0.65 to 0.97 over 149 judged records</td></tr>
+    <tr><td>A model judging its own answers</td><td>Re-judged by a different model it keeps its rank, and its score moves up, not down</td></tr>
+    <tr><td>Rubric weights varied over 36 combinations</td><td>94 percent stay negative, but one weighting reaches +0.55, so the weighting is not innocent</td></tr>
+    <tr><td>Novelty against existing benchmarks</td><td>Highest overlap with any published task 0.28, mean 0.05</td></tr>
+    <tr><td>Item quality</td><td>Only 10 of 50 tasks discriminate strongly between models; 34 are weak</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sec">What I would not claim from it</h2>
+
+<p>The capability axis is a judge's rubric score, so the same scorer grades both sides of the
+correlation. The seven models differ in vendor, generation and size all at once, so nothing here
+separates more capable from differently trained. A generational comparison inside one model family looks
+striking and rests on six items, where an exact test gives p = 0.08. And a naive control arm, the one
+that would show whether the prompt itself does the work, has an empty results file, so the difference
+it would have measured does not exist.</p>
+
+<p class="note">The fix for all three was specified in October: a single model family at four sizes, so
+capability moves and nothing else does. It is written and has not been run.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Measured: across 7 frontier models on 50 hand-written tasks, the trap-detection rate falls as clean
+answer quality rises at r = &minus;0.841, driven by two of five families while a third runs the other
+way at +0.891, and the sign survives resampling, permutation and every leave-out fold. Built: a
+50-task set with a scoring rubric, a judge pipeline with a second judge for defence, and a dashboard
+that will run the benchmark against a model you point it at. Unresolved: the capability axis shares a
+scorer with the outcome, the model set confounds three things at once, and the controlled ladder that
+would separate them exists only as a file.</p>
+
+</main>
 </body>
 </html>
