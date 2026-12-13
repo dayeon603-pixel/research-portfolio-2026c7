@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two published papers &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; Survey research</span>
+</div>
+
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>Two survey papers, and what they cannot say</h1>
+  <p class="sub">One on how four generations differ in what they think of upcycled goods. One on how
+  the severity of visual impairment changes the way people exercise and how they rate their own health.</p>
+  <dl class="docmeta">
+    <dt>Published</dt><dd><em>Research Competence</em>, double-blind external review.
+    First author on the upcycling paper, 29 December 2025, doi 10.65397/rc.v1i01.16.
+    Second author on the visual-impairment paper, 30 June 2026, doi 10.65397/rc.v2i01.32</dd>
+    <dt>Samples</dt><dd>200 respondents across four generations; 1,067 people with visual impairment
+    from a national survey, 175 of them with severe impairment</dd>
+    <dt>Limit</dt><dd>Neither paper reports an effect size, an odds ratio or a confidence interval.
+    The second reports chi-square tests only</dd>
+  </dl>
+</div>
+
+<h2 class="sec">The exposure finding</h2>
+
+<p class="lead">Across 200 people surveyed in person in four age cohorts, the youngest group leads on
+awareness, attitude and behaviour. The interesting part is which single item carries the gap. On
+whether they had encountered upcycling through education, the youngest cohort averages 3.51 and every
+other cohort sits below 2.0, and that item's test statistic is several times larger than any other.</p>
+
+<p>Within the youngest cohort, education exposure correlates with behaviour between 0.53 and 0.66.
+In the other three it is below 0.40 or not significant. That points at exposure as the mechanism
+instead of attitude, which matters because attitude is the thing campaigns usually target. The item
+asking whether people care about environmental impact shows no generational difference at all.</p>
+
+<p class="note">Only 12 of 200 people across all four generations both know about upcycling and
+practise it regularly, and 104 of 200 do neither. The gap is not between enthusiasts and sceptics; it
+is that almost nobody does this.</p>
+
+<h2 class="sec">What severity changes, and what it does not</h2>
+
+<p>The second paper uses a national disability sports survey, which is a 69-item face-to-face
+interview and not a validated activity instrument, so what it measures is what people report about
+categories: how often, for how long, how hard, where, and with whom.</p>
+
+<div class="tbl">
+<table>
+  <caption>Severe against mild visual impairment, among people who already exercise. Chi-square tests
+  of independence, n = 1,067.</caption>
+  <thead><tr><th>Measure</th><th class="num">Test statistic</th><th>Difference</th></tr></thead>
+  <tbody>
+    <tr><td>How often they exercise</td><td class="num">7.02</td><td><span class="eff-null">None</span></td></tr>
+    <tr><td>How long each session lasts</td><td class="num">6.28</td><td><span class="eff-null">None</span></td></tr>
+    <tr><td>What activity they choose</td><td class="num">11.51</td><td><span class="eff-null">None</span></td></tr>
+    <tr><td>Who they exercise with</td><td class="num">176.34</td><td>Alone 38.9 % against 66.7 %</td></tr>
+    <tr><td>Where they exercise</td><td class="num">18.83</td><td>More at home</td></tr>
+    <tr><td>How hard they exercise</td><td class="num">9.04</td><td>Low intensity 60.6 % against 49.5 %</td></tr>
+    <tr><td>Where their information comes from</td><td class="num">37.88</td><td>Internet 43.2 % against 63.9 %</td></tr>
+    <tr><td>All six self-rated health measures</td><td class="num">11.2 to 17.6</td><td>All worse</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Frequency and duration do not differ; almost everything about the shape of the activity does. The
+companionship statistic is an order of magnitude larger than any other, and it is the practical one:
+38.9 percent of severely impaired respondents exercise alone against 66.7 percent of mildly impaired
+ones, with family and support workers making up the difference. That makes the constraint someone
+else's availability, which no amount of individual motivation fixes.</p>
+
+<h2 class="sec">The refusal</h2>
+
+<p>I later built a counselling tool that uses research findings to suggest what might help a particular
+person. This paper is in it as an evidence note and nothing more. It is excluded from the scoring,
+because a chi-square test produces no coefficient, and a tool that turned these tables into a per-person
+prediction would be inventing the model the paper never fitted.</p>
+
+<div class="code">
+  <div class="path">pa-bridge/model_registry.js</div>
+  <pre><code>status: 'no_model',
+coefficients: null,
+// Reports chi-square only. No regression coefficient, no odds ratio,
+// no effect size. Excluded from ranking; weights stay at 1.</code></pre>
+</div>
+
+<p class="note">Two further limits worth stating. The sample is already filtered to people who
+exercise, so nothing here speaks to what stops someone from starting. And the severe group is 175
+people, which is why that tool refuses to make a per-person prediction from it.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Published: both papers, with identifiers, in a reviewed student research journal; the first was
+presented as a conference talk in September 2025 and took a third-place award there. Measured: a
+four-generation gap driven by education exposure, and a severity gradient that changes how people
+exercise while leaving how much untouched. Absent: any effect size, interval or regression in either
+paper, and any raw data or analysis script in my own files, so neither result is re-derivable by me
+today.</p>
+
+</main>
+</body>
+</html>

@@ -3,110 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>13 올약 (Olyak) &middot; Dayeon Kang</title>
+<title>올약 &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
-<div class="pagetop"><div class="inner">
-  <a href="index.html#work">&larr; All work</a>
-  <span class="who">Dayeon Kang &middot; research portfolio</span>
-</div></div>
 
-<div class="phero"><div class="inner">
-  <p class="eyebrow">13 &middot; Research portfolio</p>
-  <h1>올약 (Olyak)</h1>
-  <p class="ptag">One place for an older person's medicines from every hospital they attend, checked together instead of separately.</p>
-  <span class="pstate">Demo built, no deployment</span>
-</div></div>
-
-<div class="aimband"><div class="inner">
-  <span class="lbl">What it is for</span>
-  <p>To show a family the combined risk across prescriptions from several hospitals, which no clinician in the chain currently sees, and to do it without diagnosing or prescribing anything.</p>
-</div></div>
-
-<div class="wrap">
-<section class="proj">
-  <p>An older patient in Korea collects prescriptions from several hospitals. Internal medicine
-  writes for blood pressure, orthopaedics for pain and muscle relaxation, a local clinic for sleep.
-  Each doctor and each pharmacist sees only their own prescription. The national drug-utilisation
-  check catches some combinations at the dispensing counter, but it is built for clinicians, and the
-  person swallowing the tablets has never seen the combined picture.</p>
-
-  <p><span class="lab">The gap in what already exists.</span> The national multi-medication programme
-  covers people taking ten or more drugs, which leaves those on five to nine outside it; it works by
-  pharmacist home visit; and it has no digital tool for the patient or the family.</p>
-
-  <p><span class="lab">The screens.</span> These are the working demo, captured by driving it with a
-  browser through its own guest route and its own example medicines, so nothing on them was entered by
-  hand for the picture. They are in Korean because the people who would use it are Korean.</p>
-
-  <div class="grid2">
-    <figure class="reveal">
-      <img src="img/sw_olyak_signin.jpg" alt="The application sign-in screen in Korean, with a guest option labelled demo only and a note that no personal data is collected" loading="lazy">
-      <figcaption>Sign-in. The guest route is labelled demo only and states that no personal
-      information is collected, stored or used. The footer says the service provides reference
-      information and does not diagnose or prescribe.</figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/sw_olyak_home.jpg" alt="The entry screen in Korean, offering a prescription-envelope photo, a pill photo, or a direct drug-name search, above three medicines already entered" loading="lazy">
-      <figcaption>Where medicines go in. Three routes: a photograph of the prescription envelope, a
-      photograph of a loose tablet, or a search by name. The text under the search box says a family
-      member or the pharmacy can enter them instead, so the older person does not have to remember
-      any drug name.</figcaption>
-    </figure>
-  </div>
-
-  <div class="grid2">
-    <figure class="reveal">
-      <img src="img/sw_olyak_meds.jpg" alt="The medication list screen in Korean, showing five current drugs with the source of each tagged and three flagged for attention" loading="lazy">
-      <figcaption>The list, with five drugs in it and three flagged. Each row carries where that drug
-      came from, a facility or the family, which is what makes a duplicate across two hospitals
-      visible.</figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/sw_olyak_card.jpg" alt="A summary card in Korean listing five current drugs and then five findings, three in red and two in amber, each tagged with the kind of evidence behind it" loading="lazy">
-      <figcaption>One card to hand a doctor. Ibuprofen with warfarin and
-      naproxen with warfarin, both flagged for gastrointestinal bleeding, and the two anti-inflammatories
-      flagged as the same class arriving from two different prescribers. Each finding is tagged with the
-      kind of evidence behind it, literature, cross-source, the national list, or the dispensing-counter
-      check.</figcaption>
-    </figure>
-  </div>
-
-  <p><span class="lab">Two decisions made against my own first design.</span> Optical recognition was
-  the headline feature and became a secondary input, because the core path has to work perfectly on
-  one thing before it works adequately on several. And the language-model explanation was removed
-  entirely in favour of rule-based template sentences, which takes the hallucination risk on a
-  medication warning to zero.</p>
-
-  <p><span class="lab">The build does not match that first decision yet.</span> The entry screen above
-  still puts the two photograph routes above the search box, so the demo leads with the input the
-  concept document demoted. The decision is recorded and the screen has not caught up with it.</p>
-
-  <p><span class="lab">Where it stands.</span> The demo runs end to end on its own example
-  medicines. It is not deployed, and the interaction checks it reports are reference information
-  for a family to take to a clinician instead of a clinical decision.</p>
-  <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> Worked on through 2026, 110 commits in version control.</p>
-</section>
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; 올약</span>
 </div>
 
-<nav class="pagenav" aria-label="Other projects">
-  <a href="elder.html">&larr; 12 Elder-safety city agent</a><span class="sp"></span><a href="err.html">14 Errata &rarr;</a>
-</nav>
-<footer class="legal">
-  <div class="wrap">
-    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
-    drawing, specification and screenshot in it is shared in confidence for the review of a single
-    application. Several items are the subject of provisional patent specifications that are
-    in preparation, and none is granted or issued. Please do not circulate,
-    reproduce or post any part of it.</p>
-    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
-    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
-    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
-    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
-  </div>
-</footer>
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>One list of everything an older person is taking</h1>
+  <p class="sub">Medicines arrive from several hospitals, a care facility's cart, family, and the
+  pharmacy counter, and no single list exists. The app builds one, then flags dangerous combinations,
+  duplicates and drugs known to be risky in older people.</p>
+  <dl class="docmeta">
+    <dt>Period</dt><dd>June to December 2026</dd>
+    <dt>Role</dt><dd>Sole builder</dd>
+    <dt>Measured</dt><dd>In simulation only. A redesign of how a pill is identified cut wrong entries
+    from <strong>10 to 32 percent down to 0.012 to 0.070 percent</strong> across three classifier
+    accuracy bands, 200,000 trials each</dd>
+    <dt>Human evidence</dt><dd><strong>None.</strong> No pilot, no survey, no facility study. Both
+    startup competitions it was entered in rejected it</dd>
+  </dl>
+</div>
+
+<h2 class="sec">Taking the model out of the judgement</h2>
+
+<p class="lead">The first version had a language model decide whether a combination was dangerous. Four
+reviewers independently raised the same objection, and the objection was right: a model that invents a
+plausible interaction in a medical context is worse than no tool. The judgement moved to rules over
+the national contraindication list, and the model's job shrank to reading text off a packet.</p>
+
+<figure>
+  <img src="img/oy_engine.jpg" width="1500" height="462" loading="lazy"
+       alt="Three-layer engine diagram: a national contraindication layer, a duplicate and class layer, and an older-adult caution layer, each producing a flag that feeds a single traffic-light result">
+  <figcaption>The three rule layers. Each one can be pointed at the published list it came from, which
+  is the property a language model cannot offer.</figcaption>
+</figure>
+
+<h2 class="sec">A redesign that was really an error-budget decision</h2>
+
+<p>Identifying a pill from a photograph is a classification problem, and classifiers are wrong. The
+original design committed the top guess automatically. The redesign shows a candidate list and asks a
+carer to confirm, which costs one tap.</p>
+
+<div class="tbl">
+<table>
+  <caption>Wrong entries committed, by design, at three classifier accuracy bands. 200,000 simulated
+  trials per band, seed fixed.</caption>
+  <thead><tr><th>Classifier accuracy</th><th class="num">Commit the top guess</th><th class="num">Confirm from a list</th></tr></thead>
+  <tbody>
+    <tr><td>90 %</td><td class="num">10.06 %</td><td class="num">0.012 %</td></tr>
+    <tr><td>82 %</td><td class="num">17.99 %</td><td class="num">0.031 %</td></tr>
+    <tr><td>68 %</td><td class="num">32.09 %</td><td class="num">0.070 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>That is roughly three orders of magnitude for one interaction step, and it does not need a better
+model. In facility mode the same logic runs at the point of administration: against error cups the
+system never wrongly cleared one, 0 of 1,792, and it wrongly questioned a correct cup in 3 of 1,208
+cases, which is the direction an error should go.</p>
+
+<figure>
+  <img src="img/oy_cross.jpg" width="1500" height="546" loading="lazy"
+       alt="Diagram of the cross-source duplicate check, showing the same ingredient arriving under different product names from a hospital prescription, a facility cart and a family-supplied box, converging to one flagged duplicate">
+  <figcaption>The duplicate check across sources, which is the problem the single list exists to solve:
+  the same ingredient under three different product names.</figcaption>
+</figure>
+
+<h2 class="sec">A data file that had been stale for seventeen months</h2>
+
+<p>In November I rebuilt the national list from the current year's published files. The layer that had
+been shipping was frozen at mid-2022. The rebuild recovered <strong>665 contraindicated drug pairs</strong>
+that had been gazetted since, the newest from December 2025, and the engine test suite went from 239 to
+275 passing.</p>
+
+<p class="note">That is the failure I think about most. Nothing was broken, no test failed, and the
+proposal documents described the layer as current. A dependency on a public dataset is a dependency
+with a date on it, and nothing in the code knew that date had passed.</p>
+
+<figure>
+  <img src="img/oy_result.jpg" width="840" height="1500" loading="lazy"
+       alt="The result screen on a phone: a traffic-light header, large type, flagged combinations with the reason given in plain Korean, and a summary a family member can read">
+  <figcaption>The result screen. Large type, plain wording, and the reason for every flag, because the
+  person reading it has to be able to take it to a doctor.</figcaption>
+</figure>
+
+<h2 class="sec">Measuring the interface, not just the engine</h2>
+
+<p>A care aide's logging path was eight taps and 945 pixels of scrolling. It is now three taps and no
+scrolling. The held-out tests on reading a medicine packet return no wrong field across three
+pre-registered sets, by requiring two agreeing reads and a plausibility check before anything is filled
+in. The app passes accessibility checks with no violations and opens in about half a second.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Measured, all in simulation and labelled so in its own output: a three-orders-of-magnitude cut in
+wrong pill entries, zero false clears on 1,792 error cups, no wrong fields on three held-out reading
+sets, an aide's path cut from eight taps to three, 275 engine tests passing, and 665 contraindicated
+pairs recovered. Never collected: the thirty-person pilot, the two-hundred-person survey and the
+twenty-facility study that appear in a submitted proposal. Those are marked uncollected in the current
+documents and the submitted copy is retired. Rejected: both competitions. Not published: the app, whose
+repository is private.</p>
+
+</main>
 </body>
 </html>
