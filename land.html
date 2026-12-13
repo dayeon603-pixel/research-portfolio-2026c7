@@ -3,104 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>11 Landauer &middot; Dayeon Kang</title>
+<title>Landauer &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
-<div class="pagetop"><div class="inner">
-  <a href="index.html#work">&larr; All work</a>
-  <span class="who">Dayeon Kang &middot; research portfolio</span>
-</div></div>
 
-<div class="phero"><div class="inner">
-  <p class="eyebrow">11 &middot; Research portfolio</p>
-  <h1>Landauer</h1>
-  <p class="ptag">Two defensible ways to count the energy of one request, ranking the same hardware opposite.</p>
-  <span class="pstate ">Provisional being prepared</span>
-</div></div>
-
-<div class="aimband"><div class="inner">
-  <span class="lbl">What it is for</span>
-  <p><span class="k">Aim</span>To make every energy claim about model inference falsifiable, so a joule figure can be checked by the person it is quoted to.</p>
-</div></div>
-
-<div class="wrap">
-<section class="proj" id="land">
-  <div class="wrap">
-    <div class="phead">
-      <div class="pnum" aria-hidden="true">11</div>
-      <div>
-        <h2><span class="vh">11 </span>Landauer</h2>
-        <p class="psub">Two honest ways to count the energy of one request, ranked opposite</p>
-      </div>
-    </div>
-
-    <div class="col">
-      <p>Nobody can currently answer how many joules one inference request cost. Providers meter at the
-      rack, serving frameworks report tokens per second, and papers report joules per token at a batch size
-      of one, which is the single regime production never runs in. Every efficiency claim in the field is
-      therefore unfalsifiable, which is the real problem.</p>
-      <p><span class="lab">The result.</span> Two defensible ways of attributing energy to a request can
-      rank the same two configurations in opposite orders. The paper proves the exact condition under which
-      that happens, and then measures it on hardware. The GPU board that drew 4.65&nbsp;percent more energy
-      per request, in 8 of 8 sessions, is reported as using 4.25&nbsp;percent less.</p>
-      
-  <figure class="reveal">
-    <img src="img/fig_land_inversion.jpg" width="1700" height="705" loading="lazy" alt="Two bar charts of the per-session energy difference between board 1 and board 0: positive on total energy drawn in all eight sessions, and negative per request once idle draw is excluded">
-    <figcaption>Board 1 against board 0 over eight sessions, six repetitions each. Every value is
-    read from <code>board_followups.json</code> when the figure is drawn. Pooled across all eight
-    sessions the gap is +4.65&nbsp;percent on total energy and &minus;4.25&nbsp;percent per request:
-    the board that drew more is reported as using less.</figcaption>
-  </figure>
-
-  <p><span class="lab">Why both halves are needed.</span> The proof covers the general case. I measured it on real boards because otherwise this stays algebra. The work also defines the ten-field
-      disclosure record a joule figure needs before it means anything, because a number without that record
-      cannot be checked by the person it is quoted to.</p>
-    </div>
-
-  </div>
-
-  <p class="tl"><b>The record.</b> Worked on through 2026, 176 commits in version control.</p>
-
-  <figure class="reveal">
-    <img src="img/fig_land_traces.jpg" alt="Two measured power traces for the same request, one including idle draw and one excluding it" loading="lazy">
-    <figcaption>The two traces the argument rests on: the same request, measured once with idle draw
-    counted and once with it excluded. Both are defensible. They do not agree about which board is
-    cheaper.</figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <img src="img/fig_land_resolution.jpg" alt="Counter resolution across the boards measured, showing the effective sampling rate of the energy counters" loading="lazy">
-    <figcaption>Counter resolution across the boards. A joule figure means nothing without knowing how
-    finely the meter underneath it can actually sample.</figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <img src="img/fig_land_residency.jpg" alt="Residency, the share of wall-clock time the device spends in each power state during a request" loading="lazy">
-    <figcaption>Residency: how much of a request's wall-clock time the device actually spends working.
-    This is the quantity the two conventions disagree about how to charge for.</figcaption>
-  </figure>
-
-  <p class="confnote" style="font:400 11.5px/1.5 var(--sans); color:var(--faint); margin-top:26px">Unpublished work, shared in confidence for application review.</p>
-</section>
+<div class="runhead">
+  <a href="index.html#work">&larr; Research portfolio</a>
+  <span>Dayeon Kang &middot; Landauer</span>
 </div>
 
-<nav class="pagenav" aria-label="Other projects">
-  <a href="temp.html">&larr; 10 Calibration</a><span class="sp"></span><a href="elder.html">12 Elder-safety city agent &rarr;</a>
-</nav>
-<footer class="legal">
-  <div class="wrap">
-    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
-    drawing, specification and screenshot in it is shared in confidence for the review of a single
-    application. Several items are the subject of provisional patent specifications that are
-    in preparation, and none is granted or issued. Please do not circulate,
-    reproduce or post any part of it.</p>
-    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
-    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
-    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
-    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
-  </div>
-</footer>
+<main class="sheet">
+
+<div class="titleblock">
+  <h1>What one request to a language model costs in joules</h1>
+  <p class="sub">And why the honest answer is that the number is chosen, not measured. When many
+  requests share an accelerator at once, every way of dividing the energy among them is defensible, and
+  different ways rank the same two machines in opposite orders.</p>
+  <dl class="docmeta">
+    <dt>Period</dt><dd>September to December 2026</dd>
+    <dt>Role</dt><dd>Sole investigator</dd>
+    <dt>Venue</dt><dd>Targeting SIGMETRICS 2027. Abstract drafted, not registered. Two earlier venues
+    were prepared and abandoned without submitting</dd>
+    <dt>Patent</dt><dd>ARB-LAND-001, 39-page specification, 11 sheets of drawings, 54 claims.
+    <strong>Drafted and unfiled</strong></dd>
+  </dl>
+</div>
+
+<h2 class="sec">Why the number is a choice</h2>
+
+<p class="lead">A shared accelerator draws power whether or not your request is on it. So charging a
+request means deciding what to do with the floor: give it a share of the idle draw, or charge it only
+what it adds above the floor. Both are reasonable. They are not the same number, and the difference is
+large enough to change conclusions.</p>
+
+<p>Eight sessions, each attaching two physical boards of the same model, running an identical reference
+workload six times per board with the starting board counterbalanced. 576 requests, 16 board
+identifiers, with sessions as the resampling unit. The point of the design is that both boards do
+exactly the same work, so any difference between them is about the machine and the accounting, not the
+job.</p>
+
+<div class="tbl">
+<table>
+  <caption>The same two boards, the same requests, under two defensible rules.</caption>
+  <thead><tr><th>Rule</th><th>Which board looks worse</th><th class="num">By</th></tr></thead>
+  <tbody>
+    <tr><td>Energy the board actually integrated over the window</td><td>Board one, in 8 sessions of 8</td><td class="num">+4.65 %</td></tr>
+    <tr><td>Only the power a request adds above its own idle floor</td><td>Board two</td><td class="num">&minus;4.25 %</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The mechanism is in plain sight once you look for it. One board idles at 27.79 watts and the other
+at 32.90, while under load they draw almost the same. The hotter-idling board therefore has less excess
+over its own floor, so the rule that charges only the excess makes it look efficient. The ranking
+reverses in five of the eight sessions and in the pooled estimate.</p>
+
+<h2 class="sec">Where the variation actually lives</h2>
+
+<figure>
+  <img src="img/landauer_var.png" width="1460" height="460" loading="lazy"
+       alt="Horizontal bars of the standard deviation in energy per request attributed to each level of the design: repeat of the same run 4.75 joules and 38.9 percent of the spread, which physical board 4.20 joules and 30.4 percent, which session 3.16 joules and 17.2 percent, and request within a run 2.80 joules and 13.5 percent">
+  <figcaption>The design splits the spread four ways. Running the same workload again on the same board
+  moves the answer more than changing boards does, which is the uncomfortable part: an efficiency claim
+  measured once has a larger error than the effect it usually reports.
+  <span class="src">figs/landauer_var.py, from results/kaggle_boardsep/board_followups.json</span></figcaption>
+</figure>
+
+<h2 class="sec">The run sequence, including the ones that failed</h2>
+
+<div class="tbl">
+<table>
+  <caption>Each run has a written pre-registration. The failures are listed because several of them
+  bound the claims more tightly than the successes do.</caption>
+  <thead><tr><th class="d">Date</th><th>Run</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td class="d">2026-09-25</td><td>First real joules on a rented board</td><td>48 of 48 conditions. Idle floor 30.90 W</td></tr>
+    <tr><td class="d">2026-09-30</td><td>Sessions separated from blocks</td><td><span class="eff-null">0 of 1,040 reports pass the registered thermal guard</span></td></tr>
+    <tr><td class="d">2026-10-16</td><td>The acceptance gate, first attempt</td><td><span class="eff-null">The gate returns no answer. The reference's own reliability caps every candidate below the bar</span></td></tr>
+    <tr><td class="d">2026-10-22</td><td>A pre-registered attempt to reverse a ranking</td><td><span class="eff-up">The design holds. The ranking reverses at low load and not at high</span></td></tr>
+    <tr><td class="d">2026-11-02</td><td>How much of a loaded board's draw is recoverable</td><td>57.8 percent of the resident draw goes away if the service stops</td></tr>
+    <tr><td class="d">2026-11-24</td><td>First measured reduction at identical work</td><td><span class="eff-up">Energy per token down 34.3 percent, all 64 outputs token-identical. The price is median latency from 4.2 to 60.6 seconds</span></td></tr>
+    <tr><td class="d">2026-11-27</td><td>Cache reuse</td><td><span class="eff-null">Invalid. 40 of 512 outputs differed, so no saving could be claimed</span></td></tr>
+    <tr><td class="d">2026-12-12</td><td>Same trace under a second serving engine</td><td><span class="eff-null">The headline reversal does not reproduce. One claim of six is false</span></td></tr>
+    <tr><td class="d">2026-12-12</td><td>Each trace re-analysed under each session's own idle floor</td><td>Under one session's floor both traces reverse; under the other's neither does. <strong>The reversal tracks the idle draw, not the workload</strong></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="note">That last row is the current headline and it cost the previous one. A result that only
+appears under one session's idle baseline is a result about the baseline. Finding this took a control
+run that was written in order to break the finding.</p>
+
+<h2 class="sec">What is true today</h2>
+
+<p>Measured: on two physical boards doing identical work, two defensible accounting rules rank them in
+opposite orders, by 4.65 percent one way and 4.25 percent the other, driven by a five-watt difference
+in idle draw; and repeating a run moves per-request energy more than changing the board does. Measured
+and paid for: a 34.3 percent reduction in energy per token at byte-identical output, at fourteen times
+the latency. Not established: the load-dependent reversal, which fails to reproduce under a second
+serving engine and tracks the idle baseline instead of the trace. Not submitted: three venues prepared,
+eight frozen artefact tags, and no paper sent. Not filed: the patent, which needs a registered
+practitioner before it can be.</p>
+
+</main>
 </body>
 </html>
