@@ -148,6 +148,82 @@
     <a class="full" href="img/felt_lesson.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
+  <div class="col">
+    <h3 class="shead">Three hardware generations, and what forced each change</h3>
+
+    <p>The display has been rebuilt twice, and both times because of something the previous build
+    could not do, and never because it looked wrong. The versions below are the three that exist.
+    Only the first was ever assembled, and even that one was never driven.</p>
+  </div>
+
+  <div class="col">
+    <p><span class="lab">v1, the 8 by 8 pilot, 2026.</span> Sixty-four pins at 13&nbsp;mm spacing,
+    one pull-only solenoid under each, a shift register and a transistor per channel. The spacing
+    was not a choice: the solenoid body is 11 by 12&nbsp;mm, so nothing closer fits. This is the
+    only FELT hardware that was ever built, and the three measured facts the project owns all come
+    from it, that the printed grid holds 13&nbsp;mm, that the solenoid seats in a square hole of
+    11.5 by 12.5&nbsp;mm, and that the pins slide freely.</p>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/felt_v1_photo.jpg" width="2000" height="1500" loading="lazy" alt="The assembled grey enclosure photographed from the side, vent slots along the front, a hand resting on the top plate with several green pins standing proud of the surface">
+      <figcaption>The built pilot. The pins standing proud were raised by hand: the drive
+      electronics were never integrated, so nothing in this photograph is actuated, and the
+      protrusion shown is the maximum the geometry allows.
+      <a class="full" href="img/felt_v1_photo.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/felt_v1_photo2.jpg" width="2000" height="1500" loading="lazy" alt="The same assembly from above, showing the eight by eight array of holes in the top plate">
+      <figcaption>The top plate, eight by eight. The square holes are the second revision; the
+      first assumed the solenoid body was round, and the real part is not.
+      <a class="full" href="img/felt_v1_photo2.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/felt_v1_exploded.jpg" width="1600" height="1400" loading="lazy" alt="Exploded assembly drawing of the pilot: top guide plate, pins with magnet collars, lower guide plate, the bank of 64 solenoids and the enclosure">
+    <figcaption>The pilot as drawn. Top guide plate, pins with their magnet collars, lower guide
+    plate, the solenoid bank, the enclosure.
+    <a class="full" href="img/felt_v1_exploded.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <div class="col">
+    <p><span class="lab">v2, the bidirectional tile, design files only.</span> The pilot could push
+    a pin up and had no way to pull one down. The first fix was a shared mechanical reset, a plate
+    that drops every pin at once, and it was thrown out two days later for the obvious reason:
+    lowering one character empties the whole page. v2 replaces the iron plunger with a magnet pin
+    and a single coil between two steel washers, so the pin latches at the top or the bottom and
+    holds there on no current at all, and the coil only fires to move it. The drive becomes a
+    matrix of tri-state half-bridges with a current monitor per tile and a hardware watchdog that
+    cuts the coils after about 66&nbsp;milliseconds whatever the software thinks. Nothing here has
+    been built or powered, and the holding force of that latch has not been weighed.</p>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/felt_v2_matrix.jpg" width="1800" height="1844" loading="lazy" alt="The coil matrix schematic sheet: rows and columns of coils driven through tri-state half-bridges behind shift registers, with the sense and clamp circuitry">
+      <figcaption>The coil matrix. Each coil can be driven either way or left floating, which is
+      what makes raising and lowering one pin independent of every other.
+      <a class="full" href="img/felt_v2_matrix.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/felt_v2_pcb.jpg" width="1376" height="1680" loading="lazy" alt="A rendered view of the routed tile board for the 8 by 8 bidirectional tile">
+      <figcaption>The tile board, routed. A design file, not a board; none has been fabricated.
+      <a class="full" href="img/felt_v2_pcb.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="col">
+    <p><span class="lab">v3, the 32 by 32 product, CAD only.</span> Tiling an eight by eight cell
+    puts a seam through the reading area, and a seam under a finger is a feature the finger will
+    read. v3 drops tiling: 1,024 pins on one board at 5&nbsp;mm spacing over a 160&nbsp;mm square
+    field, with five braille keys along the front edge and a palm rest. The spacing is half what
+    the pilot forced and still twice the braille standard, so this is a step toward that and not
+    an arrival at it. The actuator for it has not been chosen; the pin stack in these renders uses
+    a placeholder envelope. The renders of it are the ones further up this page.</p>
+  </div>
+
   <p class="tl"><b>The record.</b> Worked on from 2025 to 2026, 30 commits in version control. The design and reading came first, before any code existed.</p>
 
   <figure class="reveal">

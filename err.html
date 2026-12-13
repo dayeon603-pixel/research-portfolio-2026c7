@@ -120,6 +120,65 @@
     <a class="full" href="img/er_trialsize.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
+  <div class="col">
+    <h3 class="shead">What the engine actually issues</h3>
+
+    <p><span class="lab">A certificate, and what it is careful not to say.</span> The thing a
+    laboratory gets back is a sealed two-page document stating one quantity: how much of the
+    reading was the instrument. Below, a real one, issued under the protocol against a public
+    dataset. The statement on it is deliberately narrow. Two readings of one blood draw contain no
+    biology, so the certificate says nothing about the person the sample came from, and it says so
+    on its own face.</p>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/err_cert1.jpg" width="1323" height="1872" loading="lazy" alt="Page one of a sealed certificate of measurement noise: certificate number, customer, assay, platform, 36 replicate pairs, a certified values table giving assay standard deviation 1.943 and ICC 0.945 with 95 per cent intervals, a statement, a signature block and a QR verification panel">
+      <figcaption>Page one. The two certified numbers with their intervals, and the seal. The red
+      line under the title says demo issuer key, because this was issued with a test key.
+      <a class="full" href="img/err_cert1.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/err_cert2.jpg" width="1323" height="1872" loading="lazy" alt="Page two: the item, the input file with its SHA-256 hash, the method, a results table, acceptance criteria, a statement, and a traceability block giving the code commit, the body digest, the Ed25519 signature and the issuer key identifier">
+      <figcaption>Page two is the part that makes it checkable. The input file is named by its
+      hash, the method is named by the commit that implemented it, and the seal is an Ed25519
+      signature over the body digest. Somebody who was not there can recompute every figure.
+      <a class="full" href="img/err_cert2.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="col">
+    <p><span class="lab">The console around it.</span> Issuing is a flow with a refusal in it. A
+    laboratory drops a file, the intake either passes it, holds it, or refuses it against stated
+    acceptance criteria, and only then is anything signed. Verification is the mirror of that: drop
+    a sealed document back in and it is re-checked against its own contents.</p>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/err_certificates_list.jpg" width="1600" height="1000" loading="lazy" alt="A certificates ledger: a table of laboratory, certificate identifier, clock, status, issue date and assay standard deviation, with a left navigation for certificates, issue, verify, peers, registry, ledger and keys">
+      <figcaption>The ledger. Every laboratory name on screen is invented; this is a test issuer.
+      <a class="full" href="img/err_certificates_list.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/err_issue_ready.jpg" width="1600" height="1803" loading="lazy" alt="The issue flow in its ready state: an uploaded file, an intake verdict of ready, an acceptance criteria table and the certificate metadata form">
+      <figcaption>Issue, in the state where the intake has passed. It also has a refused state,
+      which is the one that matters.
+      <a class="full" href="img/err_issue_ready.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/err_verify_unverified.jpg" width="1600" height="2011" loading="lazy" alt="The verify screen holding a document it cannot confirm, with the list of signature and chain checks and the page thumbnails beside it">
+      <figcaption>Verify, holding a document it will not confirm. A verifier that cannot fail is
+      not a verifier.
+      <a class="full" href="img/err_verify_unverified.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/err_registry_valid.jpg" width="1600" height="1418" loading="lazy" alt="The public registry view for a valid certificate, with its status and the record a third party would see">
+      <figcaption>The registry entry, which is what a third party sees without holding the file.
+      <a class="full" href="img/err_registry_valid.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
   <p class="tl"><b>The record.</b> Worked on through 2026, 496 commits in version control.</p>
 
   <figure class="reveal">

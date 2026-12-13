@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>19 HALO &middot; Dayeon Kang</title>
+<title>18 HALO &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -14,7 +14,7 @@
 </div></div>
 
 <div class="phero"><div class="inner">
-  <p class="eyebrow">19 &middot; Research portfolio</p>
+  <p class="eyebrow">18 &middot; Research portfolio</p>
   <h1>HALO</h1>
   <p class="ptag">Can a phone warn an older person about fraud without crying wolf at their own family?</p>
   <span class="pstate ">Rule backend measured, on-device model not built</span>
@@ -60,7 +60,7 @@
     </div>
 
     <figure class="reveal">
-      <img src="img/halo_arch.jpg" width="1366" height="1012" loading="lazy" alt="A four-layer block diagram: sensing inputs at the top, a classification layer with an on-device model and a cloud helper, a metacognition probe layer, and an intervention layer with soft, medium and hard responses">
+      <img src="img/halo_arch.jpg" width="1568" height="1148" loading="lazy" alt="A four-layer block diagram: sensing inputs at the top, a classification layer with an on-device model and a cloud helper, a metacognition probe layer, and an intervention layer with soft, medium and hard responses">
       <figcaption>The four layers. Everything in the first, second and fourth is running. The third,
       which judges the classifier's own confidence and is the stated reason the thing stays quiet
       when unsure, <b>raises an error when called</b>. Several blocks are marked Phase&nbsp;2 in the
@@ -105,12 +105,55 @@
 
   </div>
 
+  <div class="col">
+    <h3 class="shead">The number the product is actually judged on</h3>
+
+    <p><span class="lab">False alarms, and what staging does to them.</span> A scam filter that
+    cries wolf gets switched off, so the quantity that decides whether this is usable is how often
+    it fires on an ordinary message. I wrote forty benign messages designed to look alarming, a
+    bank notice, a delivery slip, a real refund, and committed them before running any detector
+    against them, so the number below could not be tuned to. Three of the forty are classified as
+    scam. One of the forty reaches the user as a visible alert, because the staging layer holds the
+    rest back. With forty samples the interval is wide and the figure draws it at full width.</p>
+
+    <p><span class="lab">Why the in-sample number is on the chart and not in the claim.</span> The
+    sixty-message demo battery scores better on everything except calibration, where it is worse,
+    0.227 against 0.090. That is the signature of a detector graded on the examples it was written
+    against. It is shown here as the contrast that makes the held-out number mean something.</p>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/halo_fpr.jpg" width="2355" height="1039" loading="lazy" alt="Two panels: on the left, the share of benign messages classified as scam at 3 of 40 with a Wilson interval from 0.026 to 0.199, and the share shown to the user as an alert at 1 of 40 from 0.004 to 0.129; on the right, expected calibration error as two bars, 0.227 in-sample and 0.090 held out">
+    <figcaption>Left, the benign false-positive rate with its Wilson 95&nbsp;per&nbsp;cent interval,
+    and the same quantity after staging. Right, calibration error on the two sets. Both corpora are
+    synthetic and written by me, so these describe the patterns I wrote and not the traffic a real
+    phone receives. The held-out corpus was committed in <code>0027cab</code> on
+    22&nbsp;November&nbsp;2026, before any detector ran against it.
+    <a class="full" href="img/halo_fpr.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <div class="col">
+    <h3 class="shead">Where this engine ended up</h3>
+
+    <p>HALO's detectors do not only run inside HALO. In September the detector package was taken
+    into <b>Goldentime</b>, a separate system of mine that deals with the minutes after a fraud has
+    already happened, where it runs as step zero of that pipeline: predict before the transfer is
+    requested, then recover. The two copies have been edited independently since, so they are one
+    engine in two systems and not one merged product. HALO kept the cross-channel correlator and
+    Goldentime kept the stage tracking. HALO is team work and I was the technical lead on it;
+    Goldentime is mine alone.</p>
+
+    <p><span class="lab">What this is not.</span> HALO reads text. It has no audio pipeline and no
+    speaker verification, so it has no equal error rate, and any such number next to this project
+    would belong to different work. Voice input is a later phase and is unbuilt.</p>
+  </div>
+
   <p class="tl"><b>The record.</b> April to November 2026, Team Wings, technical lead. Two evaluations run and one specified but never executed, which is listed above because its projected numbers escaped into external documents as though they were results.</p>
 </section>
 </div>
 
 <nav class="pagenav" aria-label="Other projects">
-  <a href="vellum.html">&larr; 18 Vellum</a><span class="sp"></span><a href="sdgspark.html">20 SDG Spark &rarr;</a>
+  <a href="vellum.html">&larr; 17 Vellum</a><span class="sp"></span><a href="sdgspark.html">19 SDG Spark &rarr;</a>
 </nav>
 <footer class="legal">
   <div class="wrap">

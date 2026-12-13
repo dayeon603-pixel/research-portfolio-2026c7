@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>20 SDG Spark and SDGTi &middot; Dayeon Kang</title>
+<title>19 SDG Spark and SDGTi &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -14,7 +14,7 @@
 </div></div>
 
 <div class="phero"><div class="inner">
-  <p class="eyebrow">20 &middot; Research portfolio</p>
+  <p class="eyebrow">19 &middot; Research portfolio</p>
   <h1>SDG Spark, and the test inside it</h1>
   <p class="ptag">Can a teenager be matched to real opportunities without an account, a login, or anything stored about them?</p>
   <span class="pstate ">Built and checked, nothing validated about people</span>
@@ -116,12 +116,77 @@
 
   </div>
 
+  <div class="col">
+    <h3 class="shead">The cast</h3>
+
+    <p>The test sorts a person into one of sixteen types, and a type is only memorable if it has a
+    face. Each one is a drawn character with a four-letter code, and the code is the test's own
+    axes, and it was fixed before any drawing was made. All sixteen are vector drawings, so a type renders
+    at any size from a share card to a poster without a second asset.</p>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/spark_cast.jpg" width="2310" height="2598" loading="lazy" alt="All sixteen SDG Spark characters on one sheet, four to a row, each a drawn animal with its four-letter type code and species name below it: octopus, bee, puppy, hamster, bat, fox, turtle, crab, axolotl, wren, hedgehog, frog, owl, cat, penguin, beaver">
+    <figcaption>All sixteen, composed from the vector masters at equal scale. The four letters are
+    the test's axes, so ACPG and RCPG differ in exactly one of them. The pass that produced this
+    set kept the earlier silhouettes on purpose: a later redesign changed them further and was
+    dropped, because a character a user already recognises is worth more than a better drawing.
+    <a class="full" href="img/spark_cast.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <div class="col">
+    <h3 class="shead">Animation</h3>
+
+    <p><span class="lab">The rig, and why it had to become a rig.</span> The first motion engine
+    tilted each character as a single piece, which reads as a sticker being waved at the camera.
+    The current one moves parts against a skeleton, so a wave is an arm moving while the feet stay
+    where they were. Three checks run against the rendered frames: body tilt within three degrees,
+    apparent volume within eight percent, and a test for feet sliding along the ground. Those are
+    measured off the frames the renderer produced, and they are the only numbers on this part of
+    the page.</p>
+
+    <p><span class="lab">Expressions are a separate problem from poses.</span> A type has to be
+    recognisable at the size of a share card, which means the face carries almost all of it. Eleven
+    expressions are defined per character and the timing of each one is drawn out frame by frame,
+    because the difference between worried and sad at 96 pixels is four frames of eyelid.</p>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/spark_expr.jpg" width="2400" height="1261" loading="lazy" alt="An expression library: six characters in rows, each with eleven expressions labelled rest, happy, laugh, proud, shy, sad, worried, annoyed, sleepy, surprised and thinking, and below them two timing strips showing the puppy moving frame by frame into worried and into thinking">
+    <figcaption>Eleven expressions across six of the sixteen, and underneath, two of them taken out
+    into frames at 24 per second. The bottom rows are the same character arriving at worried and at
+    thinking, which differ by very little and have to differ legibly.
+    <a class="full" href="img/spark_expr.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/spark_sheet.jpg" width="2400" height="692" loading="lazy" alt="A motion sheet for one character: four actions, idle, walk, celebrate and surprised, each shown as an onion-skinned overlay of its frames beside a strip of sampled frames">
+    <figcaption>One character's motion sheet. Four actions, each as an onion skin of every frame
+    beside the sampled strip, so an arc that drifts shows up as a smear instead of being found by
+    watching the clip over and over.
+    <a class="full" href="img/spark_sheet.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <video src="media/spark_motion.mp4" width="812" height="640" controls preload="metadata" playsinline poster="img/spark_sheet.jpg"></video>
+    <figcaption>The rig running, ten seconds, 24 frames a second. The label in the corner is the
+    renderer naming the state it is playing, which is how the checks are read back. Everything in
+    frame is drawn in the project; none of it is stock.
+    <a class="full" href="media/spark_motion.mp4">Open the file &#8599;</a></figcaption>
+  </figure>
+
+  <div class="absent"><span class="k">Not shown here</span>The launch film is finished and it is in
+  Korean, so it is held back from this page until there is an English cut. The character work and
+  the rig above are language-neutral and are the current version; an earlier redesign went further
+  with the drawings and was dropped, because a character someone already recognises is worth more
+  than a better drawing.</div>
+
   <p class="tl"><b>The record.</b> November to December 2026, sole builder. The test is inherited from an earlier site; the feed, the share cards, the checks and the redesign audit are new.</p>
 </section>
 </div>
 
 <nav class="pagenav" aria-label="Other projects">
-  <a href="halo.html">&larr; 19 HALO</a><span class="sp"></span><a href="synaptic.html">21 SYNAPTIC &rarr;</a>
+  <a href="halo.html">&larr; 18 HALO</a><span class="sp"></span><a href="synaptic.html">20 SYNAPTIC &rarr;</a>
 </nav>
 <footer class="legal">
   <div class="wrap">

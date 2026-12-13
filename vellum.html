@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>18 Vellum &middot; Dayeon Kang</title>
+<title>17 Vellum &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -14,7 +14,7 @@
 </div></div>
 
 <div class="phero"><div class="inner">
-  <p class="eyebrow">18 &middot; Research portfolio</p>
+  <p class="eyebrow">17 &middot; Research portfolio</p>
   <h1>Vellum</h1>
   <p class="ptag">How small can a nervous system be written down before the thing you rebuild stops behaving like the animal?</p>
   <span class="pstate ">Two connectomes measured, proxy falsified twice</span>
@@ -113,6 +113,40 @@
     every sentence above is a simulated dynamical response and never animal behaviour.</div>
   </div>
 
+  <div class="col">
+    <h3 class="shead">The whole fly brain, losing connections</h3>
+
+    <p>The two animations below are the compression test run over the published FlyWire v630
+    connectome, 127,400 neurons and 14,687,178 signed connections, on the proxy dynamics this
+    project uses to stand in for the real thing. The first sweeps the pruning threshold from
+    nothing to ninety-nine per cent, weakest connection first, and plots every sampled neuron's
+    response in the compressed network against its response in the intact one. The second holds
+    the pruning fixed and lets the state evolve, so you can see where the agreement is established.</p>
+
+    <p>The right panel in each is the control, and it is the part that matters. It is the same
+    network with its weights shuffled between the same wires, which keeps every summary statistic
+    and destroys the wiring. If the scatter on the left looked like the scatter on the right, the
+    compression would be keeping nothing. Both reproduce the committed result at seed 42: at
+    ninety-five per cent pruned and two bits a weight, normalised fidelity 0.923 against a
+    thirty-six-fold smaller record.</p>
+  </div>
+
+  <figure class="reveal">
+    <img src="media/vellum_pruning.gif" width="1280" height="900" loading="lazy" alt="Four panels animating as the pruning threshold rises: two scatter plots of compressed against intact response, one for the pruned network and one for the weight-permuted control, above two curves of normalised fidelity against pruned fraction and against record size reduction">
+    <figcaption>Pruning from 0 to 99 per cent. The cloud stays on the diagonal far longer than it
+    has any right to, and the control never leaves the blur. Simulated dynamics on a published
+    connectome, not a recording from an animal.
+    <a class="full" href="media/vellum_pruning.gif">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="media/vellum_steps.gif" width="1280" height="900" loading="lazy" alt="The same four panels animating over simulation steps instead, for records pruned at zero, fifty, ninety and ninety-five per cent">
+    <figcaption>The same measurement over simulation time, for four pruning levels. The response
+    settles within about ten steps, which is why the first animation carries the argument and this
+    one only shows that the agreement is not an artefact of where the clock was stopped.
+    <a class="full" href="media/vellum_steps.gif">Full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> September to December 2026, sole investigator, on public
   connectome releases. Both falsifications were run after the compression result and are reported
   because they were run, not because they were expected.</p>
@@ -120,7 +154,7 @@
 </div>
 
 <nav class="pagenav" aria-label="Other projects">
-  <a href="tollgate.html">&larr; 17 Tollgate</a><span class="sp"></span><a href="halo.html">19 HALO &rarr;</a>
+  <a href="tollgate.html">&larr; 16 Tollgate</a><span class="sp"></span><a href="halo.html">18 HALO &rarr;</a>
 </nav>
 <footer class="legal">
   <div class="wrap">
