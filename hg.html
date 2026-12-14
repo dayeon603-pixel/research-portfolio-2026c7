@@ -7,7 +7,7 @@
 <title>03 HarvestGuard &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/confidential.css?v=3">
+<link rel="stylesheet" href="css/confidential.css?v=4">
 </head>
 <body>
 <div class="pagetop"><div class="inner">
@@ -127,49 +127,6 @@
     </figure>
   </div>
 
-  <p><span class="lab">Inside the hub.</span> The same solid with the roof and the north wall taken
-  off. The room is 2.4 by 8.4&nbsp;m inside, split by a partition into a warm zone held at
-  14&nbsp;&deg;C for tomatoes and other chilling-sensitive produce and a cold zone held at
-  2&nbsp;&deg;C. Crates are 600 by 400&nbsp;mm, nested six high, one deep along one wall and two
-  deep along the other, with an aisle down the middle. Each zone is cooled by a cassette that slides
-  through the wall from outside, so a unit can be swapped without anyone working inside the room.</p>
-
-  <div class="grid2">
-    <figure class="reveal">
-      <img src="img/hg_interior_ne.jpg" width="1920" height="1080" loading="lazy" alt="Cutaway render of the hub interior from the north-east with the roof removed: green crate stacks in the warm zone, blue stacks in the cold zone beyond the partition, red and orange crates near the doors, and light blue air paths along the ceiling">
-      <figcaption>From the north-east at midday. Green is the warm stock at 14&nbsp;&deg;C, blue the
-      cold stock at 2&nbsp;&deg;C, and the red and orange crates are that morning's deliveries
-      still cooling down.
-      <a class="full" href="img/hg_interior_ne.jpg">Full size &#8599;</a></figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/hg_interior_nw.jpg" width="1920" height="1080" loading="lazy" alt="Cutaway render of the hub interior from the north-west, with the cold zone and its cassette in front and the warm zone behind the partition">
-      <figcaption>From the north-west, cold zone in front. The fresh stack by the partition door
-      is cooler at the bottom because those crates came in first.
-      <a class="full" href="img/hg_interior_nw.jpg">Full size &#8599;</a></figcaption>
-    </figure>
-  </div>
-
-  <figure class="reveal">
-    <img src="img/hg_interior_plan.jpg" width="1920" height="1080" loading="lazy" alt="Top-down plan of the hub interior: the cold zone on the left, the partition, the warm zone with crate stacks along both walls and an aisle between them, and the vestibule on the right">
-    <figcaption>In plan: cold zone on the left, warm zone in the middle, vestibule on the right. The
-    grey blocks are the cassettes and the storage bank, shown as closed boxes.
-    <a class="full" href="img/hg_interior_plan.jpg">Full size &#8599;</a></figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <video src="media/hg_interior_day.mp4" width="1920" height="1080" controls muted loop preload="metadata" playsinline poster="img/hg_interior_day_poster.jpg"></video>
-    <figcaption>One day in fourteen seconds, from 06:00 to 06:00; the clock in the corner is the
-    time of day. The crate colours are computed: each delivered crate arrives 4&nbsp;K above the
-    outside air of a typical February day at the Kenya site and cools toward its zone setpoint with
-    a half-cooling time of 6&nbsp;hours, the rule the hub's energy model uses (an assumption, not a
-    measurement). Arrival times follow that model's delivery curve, centred on 10:00. How many
-    crates arrive is my choice for the animation. The air paths are drawn, not simulated: they show
-    the intended pattern, out along the ceiling and back low through the aisle, and there is no
-    airflow model behind them.
-    <a class="full" href="media/hg_interior_day.mp4">Open the file &#8599;</a></figcaption>
-  </figure>
-
   <figure class="reveal">
     <img src="img/hg_thermal_annot.jpg" width="2600" height="913" loading="lazy" alt="Two panels: a thermal section through the pod at mid-depth with probe positions and the coil face marked, and a plan of the top level with per-crate temperatures and the sensor position">
     <figcaption>Where the instruments would go. A section at mid-depth at the 13&nbsp;&deg;C setpoint
@@ -225,7 +182,7 @@
   </div>
 
   <figure class="reveal">
-    <img src="img/hg_interior_3d.jpg" width="2400" height="935" loading="lazy" alt="A three-dimensional temperature field through the loaded interior, showing the gradient from the coil face across the crate stack">
+    <img src="img/hg_interior_3d.jpg" width="1855" height="1050" loading="lazy" alt="Two panels: the 36 crates drawn as a stack coloured by mean temperature, and a vertical slice through the pod centre on the same temperature scale">
     <figcaption>The loaded interior as a temperature field, 8,925 cells. The gradient from the coil
     face across the stack is the whole reason the slot count is forty and the validated count is
     thirty-six. Modelled; no pod has been built.
@@ -265,6 +222,6 @@
     <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
   </div>
 </footer>
-<script src="js/confidential.js?v=3" defer></script>
+<script src="js/confidential.js?v=4" defer></script>
 </body>
 </html>

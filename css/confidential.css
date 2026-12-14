@@ -1,20 +1,6 @@
 /* Confidentiality layer. Deterrence only: a browser cannot prevent a screenshot.
    Text stays selectable and copyable; the watermark sits over the figures. */
 
-html.conf figure{ position:relative }
-
-html.conf figure::after{
-  content:"";
-  position:absolute; left:0; right:0; top:0; bottom:0;
-  z-index:2; pointer-events:none;
-  background-repeat:repeat;
-  background-image:var(--confmark);
-  mix-blend-mode:difference;
-  opacity:.1;
-}
-/* captions sit below the image, so keep the stamp off them */
-html.conf figure:has(figcaption)::after{ bottom:var(--confcap, 0) }
-
 html.conf figure img, html.conf figure video, html.conf .well img{
   -webkit-user-drag:none; user-drag:none;
 }
@@ -33,7 +19,6 @@ html.conf figure img, html.conf figure video, html.conf .well img{
 .conftoast.on{ opacity:1; transform:translateX(-50%) translateY(0) }
 
 @media print{
-  html.conf figure::after{ mix-blend-mode:normal; opacity:.16 }
   body::before{
     content:"Confidential \2014 do not copy or distribute \2014 Dayeon Kang";
     display:block; margin:0 0 14px; padding:8px 0;
