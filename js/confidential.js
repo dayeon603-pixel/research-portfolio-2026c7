@@ -66,9 +66,71 @@
 
   window.addEventListener("beforeprint", notice);
 
+
+  /* ---- entry agreement ------------------------------------------------ */
+  var KEY = "dk-portfolio-confidentiality-v1";
+
+  function gate() {
+    try { if (window.localStorage.getItem(KEY)) return; } catch (err) {}
+
+    root.classList.add("gated");
+
+    var wrap = document.createElement("div");
+    wrap.className = "confgate";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-labelledby", "confgate-title");
+    wrap.innerHTML =
+      '<div class="confgate__box">' +
+        '<p class="confgate__eyebrow">Confidential</p>' +
+        '<h2 id="confgate-title">Please read this before you continue</h2>' +
+        '<p>This portfolio sets out unpublished work in detail. It includes circuit diagrams and ' +
+        'hardware designs, source code, measured results and the step-by-step record of projects ' +
+        'still in progress.</p>' +
+        '<p>Some of it is the intellectual property of Arbiter, a company registered in the Republic ' +
+        'of Korea. Some is being prepared for competitions and for papers not yet submitted. None of ' +
+        'it may be copied, forked, republished, entered elsewhere or presented as anyone else’s ' +
+        'work. It is shared in confidence, for the review of a single application.</p>' +
+        '<label class="confgate__agree" for="confgate-ok">' +
+          '<input type="checkbox" id="confgate-ok">' +
+          '<span>I have read the above and agree not to copy, fork, redistribute, publish or ' +
+          'reproduce any part of this portfolio, and not to use it as the basis of my own work.</span>' +
+        '</label>' +
+        '<button type="button" class="confgate__btn" id="confgate-go" disabled>Enter the portfolio</button>' +
+        '<p class="confgate__fine">© 2026 Dayeon Kang. All rights reserved. ' +
+        'Questions about reuse: dayeon603@gmail.com</p>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var box = wrap.querySelector(".confgate__box");
+    var ok = wrap.querySelector("#confgate-ok");
+    var go = wrap.querySelector("#confgate-go");
+
+    ok.addEventListener("change", function () { go.disabled = !ok.checked; });
+    go.addEventListener("click", function () {
+      if (!ok.checked) return;
+      try { window.localStorage.setItem(KEY, new Date().toISOString()); } catch (err) {}
+      root.classList.remove("gated");
+      wrap.parentNode.removeChild(wrap);
+    });
+
+    /* keep the keyboard inside the dialog */
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab") return;
+      var f = [ok, go].filter(function (el) { return !el.disabled; });
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    box.setAttribute("tabindex", "-1");
+    ok.focus();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", fitCaptions);
+    document.addEventListener("DOMContentLoaded", function () { gate(); fitCaptions(); });
   } else {
+    gate();
     fitCaptions();
   }
   window.addEventListener("load", fitCaptions);

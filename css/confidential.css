@@ -25,10 +25,10 @@ html.conf figure img, html.conf figure video, html.conf .well img{
   z-index:9500; max-width:min(560px, calc(100vw - 32px));
   background:#1b1a19; color:#fff; border:1px solid #1b1a19;
   padding:13px 18px;
-  font-family:var(--sans); font-size:13px; line-height:1.45; letter-spacing:.01em;
+  font:400 13px/1.45 var(--sans); letter-spacing:.01em;
   opacity:0; transition:opacity .18s ease, transform .18s ease;
 }
-.conftoast strong{ font-weight:600; letter-spacing:var(--lab); text-transform:uppercase; font-size:11px;
+.conftoast strong{ font:600 11px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase;
   display:block; margin-bottom:3px; color:#d9d4cc }
 .conftoast.on{ opacity:1; transform:translateX(-50%) translateY(0) }
 
@@ -38,8 +38,58 @@ html.conf figure img, html.conf figure video, html.conf .well img{
     content:"Confidential \2014 do not copy or distribute \2014 Dayeon Kang";
     display:block; margin:0 0 14px; padding:8px 0;
     border-top:1px solid #1b1a19; border-bottom:1px solid #1b1a19;
-    font-family:var(--sans); font-size:10pt; letter-spacing:var(--lab);
+    font:600 10pt/1 var(--sans); letter-spacing:.12em;
     text-transform:uppercase; text-align:center;
   }
   .pagenav, .skip, .conftoast{ display:none !important }
 }
+
+/* ---- entry agreement ------------------------------------------------ */
+html.gated, html.gated body{ overflow:hidden }
+html.gated body > *:not(.confgate){ filter:blur(9px); pointer-events:none }
+
+.confgate{
+  position:fixed; inset:0; z-index:10000;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+  background:rgba(27,26,25,.62);
+}
+.confgate__box{
+  background:#fff; border:1px solid var(--rule);
+  width:min(560px, 100%); max-height:calc(100vh - 48px); overflow:auto;
+  padding:38px 40px 32px;
+}
+.confgate__box .confgate__eyebrow{
+  margin:0 0 14px; font:600 11px/1 var(--sans);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+}
+.confgate__box h2{
+  margin:0 0 16px; font:500 26px/1.22 var(--serif);
+  letter-spacing:-.01em; color:var(--ink);
+}
+.confgate__box p{
+  margin:0 0 14px; font:400 15.5px/1.62 var(--serif); color:var(--body);
+}
+.confgate__agree{
+  display:flex; gap:11px; align-items:flex-start;
+  margin:22px 0 20px; padding:15px 16px;
+  border:1px solid var(--rule-s); background:#faf8f5;
+  font:400 13.5px/1.5 var(--sans); color:var(--ink);
+  cursor:pointer;
+}
+.confgate__agree input{ margin:2px 0 0; width:16px; height:16px; flex:0 0 auto; accent-color:#1b1a19; cursor:pointer }
+.confgate__btn{
+  appearance:none; width:100%; border:1px solid #1b1a19; background:#1b1a19; color:#fff;
+  padding:13px 18px; font:600 12px/1 var(--sans);
+  letter-spacing:.12em; text-transform:uppercase; cursor:pointer;
+  transition:opacity .15s ease;
+}
+.confgate__btn[disabled]{ opacity:.3; cursor:not-allowed }
+.confgate__box .confgate__fine{
+  margin:16px 0 0; font:400 11.5px/1.5 var(--sans); color:var(--mute);
+}
+@media(max-width:620px){
+  .confgate__box{ padding:28px 22px 24px }
+  .confgate__box h2{ font-size:22px }
+}
+@media print{ .confgate{ display:none !important } }
