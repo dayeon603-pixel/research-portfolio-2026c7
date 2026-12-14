@@ -1,27 +1,33 @@
 /* Confidentiality layer for the research portfolio.
-   Deters casual copying. It cannot stop a screenshot, a reader with the
-   developer tools, or anyone reading the page source. */
+   Watermarks the figures and warns on image copying and printing.
+   Text is deliberately left selectable and copyable.
+   It cannot stop a screenshot, the developer tools, or reading the page source. */
 (function () {
   "use strict";
 
-  var NOTICE = "Confidential information. Please do not copy, save or redistribute any part of this portfolio.";
+  var NOTICE = "Confidential. The figures in this portfolio are unpublished; please do not copy or redistribute them.";
   var root = document.documentElement;
   root.className += (root.className ? " " : "") + "conf";
 
-  /* ---- standing watermark ------------------------------------------- */
-  function watermark() {
-    var line = "Dayeon Kang · Confidential · Do not copy";
-    var svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260">' +
-      '<text x="0" y="150" transform="rotate(-28 0 150)" ' +
-      'font-family="Inter, Helvetica, Arial, sans-serif" font-size="15" ' +
-      'letter-spacing="1.6" fill="#ffffff">' + line + "</text></svg>";
-    var el = document.createElement("div");
-    el.className = "confmark";
-    el.setAttribute("aria-hidden", "true");
-    el.style.backgroundImage =
-      'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
-    document.body.appendChild(el);
+  /* ---- watermark pattern, applied by the stylesheet over each figure ---- */
+  var line = "Dayeon Kang · Confidential · Do not copy";
+  var svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190">' +
+    '<text x="0" y="110" transform="rotate(-26 0 110)" ' +
+    'font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" ' +
+    'letter-spacing="1.4" fill="#ffffff">' + line + "</text></svg>";
+  root.style.setProperty(
+    "--confmark",
+    'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")'
+  );
+
+  /* keep the stamp off the caption strip under each figure */
+  function fitCaptions() {
+    var figs = document.querySelectorAll("figure");
+    for (var i = 0; i < figs.length; i++) {
+      var cap = figs[i].querySelector("figcaption");
+      if (cap) figs[i].style.setProperty("--confcap", cap.offsetHeight + "px");
+    }
   }
 
   /* ---- notice -------------------------------------------------------- */
@@ -40,52 +46,31 @@
     hideTimer = setTimeout(function () { toast.classList.remove("on"); }, 4200);
   }
 
-  /* ---- blocks -------------------------------------------------------- */
-  function block(e) { e.preventDefault(); notice(); }
+  /* ---- image-only guards --------------------------------------------- */
+  function overImage(t) {
+    if (!t || !t.closest) return false;
+    return !!(t.closest("figure") || t.tagName === "IMG" || t.tagName === "VIDEO");
+  }
 
-  document.addEventListener("contextmenu", block);
-  document.addEventListener("dragstart", block);
-  document.addEventListener("selectstart", function (e) {
-    var t = e.target;
-    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+  document.addEventListener("contextmenu", function (e) {
+    if (!overImage(e.target)) return;
     e.preventDefault();
+    notice();
   });
 
-  ["copy", "cut"].forEach(function (type) {
-    document.addEventListener(type, function (e) {
-      e.preventDefault();
-      if (e.clipboardData) e.clipboardData.setData("text/plain", NOTICE);
-      notice();
-    });
-  });
-
-  document.addEventListener("keydown", function (e) {
-    var k = (e.key || "").toLowerCase();
-    var mod = e.ctrlKey || e.metaKey;
-
-    if (mod && !e.shiftKey && !e.altKey && (k === "s" || k === "u" || k === "p" || k === "c")) {
-      e.preventDefault();
-      notice();
-      return;
-    }
-    /* developer tools and view-source: deterred, not prevented */
-    if ((mod && e.shiftKey && (k === "i" || k === "j" || k === "c")) || k === "f12") {
-      notice();
-    }
-    /* PrintScreen reaches the page on some platforms only */
-    if (k === "printscreen") {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(NOTICE).catch(function () {});
-      }
-      notice();
-    }
+  document.addEventListener("dragstart", function (e) {
+    if (!overImage(e.target)) return;
+    e.preventDefault();
+    notice();
   });
 
   window.addEventListener("beforeprint", notice);
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", watermark);
+    document.addEventListener("DOMContentLoaded", fitCaptions);
   } else {
-    watermark();
+    fitCaptions();
   }
+  window.addEventListener("load", fitCaptions);
+  window.addEventListener("resize", fitCaptions);
 })();
