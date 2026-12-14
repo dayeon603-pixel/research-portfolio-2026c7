@@ -117,6 +117,33 @@
   out, so the same firmware covers 32 channels: the N-device suite runs at four devices and confirms a
   108-byte frame with the channels mapped device-major.</p>
 
+  <p><span class="lab">The schematic behind the board.</span> Three sheets stand behind the layout:
+  power, the analog front end and the host radio. Each is drawn to the datasheet reference design for
+  its parts, so the net a pin sits on is the net the fabrication files carry. Every value on them is a
+  design choice or a datasheet-typical figure and is marked as such, and the title block on each sheet
+  carries the same status the rest of this page does: <b>design-stage, no board fabricated.</b></p>
+
+  <div class="grid3">
+    <figure class="reveal">
+      <img src="img/nv_sch_pwr.jpg" width="1800" height="1295" loading="lazy" alt="Power schematic sheet: a USB-C input through a resettable fuse into a BQ25120A charger and buck converter that makes the 1.8 volt system rail, a TPS7A20-class low-noise regulator making the 3.0 volt analog rail from the cell, and a lithium-polymer cell with a fuel gauge, inside a titled drawing frame marked design-stage and not fabricated">
+      <figcaption>Power. The USB-C input charges the cell and a buck converter makes the 1.8&nbsp;V
+      system rail; a separate low-noise regulator makes the 3.0&nbsp;V analog rail the front ends need.
+      <a class="full" href="img/nv_sch_pwr.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_sch_afe.jpg" width="1800" height="1295" loading="lazy" alt="Analog front-end schematic sheet: one of sixteen channels, a dry electrode through a series resistor and shunt capacitor anti-alias network into one differential input of an ADS1299 converter, with an ESD clamp, a driven-bias output through a resistor to the skin and a separate mastoid reference, inside a titled drawing frame marked design-stage and not fabricated">
+      <figcaption>The front end, one channel of sixteen. A dry electrode runs through an anti-alias
+      network into one ADS1299 input, and the bias drive and the reference stay on separate nets.
+      <a class="full" href="img/nv_sch_afe.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_sch_mcu.jpg" width="1800" height="1295" loading="lazy" alt="Host microcontroller schematic sheet: an nRF52840 running from the 1.8 volt rail with a 32 megahertz radio crystal and a 32.768 kilohertz low-power crystal, a pi-match network into a 2.4 gigahertz antenna, and a shared SPI bus to the two daisy-chained converters, inside a titled drawing frame marked design-stage and not fabricated">
+      <figcaption>The host. An nRF52840 runs the on-device frontend and the Bluetooth link, with the two
+      crystals and the 2.4&nbsp;GHz match, over one SPI bus to the daisy-chained front ends.
+      <a class="full" href="img/nv_sch_mcu.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
   <figure class="reveal">
     <img src="img/fig_nv_board.jpg" width="1700" height="845" loading="lazy" alt="A three-quarter view render of the sixteen-channel main board with six leader lines naming the two front-end chips, the radio module, the anti-alias network, the electrode connectors and the USB-C port">
     <figcaption>The sixteen-channel main board as designed. This is a CAD render, built by a script
