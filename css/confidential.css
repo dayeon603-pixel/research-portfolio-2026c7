@@ -1,0 +1,44 @@
+/* Confidentiality layer. Deterrence only: a browser cannot prevent a screenshot. */
+
+html.conf, html.conf body{
+  -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+}
+html.conf input, html.conf textarea{ -webkit-user-select:text; user-select:text }
+
+html.conf img, html.conf figure img, html.conf video{
+  -webkit-user-drag:none; user-drag:none; pointer-events:auto;
+}
+
+/* Faint standing watermark. Carried into any screenshot. */
+.confmark{
+  position:fixed; inset:0; z-index:9000; pointer-events:none;
+  background-repeat:repeat;
+  mix-blend-mode:difference;
+  opacity:.085;
+}
+
+/* Notice shown when someone tries to copy, save, print or right-click. */
+.conftoast{
+  position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(14px);
+  z-index:9500; max-width:min(560px, calc(100vw - 32px));
+  background:#1b1a19; color:#fff; border:1px solid #1b1a19;
+  padding:13px 18px;
+  font-family:var(--sans); font-size:13px; line-height:1.45; letter-spacing:.01em;
+  opacity:0; transition:opacity .18s ease, transform .18s ease;
+}
+.conftoast strong{ font-weight:600; letter-spacing:var(--lab); text-transform:uppercase; font-size:11px;
+  display:block; margin-bottom:3px; color:#d9d4cc }
+.conftoast.on{ opacity:1; transform:translateX(-50%) translateY(0) }
+
+@media print{
+  .confmark{ mix-blend-mode:normal; opacity:.14 }
+  body::before{
+    content:"Confidential \2014 do not copy or distribute \2014 Dayeon Kang";
+    display:block; margin:0 0 14px; padding:8px 0;
+    border-top:1px solid #1b1a19; border-bottom:1px solid #1b1a19;
+    font-family:var(--sans); font-size:10pt; letter-spacing:var(--lab);
+    text-transform:uppercase; text-align:center;
+  }
+  .pagenav, .skip, .conftoast{ display:none !important }
+}

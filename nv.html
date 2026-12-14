@@ -6,6 +6,7 @@
 <title>01 NeuroVoice &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/confidential.css">
 </head>
 <body>
 <div class="pagetop"><div class="inner">
@@ -207,104 +208,6 @@
     <a class="full" href="img/nv_worn_3d.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
-  <h3 class="shead">The device, three iterations</h3>
-  <p>The wearable went through three design passes, newest first below. None exists as an object:
-  every image here is a render of design-stage CAD, not a photograph, and nothing has been
-  fabricated, sealed, toleranced or fitted to a person. The head is a single anonymous human scan
-  used as a mannequin, not anyone's own anatomy and not an MRI, and the contact positions on it are
-  a design starting point, not validated electrode placement.</p>
-
-  <p><span class="lab">v3, the worn wearable, in two tiers. CAD only.</span> The third pass seats the
-  device in the same coordinate frame as the head scan, so the worn views below are the model placed
-  on the head with only a skin stand-off, not a drawing fitted by eye. The electronics are identical
-  across both tiers. What changes is how much of the face each one covers, because 32 contacts across
-  the face and neck inherently read as a harness, which fights the discreet goal. So the design ships
-  as two tiers of one system.</p>
-
-  <div class="grid2">
-    <figure class="reveal">
-      <img src="img/nv_dev_v3_acc_hero.jpg" width="1700" height="1200" loading="lazy" alt="A studio render of the accessible tier: two small rounded pods joined by a slim neckband, with one thin arm per side that would follow the jawline, no part crossing the face">
-      <figcaption>Accessible tier, off the head. A behind-the-ear pod each side, a slim band at the
-      back of the neck, and one jawline arm per side carrying eight recording contacts plus a
-      reference and a bias. It reads like a neckband earphone.
-      <a class="full" href="img/nv_dev_v3_acc_hero.jpg">Full size &#8599;</a></figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/nv_dev_v3_acc_worn.jpg" width="1700" height="1200" loading="lazy" alt="The accessible tier rendered on the human head scan: pods behind the ears, the band low around the back of the neck, a slim arm forward along each jawline, nothing visible across the front of the face">
-      <figcaption>Accessible tier, worn. Pods behind the ears, the band low around the nape, the arms
-      forward along the jaw, so nothing crosses the front of the face. A design model; nothing has
-      been fitted to a person.
-      <a class="full" href="img/nv_dev_v3_acc_worn.jpg">Full size &#8599;</a></figcaption>
-    </figure>
-  </div>
-
-  <div class="grid2">
-    <figure class="reveal">
-      <img src="img/nv_dev_v3_hd_hero.jpg" width="1700" height="1200" loading="lazy" alt="A studio render of the HD tier: the same pods and band, but with jaw, cheek and neck arms branching out to carry many more contacts, reading as a facial harness">
-      <figcaption>HD tier, off the head. The same pods and band, with jaw, cheek and lateral-neck
-      arms added. The render models 20 recording contacts; the electrical design target is 32 plus
-      two reference and bias. It looks like a harness, which is accepted for a research tier.
-      <a class="full" href="img/nv_dev_v3_hd_hero.jpg">Full size &#8599;</a></figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/nv_dev_v3_hd_worn.jpg" width="1700" height="1200" loading="lazy" alt="The HD tier rendered on the human head scan, with arms following the jaw, cheek and side of the neck to the full montage of contacts">
-      <figcaption>HD tier, worn. Maximum coverage of the face and neck muscles that carry speech,
-      traded against discretion. Same electronics as the accessible tier, more arms.
-      <a class="full" href="img/nv_dev_v3_hd_worn.jpg">Full size &#8599;</a></figcaption>
-    </figure>
-  </div>
-
-  <figure class="reveal">
-    <img src="img/nv_dev_v3_exploded.jpg" width="1700" height="1200" loading="lazy" alt="An exploded render of the device: the pod shell top and bottom, the folded double-sided circuit board inside, the cell, the band and the flex arms drawn apart along one axis">
-    <figcaption>The device exploded. The pod splits into a shell top and bottom over the folded
-    board and the cell, with the band and the flex arms drawn off along one axis. Every body is
-    modelled as a solid in CadQuery and projected through one camera.
-    <a class="full" href="img/nv_dev_v3_exploded.jpg">Open full size &#8599;</a></figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <img src="img/nv_montage3d.jpg" width="2010" height="1380" loading="lazy" alt="A clinical electrode-placement figure: a frontal and a right-lateral view of the head scan with the 32 recording contacts drawn as flat numbered markers coloured by muscle region, two reference and bias markers, and a key naming the muscle each region targets">
-    <figcaption>The HD contact montage as a clinical placement figure. Each contact is projected onto
-    the head scan from its design coordinate and drawn as a flat numbered marker, coloured by region,
-    with the key naming the muscle group each region targets: perioral, jaw and cheek, submental,
-    anterior neck and lateral neck. Channels 1 to 16 sit on the left, 17 to 32 on the right, with a
-    mastoid reference and a driven-bias contact. It is a design-stage placement proposal on a generic
-    head scan, not a measured or clinically validated montage.
-    <a class="full" href="img/nv_montage3d.jpg">Open full size &#8599;</a></figcaption>
-  </figure>
-
-  <p><span class="lab">v2, the compact pod. CAD only.</span> The second pass was about getting the
-  electronics off the nape and behind the ear. The pod is a smooth teardrop, and a volume check in
-  the repository drove the split: the front-end chips, the radio and the power parts do not all fit
-  in one pod at this size, so the electronics are divided across the two pods, two eight-channel
-  front ends in each, four in total for the 32-channel design.</p>
-
-  <figure class="reveal">
-    <img src="img/nv_dev_v2_pod_internals.jpg" width="2042" height="2395" loading="lazy" alt="An exploded render of the pod internals: the pod shell top and base, a rigid board carrying the radio and two biopotential front-end chips, the two crystals, a USB-C port and a pouch cell, each named with a leader line">
-    <figcaption>Inside one pod, exploded and named. The rigid board carries the nRF5340 radio, two
-    eight-channel 24-bit ADS1298 front ends, the radio and real-time crystals, and the USB-C port;
-    the pouch cell sits below, between the shell halves. The second pod holds the other two front
-    ends, four in total for 32 channels. Package sizes are the datasheet sizes; the layout is a
-    design, not a built board.
-    <a class="full" href="img/nv_dev_v2_pod_internals.jpg">Open full size &#8599;</a></figcaption>
-  </figure>
-
-  <figure class="reveal">
-    <img src="img/nv_circuit.jpg" width="2200" height="2520" loading="lazy" alt="A five-panel schematic: one front-end channel with its series resistor, ESD clamp and anti-alias capacitor, four daisy-chained converters forming 32 channels, the radio host with its two crystals and antenna, the USB-C power tree, and one converter drawn in full with its decoupling and control pins">
-    <figcaption>The acquisition schematic behind the pod, drawn with real part symbols. One
-    dry-electrode channel with its series resistor, rail clamp and anti-alias cap; four 24-bit
-    front ends daisy-chained to 32 channels on one bus; the radio host with its crystals and
-    antenna; and the USB-C power tree, charger to low-noise regulators. Every component value is a
-    datasheet-typical design choice, not a measured one.
-    <a class="full" href="img/nv_circuit.jpg">Open full size &#8599;</a></figcaption>
-  </figure>
-
-  <p><span class="lab">v1, the nape pack. Design files only.</span> The first pass put all the
-  electronics in a single pack at the back of the neck, with soft leads running forward to the face,
-  the enclosure shown higher up this page. It is the honest origin: a flat board in a box. The move
-  to v2 and v3 was the work of getting that volume behind the ear and turning the leads into the
-  band and arms you see above.</p>
-
   <p><span class="lab">Where the board stands today.</span> The layout is drawn and routed in
   KiCad, over a netlist taken pin by pin from the ADS1299 and nRF52840 datasheets, and the
   fabrication package generates: 41 Gerber and drill files, plus a STEP model the renders are built
@@ -363,5 +266,6 @@ test_emg_main_td5.c    <span class="c">// the 40-feature time-domain frontend, t
     <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
   </div>
 </footer>
+<script src="js/confidential.js" defer></script>
 </body>
 </html>
