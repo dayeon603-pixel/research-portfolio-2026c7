@@ -232,18 +232,71 @@
   </figure>
 
   <div class="col">
-    <p><span class="lab">v3, the walk-in hub, proposed and not accepted.</span> A room instead of
-    a cabinet, on a 48&nbsp;volt bus instead of 12. It is drawn, electrically specified and costed, and its own freeze
-    record still carries five items marked no-go, so it is a proposal standing against the frozen
-    pod and not a replacement for it. The renders and the controller board below belong to it.</p>
+    <p><span class="lab">v3, the walk-in hub, now the pilot design.</span> A room instead of
+    a cabinet, on a 48&nbsp;volt bus instead of 12. Its layout was frozen for the Kenya pilot in
+    December 2026. What is still open is buying, not drawing: supplier certificates, a measured
+    refrigerant charge from the coil maker, and named owners for the build. Nothing has been built,
+    and every number below is from a model or from the code.</p>
   </div>
+
+  <p><span class="lab">One room, a hundred crops.</span> The cold zone runs between 0 and
+  6&nbsp;&deg;C and the warm zone between 7 and 16&nbsp;&deg;C, and the operator picks a setpoint
+  for each from a library of 107 items: vegetables, fruit, roots, leaves, plus cut flowers, eggs,
+  milk and fish. A placement rule puts each item where it keeps best. It never puts a
+  chilling-sensitive crop below its floor, keeps dry crops such as onions, garlic and pumpkins out
+  of a humid cold room, and warns when an ethylene producer like ripe banana would share a zone
+  with a crop it spoils. With the tropical setting shown, 81 items are held at their ideal
+  temperature, 12 at a temperature that shortens their life, and 14 are better stored elsewhere.
+  The library values are taken from the standard postharvest references and are still being
+  checked row by row.</p>
+
+  <figure class="reveal">
+    <img src="img/hg_pilot_crops.jpg" width="2200" height="2700" loading="lazy" alt="Horizontal bar chart of 107 crops, each bar spanning its ideal storage temperature, coloured blue for the cold zone at 1 degree, orange for the warm zone at 13 degrees, pale orange for stored with reduced life and grey for not stored">
+    <figcaption>Each bar is an item's ideal storage range; the dashed lines are the two setpoints.
+    Generated from the library and the placement code.
+    <a class="full" href="img/hg_pilot_crops.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">When it rains for a week.</span> The hard test for solar cold storage is the
+  fourth grey day in a row, so the controller gives up comfort in a fixed order as the battery runs
+  down. It stops accepting new deliveries first, because fresh produce brings field heat in with
+  it, and it tightens that rule further once it has seen a dark day. Then it lets each zone drift
+  a little warmer, never past the top of the crop's band. A phase-change bank, frozen on sunny
+  afternoons, takes over the cooling when the battery is low, and a small generator starts on
+  its own below 45&nbsp;percent. Fans that clear a refrigerant leak, the alarms and the text
+  messages are never switched off. In the hub's energy model for the Kenya site this kept every
+  zone in band in all 60 weather years tested; that is a model of a unit that has not been
+  built.</p>
+
+  <figure class="reveal">
+    <img src="img/hg_pilot_battery.jpg" width="2200" height="780" loading="lazy" alt="Chart with five rows against battery state of charge: deposits refused below 45 percent normally and below 60 percent in a dark spell, setpoint raised by 0.5 to 2 kelvin below 50 percent and stopped below 3, phase-change bank discharging below 15 percent, generator running below 45 percent, with hatched hysteresis bands">
+    <figcaption>What the controller does at each battery level. The thresholds are read from the
+    firmware, and the script that draws this fails if they change.
+    <a class="full" href="img/hg_pilot_battery.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">Fire and heat.</span> Every box that stores or converts electrical energy,
+  the battery cabinet, the inverter enclosure, the controller panel and the outdoor part of each
+  cooling unit, carries a self-triggering aerosol extinguisher that needs no power. A heat switch
+  in the battery cabinet opens the battery contactor through a hard-wired circuit, without going
+  through software, and gas sensors are there to stop charging before a cell can run away. The cold room itself
+  has no automatic discharge, because people work inside it.</p>
+
+  <figure class="reveal">
+    <img src="img/hg_pilot_board.jpg" width="4324" height="3083" loading="lazy" alt="Placement floorplan of the hub controller circuit board, 291 by 229 millimetres, with relays, connectors, chips and passive parts laid out in blocks for outputs, cooling-unit ports, the microcontroller, power entry, input expanders, Ethernet, the modem and isolated inputs">
+    <figcaption>The controller board, placed from its netlist: 1,047 parts on a 291 by 229&nbsp;mm,
+    four-layer board. A placement study, not yet routed. The isolated inputs sit below the dashed
+    barrier.
+    <a class="full" href="img/hg_pilot_board.jpg">Full size &#8599;</a></figcaption>
+  </figure>
 
   <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 61 commits in version control. The design and reading came first, before any code existed.</p>
 
   <p style="margin-top:26px"><b>Where it goes next.</b> A memorandum of understanding for a field pilot
   at Mwea, Kirinyaga County, Kenya, reference HG-AGR-001, was signed for the African Centre for
-  Technology Studies in Nairobi by its Executive Director on 7&nbsp;December&nbsp;2026. It takes
-  effect on the date of the second signature.</p>
+  Technology Studies in Nairobi by its Executive Director on 7&nbsp;December&nbsp;2026 and took effect on
+  8&nbsp;December&nbsp;2026, when both parties had signed. The study's ethics application goes to
+  the centre's research ethics committee in December 2026; no data have been collected.</p>
 </section>
 </div>
 
