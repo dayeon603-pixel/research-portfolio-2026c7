@@ -71,41 +71,64 @@
 
   <p><span class="lab">On a phone.</span> The console above is the facility screen. The same engine
   runs two phone applications, one for the person taking the medicines and one for the family member
-  or visiting care worker who keeps the record. Both were redesigned in December 2026 after an
-  automated layout check found drug names breaking one syllable per line at 390 and 430 pixels wide.
-  The check now drives every screen at every width and text size, 190 combinations, and the
-  screenshots below come out of that same harness.</p>
+  or visiting care worker who keeps the record. Both were rebuilt in December 2026 as screens that
+  fit a 390 by 844 phone, after an automated layout check found drug names breaking one syllable per
+  line at 390 and 430 pixels wide. Long content now appears as a summary row that opens its own
+  screen with a back button. The check drives every screen at every width and text size, 318
+  combinations, and it fails if a screen outgrows the phone, if a card crosses an edge, or if an
+  overlay lands on top of a control. The pictures below come out of that same harness.</p>
 
   <div class="grid2">
     <figure class="reveal">
-      <img src="img/oy_phone_meds.jpg" width="780" height="1688" loading="lazy" alt="The personal app's medicine list in Korean on a phone: a teal header with the pill mark, three count tiles for current, caution and stopped drugs, and one card per drug with a coloured icon for its drug class, the name with a caution or same-ingredient label on the right, and a quiet line for where it came from and stopping it">
-      <figcaption>The medicine list after the redesign, with the teal header, class-coloured drug
-      icons and labels sitting on the name line. The layout it replaced squeezed each name between
-      four buttons, which is what broke it at narrow widths. The data is the application's own
-      example set.
+      <img src="img/oy_phone_meds.jpg" width="780" height="1688" loading="lazy" alt="The personal app's medicine list in Korean on a phone: a teal header, three count tiles for current, caution and stopped drugs, scrolling cards each with a coloured icon for the drug class and a caution or same-ingredient label beside the name, then a fixed row of three buttons and a line saying the app does not diagnose or prescribe">
+      <figcaption>The medicine list. The drugs scroll, while the three actions and the line saying
+      the application neither diagnoses nor prescribes stay where they are. The layout this replaced
+      squeezed each name between four buttons, which is what broke it at narrow widths. The data is
+      the application's own example set.
       <a class="full" href="img/oy_phone_meds.jpg">Open full size &#8599;</a></figcaption>
     </figure>
     <figure class="reveal">
-      <img src="img/oy_phone_bag.jpg" width="780" height="1688" loading="lazy" alt="A medicine-bag check card in Korean: a cropped strip of the photographed bag text, the question how many tablets per dose, and large full-width answer buttons from half a tablet to three tablets plus not written on the bag">
+      <img src="img/oy_phone_result.jpg" width="780" height="1688" loading="lazy" alt="A check result in Korean: a back button to the drug entry screen, a red banner saying a risky combination was found, three score tiles for anticholinergic burden, fall risk and drugs of concern in older adults, then one row per finding each tagged contraindicated with a link to detail">
+      <figcaption>The check result. The banner, the three scores and every finding come from fixed
+      rules and published lists; no generative model touches any of them. Each finding is one row,
+      and the row opens the detail. Example data again.
+      <a class="full" href="img/oy_phone_result.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/oy_phone_finding.jpg" width="780" height="1688" loading="lazy" alt="A finding detail screen in Korean: a back button, the contraindicated pair ibuprofen with warfarin, the clinical sentence, a dashed box restating it in plain words and saying the plain wording is the app's own, a line to consult a doctor or pharmacist, and the basis of the rule">
+      <figcaption>One finding, opened. The clinical sentence first, then the same thing in plain
+      words inside a dashed box that says the plain wording is the application's and not a quotation
+      from the source. Underneath it names what the judgment rests on.
+      <a class="full" href="img/oy_phone_finding.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/oy_phone_today.jpg" width="780" height="1688" loading="lazy" alt="The home-care screen in Korean for a family member: a teal header with one scrolling row of tab pills, today's date, and a red box listing two morning doses with no record and a button to see all three, then a card of what to do when a record is missing">
+      <figcaption>The screen a family member and a visiting care worker share. Doses with no record
+      are summarised, each one opening its own screen, and underneath sits a short list of what to do
+      about a missing record. It runs on the phone with no server behind it. The older adult shown is
+      the application's example resident.
+      <a class="full" href="img/oy_phone_today.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/oy_phone_bag.jpg" width="780" height="1688" loading="lazy" alt="A medicine-bag check in Korean: a cropped strip of the photographed bag text, the question how many tablets per dose, and large full-width answer buttons from half a tablet to three tablets">
       <figcaption>Reading a medicine bag. One question at a time, beside the crop of the photograph
       it came from, answered with buttons the width of the screen. The bag image is synthetic text
-      that the test scripts render and the on-device reader then reads back; no real pharmacy bag
-      was photographed.
+      that the test scripts render and the on-device reader then reads back; no real pharmacy bag was
+      photographed.
       <a class="full" href="img/oy_phone_bag.jpg">Open full size &#8599;</a></figcaption>
     </figure>
     <figure class="reveal">
-      <img src="img/oy_phone_result.jpg" width="780" height="1688" loading="lazy" alt="A check result in Korean: a red banner saying a risky combination was found, three score tiles for anticholinergic burden, fall-risk drugs and drugs of concern in older adults, and notes on condition-dependent criteria and a cross-source duplicate">
-      <figcaption>The check result. The banner, the three scores and every note come from fixed rules
-      and published lists; no generative model touches any of them. The screen itself says the scores
-      are information and do not amount to a diagnosis. Example data again.
-      <a class="full" href="img/oy_phone_result.jpg">Open full size &#8599;</a></figcaption>
-    </figure>
-    <figure class="reveal">
-      <img src="img/oy_phone_today.jpg" width="780" height="1688" loading="lazy" alt="The home-care screen in Korean for a family member: teal header with tabs for today, medicine list, past records, clinic, sharing and settings, then today's date and a red box listing three morning doses with no record yet">
-      <figcaption>The screen a family member and a visiting care worker share. Doses with no record
-      are listed in plain words with what to do about each one. It runs on the phone with no server
-      behind it. The older adult shown is the application's example resident.
-      <a class="full" href="img/oy_phone_today.jpg">Open full size &#8599;</a></figcaption>
+      <video src="media/olyak_transitions.mp4" width="390" height="844" controls muted loop preload="metadata" playsinline poster="img/oy_transitions_poster.jpg"></video>
+      <figcaption>Twenty-four seconds of the application being driven, recorded off the screen. The
+      medicine list, the check running through its stages, the result, a finding opening, and the
+      home-care screen. The progress screen states on itself that the engine is deterministic rules
+      with no generative model. Example data throughout.</figcaption>
     </figure>
   </div>
 
