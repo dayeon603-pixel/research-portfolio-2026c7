@@ -293,6 +293,30 @@
     </figure>
   </div>
 
+  <p><span class="lab">And it has a case that the board fits.</span> The accessible board gets a
+  two-part enclosure modelled in CadQuery as manufacturable solids: a base with four M2 bosses that
+  carry the board over a battery pocket, and a lid with openings over the three electrode headers,
+  the USB-C port and the two buttons. The parts are seated at their datasheet heights from the same
+  KiCad centroid the assembly file uses, and the clearance is checked: the tallest parts, the three
+  electrode headers, clear the lid underside by 1.0&nbsp;mm, every other part by at least
+  4.5&nbsp;mm, so nothing fouls the lid. The case is 77&nbsp;&times;&nbsp;81&nbsp;&times;&nbsp;18.6&nbsp;mm.
+  <b>Design-stage solids: nothing has been printed or fitted.</b></p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/nv_acc_case_exploded.jpg" width="1512" height="1300" loading="lazy" alt="Exploded 3D render of the accessible case: the lid above with rectangular openings for the USB-C port and three electrode headers, two round button holes and four corner screw holes, and the hollow base below with its lip channel and rounded corners">
+      <figcaption>Exploded: lid above, base below. The lid openings line up with the USB-C port, the
+      three electrode headers and the two buttons on the board under it.
+      <a class="full" href="img/nv_acc_case_exploded.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_acc_case_open.jpg" width="1512" height="1300" loading="lazy" alt="Render of the accessible case base with the board seated on its four M2 bosses inside">
+      <figcaption>The base with the board seated on its four M2 bosses, the battery pocket in the
+      floor below it.
+      <a class="full" href="img/nv_acc_case_open.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
   <p><span class="lab">The frontend now runs on the device.</span> The board streamed five Hudgins
   features per channel while the decoder needs the forty time-domain features, and the forty cannot be
   rebuilt from the five. The fix went in on both sides: a device-side implementation checked against
