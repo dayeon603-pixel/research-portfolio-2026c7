@@ -96,7 +96,7 @@
     could not do, never because it looked wrong. Only the oldest of the three was ever assembled,
     and even that one was never driven.</p>
 
-    <p><span class="lab">v3, the 32 by 32 product. CAD only.</span> Tiling an eight by eight cell
+    <p><span class="lab">v3, the 32 by 32 product. CAD and a routed board.</span> Tiling an eight by eight cell
     puts a seam through the reading area, and a seam under a finger is a feature the finger will
     read. So v3 drops tiling: 1,024 pins on one board at 5&nbsp;mm spacing over a 160&nbsp;mm
     square field, with five braille keys along the front edge and a palm rest. The spacing is half
@@ -130,6 +130,34 @@
   </div>
 
   <div class="col">
+    <p><span class="lab">The board under all of it.</span> FELT-M32 is the circuit board for those
+    1,024 pins, 230 by 223&nbsp;mm on four layers, routed by code and checked by KiCad's own
+    design-rule check: zero errors and zero unconnected pins. Each pin is reached from 32 row lines
+    and 64 column lines with two steering diodes, so one pin can be moved without disturbing its
+    neighbours. The row lines are 1.2&nbsp;mm of copper, a width that comes from a calculation for
+    the coil current and that assumes a heavier copper weight than the cheapest fabrication option.
+    A manufacturability check against a fabricator's published four-layer rules returns no hard
+    failures. Nothing has been ordered, powered or measured.</p>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/felt_m32_render.jpg" width="1600" height="1600" loading="lazy" alt="A rendered top view of a square green circuit board: row after row of small coil pads filling most of the surface, driver chips and shift registers stacked down the left edge, a long row of steering diodes across the lower middle, and power entry with two large capacitors at the bottom left">
+      <figcaption>FELT-M32 as the fabricator would see it. The field of pads is where the coils go;
+      the drivers sit along two edges so that every row line and every column line reaches one. A
+      computed layout, never built and never measured.
+      <a class="full" href="img/felt_m32_render.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/felt_m32_copper.jpg" width="1600" height="1552" loading="lazy" alt="The same board plotted as front copper in red on white: thick horizontal row traces running the width of the pin field, one per row, each with a stub to every pad, and dense fine routing fanning out from the drivers at the left and the diode bank below">
+      <figcaption>The front copper of the same board. The heavy horizontal lines carry coil current
+      along each row, the fine ones are logic, and the stub off each row is one pin. This is the
+      picture the design-rule check reads.
+      <a class="full" href="img/felt_m32_copper.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="col">
     <p><span class="lab">v2, the bidirectional tile. Design files only.</span> The pilot could push
     a pin up and had no way to pull one down. The first fix was a shared mechanical reset, a plate
     that drops every pin at once, and it was thrown out two days later for the obvious reason:
@@ -157,11 +185,22 @@
       <a class="full" href="img/felt_v2_matrix.jpg">Full size &#8599;</a></figcaption>
     </figure>
     <figure class="reveal">
-      <img src="img/felt_v2_pcb.jpg" width="1376" height="1680" loading="lazy" alt="A rendered view of the routed tile board: sixty-four coil footprints in eight rows, each row bussed back along a trace to the driver bank, four driver chips, shift registers, the power entry and two ribbon connectors">
-      <figcaption>The same circuit as a routed board. The sixty-four coil pads are bussed row by
-      row back to the four drivers along the bottom, so every net on the schematic has copper
-      carrying it. A design file; no board has been fabricated.
-      <a class="full" href="img/felt_v2_pcb.jpg">Full size &#8599;</a></figcaption>
+      <img src="img/felt_t8_render.jpg" width="1600" height="1600" loading="lazy" alt="A rendered top view of the eight by eight tile board: sixty-four coil footprints labelled L1 to L64 in eight rows, each row bussed left along a trace, four driver chips each beside a shift register across the bottom, two ribbon connectors and two power terminals">
+      <figcaption>The same circuit as a routed board. Each of the eight rows is bussed back to the
+      four drivers along the bottom, so every net on the schematic has copper carrying it. The
+      design-rule check returns zero errors and zero unconnected pins. A design file; no board has
+      been fabricated.
+      <a class="full" href="img/felt_t8_render.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="col">
+    <figure class="reveal">
+      <img src="img/felt_t8_copper.jpg" width="1600" height="2158" loading="lazy" alt="The tile board plotted as front copper in red on white: eight thick row traces running left and down the side to the driver bank, fine traces between the drivers and the shift registers, and the two connectors and power section at the bottom">
+      <figcaption>Its front copper, where the coil rows are the thick lines and everything thin is
+      logic. The row width comes from the same current calculation as the large board, scaled to
+      one tile. Computed layout, never built and never measured.
+      <a class="full" href="img/felt_t8_copper.jpg">Open full size &#8599;</a></figcaption>
     </figure>
   </div>
 
