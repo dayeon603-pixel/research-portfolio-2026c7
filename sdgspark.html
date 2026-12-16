@@ -106,6 +106,97 @@
       structure and that is not evidence that it measures anything.</p>
     </div>
 
+    <h3 class="shead">Rebuilt as an app</h3>
+
+    <div class="col">
+      <p><span class="lab">A second rebuild, this time into screens.</span> The audit above
+      shortened the pages. It did not change what they were, which was pages: a hero, three steps,
+      a grid, a list, read by scrolling. Teenagers spend their day in phone applications, so the
+      December rebuild turns every part into a screen that fits one phone and moves like an
+      application. A tab bar switches the main areas, deeper screens push in from the side, choices
+      rise as sheets, and the test shows one question at a time. Each screen does one job and holds
+      at most one main button.</p>
+
+      <p>A check opens every screen at three phone sizes and fails if anything spills, scrolls out
+      of the frame or gets cut off, and at 390 by 844 it also runs an accessibility audit against
+      WCAG 2.1 A and AA. The current pass is 279 screen states with no failures of either kind. A
+      separate check reads the whole build and fails on a single Korean character, which is how the
+      English-only rule is enforced instead of remembered: 162 files, zero. None of this is
+      deployed. The rebuild lives on a branch, so the site a visitor would reach is still the one
+      the audit was written about.</p>
+    </div>
+
+    <div class="grid2">
+      <figure class="reveal">
+        <img src="img/sdg_app_home.jpg" width="780" height="1688" loading="lazy" alt="The SDG Spark home screen on a phone: a yellow panel asking what kind of changemaker you are with a Start the test button, a fox character with a speech bubble reading psst, it's quick, a Closing soon list of four activities with countdown badges, and a tab bar reading Home, Explore, Test, My Spark and Studio">
+          <figcaption>Home. The countdowns are real entries from the data file the morning job
+          writes, so the deadlines on this screen are the ones it had on the day of capture.
+          <a class="full" href="img/sdg_app_home.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/sdg_app_test.jpg" width="780" height="1688" loading="lazy" alt="Question ten of thirty-six: a progress bar, the section name, a two-option question about solving poverty, a strip showing the four sections and how many questions each has left, and a turtle character on a trail line saying one section done">
+          <figcaption>The test, one question to a screen. The strip underneath is the only progress
+          anyone needs, and the character walks the trail as the sections close.
+          <a class="full" href="img/sdg_app_test.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid2">
+      <figure class="reveal">
+        <img src="img/sdg_app_result.jpg" width="780" height="1688" loading="lazy" alt="The result reveal on a dark screen: the four letters A S D L in separate tiles, the line type 02 of 16, the character named Pixel with the title Local Digital Reformer, a handwritten quotation, and an Open my Spark button">
+          <figcaption>The reveal. The four letters land one at a time and the character is drawn in
+          after them. Captured from a scripted run of the test.
+          <a class="full" href="img/sdg_app_result.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/sdg_app_myspark.jpg" width="780" height="1688" loading="lazy" alt="My Spark: the user's type and character at the top, tabs for This week, Card, You and Friends, a seven-day first step, activities that fit the type, and what comes after">
+          <figcaption>My Spark, where the one thing to do this week lives. Example data, from a
+          result seeded for the capture.
+          <a class="full" href="img/sdg_app_myspark.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid2">
+      <figure class="reveal">
+        <img src="img/sdg_app_type.jpg" width="780" height="1688" loading="lazy" alt="A type page: the character, its four-letter code, a short description, tabs for About, Team and Goals, and page dots with arrow buttons underneath">
+          <figcaption>A type page. The writing that used to be a long column is paged, so a screen
+          holds one idea and the dots say how many are left.
+          <a class="full" href="img/sdg_app_type.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/sdg_app_explore.jpg" width="780" height="1688" loading="lazy" alt="Explore: a search field, a switch reading fits my type, buttons for filters and map, and a list of activities each with a deadline badge and its source">
+          <figcaption>Explore, reading the same data file. Where an English title is our own
+          rendering of a Korean programme name, the entry says so, because these are applications a
+          teenager would have to find again by name.
+          <a class="full" href="img/sdg_app_explore.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="grid2">
+      <figure class="reveal">
+        <img src="img/sdg_app_studio.jpg" width="780" height="1688" loading="lazy" alt="Spark Studio marked Premium preview with a line reading preview, coming soon, no payments: step one of two of a four-week project, picking one of three goals suggested for the user's type">
+          <figcaption>Spark Studio, which does not exist yet. The screen says so on itself, in the
+          label and in the line under the title. There is nothing to buy anywhere in the build.
+          <a class="full" href="img/sdg_app_studio.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+      <figure class="reveal">
+        <img src="img/sdg_app_premium.jpg" width="780" height="1688" loading="lazy" alt="A sheet slid up over the Premium preview screen, headed What it adds, with a table of features against free and premium columns, several rows marked coming later, and a note that mentor feedback opens only once mentors pass our checks and none have yet">
+          <figcaption>The sheet that says what a paid plan would add. The row for mentor feedback
+          carries its own disclaimer, that it opens only once mentors pass a check and none have.
+          <a class="full" href="img/sdg_app_premium.jpg">Full size &#8599;</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="col">
+    <figure class="reveal">
+      <video src="media/sdgspark_reel.mp4" width="390" height="844" controls muted loop preload="metadata" playsinline poster="img/sdg_app_reel_poster.jpg"></video>
+      <figcaption>Twenty-seven seconds of the rebuilt application being driven: home, four
+      questions, the reveal, the My Spark tabs, a type page, Explore with its filter sheet, a
+      listing, Studio and the premium sheet. The transitions are the point of the rebuild, and they
+      are the one thing the screenshots above cannot show.</figcaption>
+    </figure>
+    </div>
+
     <div class="absent"><span class="k">Honest status</span>Built and checked: 36 items and 16 types
     counted out of the data, five languages agreeing across three files, a daily scraper with its
     own test suite on a real schedule, share cards whose browser rendering is byte-identical to the
