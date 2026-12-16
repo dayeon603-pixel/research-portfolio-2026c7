@@ -262,6 +262,37 @@
   placement. Those have to reach zero before anything is sent to a fabricator, and no board has been
   ordered or built.</p>
 
+  <p><span class="lab">A second board, built to actually reach zero.</span> The sixteen-channel board
+  above is dense because it carries bare biopotential chips and a bare radio, which need escape
+  routing a hobby fab cannot make. So the accessible tier gets its own carrier, drawn from a
+  generator script to use only modules and parts no finer than half a millimetre: an
+  ESP32-S3-WROOM-1 doing the Bluetooth link and the analog-to-digital conversion, a USB-C and
+  lithium charger, a regulator, three plug-in connectors for the electromyography front ends, two
+  buttons and a status light. Because nothing on it needs a micro-via, it routes on two layers. The
+  chain was run end to end: the placement passes its design-rule check with zero violations, the
+  autorouter closes every net (223 tracks, 24 vias, no unrouted and no clearance error), the routed
+  board passes the design-rule check again at <b>zero violations and zero unconnected</b>, and the
+  Gerber and drill files export. The design rules are a standard two-layer fab's own limits, 0.2&nbsp;mm
+  track and space. <b>It is still a design: no board has been ordered, fabricated or measured, and the
+  routing is the autorouter's, not yet tidied by hand.</b> What changed is that this one is in a state
+  a fab would accept.</p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/nv_acc_board_top.jpg" width="1568" height="1376" loading="lazy" alt="Top-down 3D render of the accessible carrier board: the ESP32-S3 module with its printed antenna at the top over clear copper, a USB-C receptacle, two small five-pin chips, two buttons, a status LED, rows of small passives, three three-pin electrode headers along the bottom, a battery connector in the corner and four mounting holes, with copper traces connecting everything">
+      <figcaption>The accessible carrier, top down, straight from the layout tool over the routed
+      board. The module's printed antenna sits over a cleared copper area, the three three-pin
+      headers along the bottom take the plug-in electromyography front ends, and every net is routed.
+      <a class="full" href="img/nv_acc_board_top.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/nv_acc_board_iso.jpg" width="1568" height="1376" loading="lazy" alt="Three-quarter perspective render of the same accessible carrier board showing component heights: the shielded radio module, the two five-pin regulators, the tactile buttons and the connector banks">
+      <figcaption>The same board in three-quarter view. Only modules and half-millimetre parts, which
+      is what keeps it to two layers and inside a standard fab's rules.
+      <a class="full" href="img/nv_acc_board_iso.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
   <p><span class="lab">The frontend now runs on the device.</span> The board streamed five Hudgins
   features per channel while the decoder needs the forty time-domain features, and the forty cannot be
   rebuilt from the five. The fix went in on both sides: a device-side implementation checked against
