@@ -42,6 +42,11 @@
       support one to three languages. Implanted interfaces work and are available to almost nobody. The
       question is whether eight cheap electrodes on the face carry enough information to read open
       vocabulary text.</p>
+      <p><span class="lab">Who this is for.</span> Surface EMG reads muscle, so it fits people who
+      can still mouth words but have lost a reliable voice, after a laryngectomy, with ALS, after a
+      stroke, or while on a ventilator. It does not fit complete locked-in syndrome with no
+      voluntary movement, which stays the domain of implanted interfaces. Naming that line is the
+      point. This is a device for a specific person, not a gadget for everyone.</p>
       <p><span class="lab">The result that mattered.</span> For months the answer looked like no. A
       phoneme-route model floored at a word error rate of 0.947. Two interventions that should have worked
       did not: a larger decoder made it worse at 0.802, and adding an auxiliary phoneme-unit task moved
@@ -84,6 +89,19 @@
     step from there to something a person who has lost speech could use is a different project, with
     its own hardware validation, its own clinical supervision and its own approvals, and none of that
     has started.</div>
+
+    <p><span class="lab">The idea that would make it a product, not a demo.</span> A communication
+    aid should get better the more one person uses it, and it should stay silent rather than speak a
+    word it is not sure of. The plan is a correction loop. The decoder reports a calibrated
+    confidence, withholds the words it is unsure of and asks for a quick confirmation, and each
+    confirmation becomes a labelled example that fine-tunes a model for that one person. The
+    confidence gate is what makes the loop safe and is what produces the labels. No facial-EMG
+    system I know of pairs that correction loop with a calibrated gate on the command channel.</p>
+    <div class="absent"><span class="k">Honest status</span>The calibration machinery is built, and
+    at today's accuracy it returns a negative: no confidence threshold is safe yet, and a few-shot
+    adaptation did not rescue the weak single-speaker model. So the correction loop is the design
+    direction and the thesis, measured so far only by the frontend result above. It is not a claim
+    that the device already improves with use or is safe to speak.</div>
   </div>
 
   <h3 class="shead">The whole path, electrode to text</h3>
