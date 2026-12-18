@@ -76,12 +76,12 @@
       <div class="frame" tabindex="0" role="region" aria-label="NeuroSwarm decode figure, scrolls sideways on small screens"><img src="img/fig_ns_closeup.jpg" width="2000" height="900" loading="lazy" alt="The electromyography decode and the simulated coordination loop"></div>
       <span class="hint">Scroll the figure sideways to read it &rarr;</span>
       <figcaption>The decode and the simulated coordination loop. Everything here is simulation and public
-      data. No hardware exists.
+      data. First-generation module parts are being printed; nothing has been assembled or tested.
       <a class="full" href="img/fig_ns_closeup.jpg">Open full size &#8599;</a></figcaption>
     </figure>
 
     <div class="absent"><span class="k">What exists</span>Every figure in this section is simulation, public
-    data or a render of the design.</div>
+    data or a render of the design. First-generation 40&nbsp;mm module parts are being printed.</div>
   </div>
 
   <p><span class="lab">The module as it is now designed.</span> The renders above are the swarm.
@@ -89,7 +89,72 @@
   solids, so the gasket beads, the magnet faces and the pogo contacts are where
   the model puts them.</p>
 
-  <p><span class="lab">Revised, December 2026: a cube that drives.</span> The earlier module
+  <h3 class="shead">How the module got here, V1 to V5</h3>
+
+  <p>The module has been redesigned five times. Each version was dropped because a simulation or
+  a calculation showed a specific thing it could not do, and the next version was built to fix
+  that one thing. Every number below is from a model or from CAD. The first-generation parts are now
+  being printed; no module has been assembled or tested yet.</p>
+
+  <div class="grid3">
+    <figure class="reveal">
+      <img src="img/ns_nsg_k15.jpg" width="1600" height="900" loading="lazy" alt="Three grey truncated-octahedron modules with square and hexagonal faces, each face carrying small pin holes">
+      <figcaption><b>V1, October 2026. Kelvin cell, 4&nbsp;mm.</b> The cell shape of the goal
+      hand: fourteen faces on a body-centred lattice, 10,810 modules for a life-size hand. The
+      motion study showed it cannot move once it is in place. Only 0.2% of surface modules had a
+      legal roll or slide over a neighbour, against 100% for cubes of the same volume, and it held
+      the hand with less margin (0.22 against 0.48). The faces that lock it in also block every
+      move.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/ns_module_cutaway.jpg" width="1600" height="1200" loading="lazy" alt="Cutaway of a millimetre-scale cube module showing a custom chip, shape-memory wires, hinge pins and latch levers, with a one millimetre scale bar">
+      <figcaption><b>V2, November to December 2026. Cube, 3.175&nbsp;mm.</b> A cube that pivots
+      over its neighbours. Magnetic latches failed in simulation (no off state that fits, switches
+      too large), so it moved to shape-memory wire and a single custom chip. Two checks ended it as
+      the main design: no documented process can make its 39.5&nbsp;&micro;m parts and 108 wire
+      ends, and it cannot carry its own weight (best payload ratio 0.88, at most 65&nbsp;g with
+      every fix). It stays as the research line for shape and sensing.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/ns_iso.jpg" width="1600" height="1200" loading="lazy" alt="A grey 30 millimetre cube module with orange gasket frames, magnet discs, gold contact pins and a dark wheel face">
+      <figcaption><b>V3, December 2026. Cube, 30&nbsp;mm.</b> Built from parts that can be bought:
+      gearmotors, 24 magnets, a 150&nbsp;mAh cell, a radio chip. It latches at 27&nbsp;N per face,
+      seals, releases, and rolls onto a neighbour with exact landing. The drive simulation found
+      the flaw: it stood on its own magnets and contact pins, 0.05&nbsp;mm above the floor. It
+      climbed 0.04&nbsp;mm, and on a floor with 1&nbsp;mm bumps the shared load collapsed. Rounding
+      the edges or changing the outer shape did not change either number.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/ns_b30_5_single_deployed.jpg" width="1600" height="900" loading="lazy" alt="A white 30 millimetre cube with four-petal wheels spread out beyond two opposite faces">
+      <figcaption><b>V4, December 2026. Cube, 30&nbsp;mm, petal wheels.</b> Wheels that open out
+      for driving and fold behind the face for latching. Ground clearance rose to 3.1&nbsp;mm and
+      the step it climbs to 4.2&nbsp;mm. The next check failed it: there is no room inside 30&nbsp;mm
+      for the gears that open the wheel, and with the rubber band included the opening force margin
+      was 0.49 to 0.61. An earlier calculation had given 0.99 through a numerical shortcut; that
+      was corrected. Even with unlimited grip the body hit a step at 5.02&nbsp;mm.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/ns_c40_deployed.jpg" width="1600" height="900" loading="lazy" alt="A white 40 millimetre cube with larger four-petal wheels spread out beyond two opposite faces">
+      <figcaption><b>V5, first generation. Cube, 40&nbsp;mm, petal wheels.</b> The same idea with room for
+      a screw and cam that open the wheel. Sizes of 30, 36 and 40&nbsp;mm and a 40&nbsp;mm Kelvin
+      cell were checked against the same eight tests, and only this one passed all eight: opening
+      margin 9.1, a 6.8&nbsp;mm step climbed alone, payload ratio 8.6 on a bumpy floor, 47.2&nbsp;g.
+      The Kelvin cell failed again (no wheel fits, no legal roll). The cost is weight: a hand of
+      these is far heavier. Its first-generation parts are now being printed.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/ns_b30_7_lineup.jpg" width="1600" height="900" loading="lazy" alt="Four modules side by side at true scale: 30, 36 and 40 millimetre cubes with petal wheels, and a 40 millimetre Kelvin cell covered in magnet discs">
+    <figcaption>The last comparison at true scale. From the left, 30, 36 and 40&nbsp;mm cubes and
+    the 40&nbsp;mm Kelvin cell.
+    <a class="full" href="img/ns_b30_7_lineup.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <p><span class="lab">V4 in detail.</span> The earlier module
   stood on its own magnets and contact pins, 0.05&nbsp;mm above the floor, so it could not cross
   a step thicker than a sheet of paper. Rounding the edges or changing the outer shape did not fix
   that. The revision puts a four-petal wheel in two opposite faces. A small extra motor pushes the
