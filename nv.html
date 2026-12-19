@@ -46,11 +46,11 @@
       can still mouth words but have lost a reliable voice, after a laryngectomy, with ALS, after a
       stroke, or while on a ventilator. It does not fit complete locked-in syndrome with no
       voluntary movement, which stays the domain of implanted interfaces. Naming that line is the
-      point. This is a device for a specific person, not a gadget for everyone.</p>
+      point: this is a device for one specific person.</p>
       <p><span class="lab">The result that mattered.</span> For months the answer looked like no. A
       phoneme-route model floored at a word error rate of 0.947. Two interventions that should have worked
       did not: a larger decoder made it worse at 0.802, and adding an auxiliary phoneme-unit task moved
-      0.634 to 0.6335, which is nothing. Two fixes on the model side doing nothing pointed back at the features going in. Replacing the frontend with forty time-domain features cut the error
+      0.634 to 0.6335, which is nothing. When two model-side fixes changed nothing, the bottleneck had to be upstream, in the features themselves. Replacing the frontend with forty time-domain features cut the error
       from 0.634 to 0.407, a 36&nbsp;percent relative reduction, and raised unit accuracy from 0.37 to 0.444.</p>
     </div>
 
@@ -273,9 +273,10 @@
   autorouter closes every net (223 tracks, 24 vias, no unrouted and no clearance error), the routed
   board passes the design-rule check again at <b>zero violations and zero unconnected</b>, and the
   Gerber and drill files export. The design rules are a standard two-layer fab's own limits, 0.2&nbsp;mm
-  track and space. <b>It is still a design: no board has been ordered, fabricated or measured, and the
-  routing is the autorouter's, not yet tidied by hand.</b> What changed is that this one is in a state
-  a fab would accept.</p>
+  track and space. This one reached a state a fab accepts, so in December&nbsp;2026 it went out: the
+  layout is ordered from a two-layer fabricator and the parts are bought. <b>It is not yet assembled or
+  measured, and the routing is the autorouter's, not yet tidied by hand.</b> Assembly and the first
+  signal capture are the January step.</p>
 
   <div class="grid2">
     <figure class="reveal">
