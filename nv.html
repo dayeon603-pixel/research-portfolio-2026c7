@@ -83,12 +83,38 @@
       rates on held-out speakers, in the figure above.</figcaption>
     </figure>
 
+    <figure class="reveal widefig">
+      <img src="img/nv_transcribe_sim.gif" width="1240" height="660" loading="lazy" alt="Animated replay of the decoding pipeline: a real eight-channel surface-EMG trace at the top, a read-head sweeping across it, the surface-EMG to TD5-features to Whisper-decoder pipeline below, and the decoded sentence appearing word by word, ending with its two substitution errors marked against the reference">
+      <figcaption>A replay of the decoding pipeline on recorded corpus data. The surface-EMG trace is a
+      real eight-channel recording and the decoded sentence is the model's real output on a held-out
+      utterance, revealed in reading order and ending with its two substitution errors marked against
+      the reference. It is a software replay, not a live device, and the trace and the sentence are
+      shown together to convey the pipeline rather than as one matched recording. Substitutions like
+      these are 78&nbsp;percent of all errors, and the average word error on the held-out set is 0.407.
+      <a class="full" href="img/nv_transcribe_sim.gif">Open full size &#8599;</a></figcaption>
+    </figure>
+
     <div class="absent"><span class="k">Honest status</span>What has been shown is that eight surface
     electrodes carry enough information to read open-vocabulary text at a word error rate of 0.407, on
     a public corpus of recordings made by other researchers. That is a decoding result on a bench. The
     step from there to something a person who has lost speech could use is a different project, with
     its own hardware validation, its own clinical supervision and its own approvals, and none of that
     has started.</div>
+
+    <p><span class="lab">Where it holds and where it breaks.</span> The frontend comparisons above
+    are controlled. The same frozen decoder, the same seed, the same train and test split and the
+    same corpus sit behind every bar, and only one thing changes at a time, so the drop from 0.634 to
+    0.407 isolates the frontend and nothing else. These are the study's control conditions: they are
+    what let the phoneme route, the larger decoder and the auxiliary task be read as the changes that
+    did not move the error and the frontend as the one that did. The harder test is a change of
+    condition. Fitted once and then read on a later session, the word error rate returns to about
+    0.97, and across that gap voiced and silent articulation are not statistically distinguishable
+    (unpaired test, p&nbsp;=&nbsp;0.48). This study does not find that accuracy is kept across
+    conditions. It finds the opposite and names it: the decoder generalises within a session and
+    collapses across sessions, so session-to-session repositioning of the electrodes, rather than
+    electrode material or channel count, is the barrier the next version has to clear. The
+    high-density montage is built around that one finding, fixing each electrode's geometry against
+    the face so the signal a user is calibrated against is the signal the device later reads.</p>
 
     <p><span class="lab">The idea that would make it a product, not a demo.</span> A communication
     aid should get better the more one person uses it, and it should stay silent rather than speak a
@@ -113,7 +139,7 @@
   the phone. That is what makes the link fit in a Bluetooth channel and what makes the thing
   wireless at all.</p>
 
-  <figure class="reveal">
+  <figure class="reveal widefig">
     <img src="img/nv_signal_path.jpg" width="2800" height="1347" loading="lazy" alt="A four-band signal-path diagram: electrodes into two daisy-chained ADS1299 converters with their register values, then on-device frame parsing, a filter chain and td5 feature extraction, then a Bluetooth link at 64 kilobits a second, then a fine-tuned Whisper decoder on the phone reading word error 0.407">
     <figcaption>Electrode to text. The colours are the four domains the signal passes through,
     microvolts on the face, digits on the device, radio, then the host. The analogue column is a
@@ -121,6 +147,22 @@
     is tested on a desktop without a board, and the green column is a fine-tuned model.
     <a class="full" href="img/nv_signal_path.jpg">Open full size &#8599;</a></figcaption>
   </figure>
+
+  <h3 class="shead">Multilingual and wireless, honestly</h3>
+  <p><span class="lab">Multilingual.</span> Nothing in the pipeline is tied to English. The frontend
+  encodes muscle activation, which is physics rather than phonology, and the Whisper decoder behind it
+  is already multilingual. Adding a language is therefore a question of data, not of architecture.
+  That is a reason to expect it to port, not evidence that it does. Every number on this page is
+  single-speaker English, and no non-English signal has been recorded or decoded. Multilingual is the
+  roadmap, not a result.</p>
+  <p><span class="lab">Wireless.</span> The device is meant to be worn untethered, so the link has to
+  fit inside Bluetooth Low Energy. Raw signal at the full channel count does not: thirty-two channels
+  run to about 1.5&nbsp;megabits a second, past the roughly 1.36 the radio carries. The features do.
+  Because they are computed in the pod and only they are sent, the eight-channel stream is about
+  64&nbsp;kilobits a second, more than twenty times under the link, and decoded text is smaller still.
+  This is a link budget, not a demonstration. The radio sits inside the microcontroller and the
+  arithmetic closes, but no board has streamed over it yet. The January bring-up board is where that
+  gets shown.</p>
 
   <h3 class="shead">The hardware</h3>
   <p>Non-invasive surface electromyography at 1&nbsp;kHz, against commercial communication devices
@@ -162,7 +204,7 @@
     </figure>
   </div>
 
-  <figure class="reveal">
+  <figure class="reveal widefig">
     <img src="img/fig_nv_board.jpg" width="1700" height="845" loading="lazy" alt="A three-quarter view render of the sixteen-channel main board with six leader lines naming the two front-end chips, the radio module, the anti-alias network, the electrode connectors and the USB-C port">
     <figcaption>The sixteen-channel main board as designed. This is a CAD render, built by a script
     from the dimensions in <code>hardware/bom/bom_16ch.md</code> and the part datasheets, so every
@@ -241,7 +283,7 @@
     <a class="full" href="img/nv_case_drawing.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
-  <figure class="reveal">
+  <figure class="reveal widefig">
     <img src="img/nv_worn_3d.jpg" width="1532" height="1374" loading="lazy" alt="A three-dimensional render of a head and neck seen from the side, wearing the accessible device: a small pod behind the ear with a status light, a short arm curving up over the ear, and a slim arm running forward along the jaw to a row of contacts under the jawline">
     <figcaption>The accessible form, worn. A pod sits behind the ear and a single arm follows the
     jawline forward to the contacts, so nothing crosses the face and nothing is visible from the
@@ -323,6 +365,20 @@
   rebuilt from the five. The fix went in on both sides: a device-side implementation checked against
   the Python <code>framed_td5</code> sample by sample, a feature-set identifier in the packet header so
   a receiver knows which frontend it is reading, and a matching path on the phone side.</p>
+
+  <h3 class="shead">How the prototype got here</h3>
+  <p>The wearable went through three shapes before it seated on a head. <b>v1</b> was a flat ring for
+  the back of the neck, the band and the arms in one plane and the electronics in two blocky blocks.
+  It read as a rough concept and could not drape a three-dimensional head. <b>v2</b> kept the flat
+  ring but redrew the housings as smooth teardrops with a flush button and a recessed USB-C slot,
+  which is where it started to look like a product rather than a sketch. <b>v3</b> left the plane
+  entirely: the pods moved behind the ears, the band took a curve that drapes low around the nape, and
+  two flexible arms now rise forward along the jawline to carry the contacts, all in the same
+  coordinate frame as the head scan, so the worn view seats with about a millimetre of skin stand-off
+  and no correction transform. From there the design split into two tiers of the same electronics, the
+  discreet behind-ear form and the full-coverage montage above. Each of these is concept industrial
+  design: none is toleranced, sealed or fabricated. The electronics underneath them have their own
+  earlier version, and it was thrown away for a reason worth stating.</p>
 
   <p><span class="lab">The v1 design was scrapped after an audit of my own.</span> The first board
   fed instrumentation amplifiers into the microcontroller's internal 12-bit converter. Facial sEMG

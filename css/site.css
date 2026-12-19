@@ -95,6 +95,10 @@
   .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
   .grid2 figure, .grid3 figure{margin:0}
   @media(max-width:760px){ .grid2, .grid3{grid-template-columns:1fr} }
+  /* break a hero/system figure out past the text column toward the viewport */
+  .widefig{width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw)}
+  .widefig img{display:block; width:min(1480px, 94vw); margin:0 auto}
+  .widefig figcaption{max-width:var(--text); margin:14px auto 0; padding:0 24px}
   .narrow{max-width:420px}
 
   /* ---------- software contact sheet ---------- */
