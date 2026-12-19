@@ -165,13 +165,15 @@
   single-speaker English, and no non-English signal has been recorded or decoded. Multilingual is the
   roadmap, not a result.</p>
   <p><span class="lab">Wireless.</span> The device is meant to be worn untethered, so the link has to
-  fit inside Bluetooth Low Energy. Raw signal at the full channel count does not: thirty-two channels
-  run to about 1.5&nbsp;megabits a second, past the roughly 1.36 the radio carries. The features do.
-  Because they are computed in the pod and only they are sent, the eight-channel stream is about
-  64&nbsp;kilobits a second, more than twenty times under the link, and decoded text is smaller still.
-  This is a link budget, not a demonstration. The radio sits inside the microcontroller and the
-  arithmetic closes, but no board has streamed over it yet. The January bring-up board is where that
-  gets shown.</p>
+  fit inside Bluetooth Low Energy. Raw signal runs to about 768&nbsp;kilobits a second across 32
+  channels, and to roughly 1.5&nbsp;megabits at the 2&nbsp;kSPS sampling the design recommends, past
+  the 1.36 the radio's fast mode carries. The features are far smaller. Because they are computed in
+  the pod and only they are sent, the frame the device transmits is about 32&nbsp;kilobits a second at
+  its 50-frames-a-second operating point, 64 at the decoder's finer 100-frames grid, either way more
+  than an order of magnitude under the link, and decoded text is smaller still. The budget closes on
+  features where it would not on raw. This is a link budget, not a demonstration. The radio sits inside
+  the microcontroller and the arithmetic holds, but no board has streamed over it yet. The January
+  bring-up board is where that gets shown.</p>
 
   <h3 class="shead">The hardware</h3>
   <p>Non-invasive surface electromyography at 1&nbsp;kHz, against commercial communication devices
