@@ -90,7 +90,7 @@
         '<p>Some of it is the intellectual property of Arbiter, a company registered in the Republic ' +
         'of Korea. Some is being prepared for competitions and for papers not yet submitted. None of ' +
         'it may be copied, forked, republished, entered elsewhere or presented as anyone else’s ' +
-        'work. It is shared in confidence, for the review of a single application.</p>' +
+        'work. It is shared in confidence, for review by the person or programme it was sent to.</p>' +
         '<label class="confgate__agree" for="confgate-ok">' +
           '<input type="checkbox" id="confgate-ok">' +
           '<span>I have read the above and agree not to copy, fork, redistribute, publish or ' +
