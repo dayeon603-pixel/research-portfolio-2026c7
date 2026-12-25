@@ -111,6 +111,28 @@
     <a class="full" href="img/land_f6_consolidation.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
+  <p><span class="lab">The result I nearly reported as something else.</span> The measurement
+  specification this work follows carries an acceptance gate: an attribution policy passes if its
+  per-request ordering correlates above 0.9 with a serial replay of the same requests. I ran it for
+  the first time on real serving, and no policy cleared the gate. That is a publishable sentence and
+  it is the wrong one. Re-analysing the same bytes adversarially, the serial reference does not
+  reproduce its own ordering across its own five repeats, and once a reference is that unreliable it
+  caps anything measured against it below the gate before a single policy is scored. The gate cannot
+  be passed by a good policy and cannot be failed by a bad one.</p>
+
+  <figure class="reveal">
+    <img src="img/land_oracle.png" width="2320" height="860" loading="lazy" alt="Left panel: 24 scored cells plotted by convention, with three marker shapes for the three policies. Every point lies inside a shaded band marking what shuffling alone produces 95 per cent of the time, far below a red line at the gate value of 0.9, and below dashed ceilings at 0.40 and 0.64. Right panel: all ten pairings of the reference's own five repeats for each convention, scattered from minus 0.54 to plus 0.47, with means of minus 0.004 and plus 0.119, far below a red line at the 0.81 the gate would require.">
+    <figcaption>Both panels are drawn from the committed re-analysis. On the left, all 24 scored
+    cells: not one of them is outside what shuffling the requests at random produces, and the
+    dashed ceilings are the best score any policy could have attained given how noisy the reference
+    is. On the right is the reason. The reference is five repeats of the same serial replay, and
+    across all ten pairings it agrees with itself at &minus;0.004 under one convention. The gate
+    would need 0.81. What this work reports is the weaker claim that survives: a gate stated as a
+    rank correlation against a replay is unfalsifiable unless the replay's own reliability is
+    reported next to it, and the specification does not ask for that.
+    <a class="full" href="img/land_oracle.png">Open full size &#8599;</a></figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> Worked on through 2026, 176 commits in version control.</p>
 
   <figure class="reveal">
