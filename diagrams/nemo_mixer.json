@@ -1,0 +1,86 @@
+{
+  "title": "Mamba-2 mixer, training path, and the module a LoRA adapter cannot reach",
+  "cols": [
+    118,
+    130,
+    150,
+    150,
+    118
+  ],
+  "nodes": [
+    {
+      "id": "norm",
+      "label": "RMSNorm",
+      "col": 0,
+      "row": 0,
+      "sub": "2688"
+    },
+    {
+      "id": "inp",
+      "label": "in_proj",
+      "col": 1,
+      "row": 0,
+      "sub": "2688 -> 10304",
+      "note": "gate 4096 | xBC 6144 | dt 64"
+    },
+    {
+      "id": "ker",
+      "label": "mamba2_split_conv1d_scan_combined",
+      "col": 2,
+      "row": 0,
+      "span": 2,
+      "kind": "guard"
+    },
+    {
+      "id": "add",
+      "label": "residual add",
+      "col": 4,
+      "row": 0,
+      "sub": "2688"
+    },
+    {
+      "id": "w",
+      "label": "handed in as values, never called as modules: conv1d.weight (k=4, depthwise), A = -exp(A_log), D, dt_bias, norm.weight, out_proj.weight, out_proj.bias",
+      "col": 1,
+      "row": 1,
+      "span": 3,
+      "kind": "data",
+      "h": 76
+    },
+    {
+      "id": "lora",
+      "label": "LoRA on out_proj",
+      "col": 2,
+      "row": 2,
+      "span": 2,
+      "kind": "dead",
+      "sub": "no gradient, no change in the output"
+    }
+  ],
+  "edges": [
+    {
+      "from": "norm",
+      "to": "inp"
+    },
+    {
+      "from": "inp",
+      "to": "ker"
+    },
+    {
+      "from": "ker",
+      "to": "add"
+    },
+    {
+      "from": "w",
+      "to": "ker"
+    },
+    {
+      "from": "lora",
+      "to": "w",
+      "style": "dashed"
+    }
+  ],
+  "notes": [
+    "shapes computed from the published configuration; the fused call is the training path of NemotronHMamba2Mixer"
+  ]
+}

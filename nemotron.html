@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>11 A fine-tune that trained nothing &middot; Dayeon Kang</title>
+<title>11 Silent adapter failure in a hybrid model &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/confidential.css?v=4">
@@ -16,14 +16,14 @@
 
 <div class="phero"><div class="inner">
   <p class="eyebrow">11 &middot; Research portfolio</p>
-  <h1>Two entries that produced findings and no placements</h1>
-  <p class="ptag">What is worth keeping from a competition you did not place in?</p>
+  <h1>Silent adapter failure in a hybrid state-space model</h1>
+  <p class="ptag">A LoRA adapter can train for hours, cost real money and change nothing, without raising a single error. How do you prove it is alive before you spend the GPU hours?</p>
   <span class="pstate ">No placements on record</span>
 </div></div>
 
 <div class="aimband"><div class="inner">
   <span class="lbl">What it is for</span>
-  <p><span class="k">Aim</span>To record the two findings these entries produced, separately from the standing they did not earn.</p>
+  <p><span class="k">Aim</span>To find out why adapter training on this architecture did nothing, and to make the failure impossible to miss next time.</p>
 </div></div>
 
 <div class="wrap">
@@ -32,8 +32,8 @@
     <div class="phead">
       <div class="pnum" aria-hidden="true">11</div>
       <div>
-        <h2><span class="vh">11 </span>A fine-tune that trained nothing, and the guard that now catches it</h2>
-        <p class="psub">Reasoning adapters on a 30-billion-parameter hybrid model, and a failure mode with no error message</p>
+        <h2><span class="vh">11 </span>Silent adapter failure in a hybrid state-space model</h2>
+        <p class="psub">Reasoning adapters on a 30-billion-parameter Mamba-2 and mixture-of-experts hybrid, and a failure mode with no error message</p>
       </div>
     </div>
 
@@ -45,19 +45,26 @@
 
       <h3 class="shead">Step 1. The model is not a transformer</h3>
 
-      <p>The competition's base model has 52 layers of which only six are attention. The other
-      forty-six are Mamba-2, a state-space architecture. Everything you know about where to attach
-      adapters comes from transformers, and six out of fifty-two of these layers are transformers.</p>
+      <p>The competition's base model has 52 layers and only six of them are attention. I had
+      been carrying the wrong picture of the other forty-six, and the model's own configuration
+      corrected me while I was writing this page. They are not all Mamba-2. The published
+      <code>hybrid_override_pattern</code> reads
+      <code>MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME</code>, which is 23 Mamba-2
+      layers, 23 mixture-of-experts layers and six attention layers at indices 5, 12, 19, 26, 33
+      and 42. Everything published about where to attach an adapter assumes a transformer, and
+      under one layer in nine here is one.</p>
 
     </div>
 
     <figure class="reveal">
-      <img src="img/nemo_layers.jpg" width="2462" height="1125" loading="lazy" alt="A strip of 52 layer blocks with six of them, at indices 3, 11, 19, 27, 35 and 43, marked green and labelled LoRA; the other 46 are grey and marked as state-space layers where an adapter does nothing. Two boxes give the parameter counts of the two checkpoints on disk.">
-      <figcaption>The six green blocks are the attention layers, the only places in this model where
-      a LoRA adapter does anything. The attention indices come from the base model's own
-      configuration and the parameter counts from the safetensors headers of the two checkpoints on
-      disk, counted and not read off a log.
-      <a class="full" href="img/nemo_layers.jpg">Open full size &#8599;</a></figcaption>
+      <img src="img/nemo_layers.png" width="2071" height="907" loading="lazy" alt="Top: a strip of 52 layer blocks in three colours, 23 Mamba-2, 23 mixture-of-experts and six attention blocks marked at indices 5, 12, 19, 26, 33 and 42, with arrows showing that a LoRA adapter reaches only the six. Bottom: a bar chart of adapter parameters by module group, with the routed experts holding 856,162,304 of the 869,318,656 and the Mamba-2 layers holding none.">
+      <figcaption>Every block is read from the base model's own <code>hybrid_override_pattern</code>,
+      and the parameter bars are computed from the same configuration at the rank in the training
+      file. The arithmetic reproduces both checkpoint sizes on disk exactly, 3,735,552 and
+      869,318,656, which is the check that the layout drawn here is the one that was trained.
+      Nearly all of the larger adapter sits in the mixture-of-experts layers, and none of it can
+      sit in a Mamba-2 layer.
+      <a class="full" href="img/nemo_layers.png">Open full size &#8599;</a></figcaption>
     </figure>
 
     <div class="col">
@@ -67,14 +74,37 @@
       <p>Low-rank adaptation works by attaching a small trainable pair of matrices to a named
       weight matrix inside a module. The names that look right on a state-space layer are
       <code>in_proj</code> and <code>out_proj</code>, the input and output projections, and the
-      organisers' own demonstration configuration names them. Attaching adapters there does
-      nothing at all.</p>
+      organisers' own demonstration configuration names them.</p>
 
-      <p><span class="lab">Why.</span> The Mamba-2 layer never runs the module's
-      <code>forward</code> method on those projections. It hands the weight tensors straight to a
-      fused CUDA kernel. An adapter attached to a module whose forward is never called is simply
-      not on the forward path, so it is never executed, never contributes to the output and never
-      receives a gradient.</p>
+      <p><span class="lab">Why that fails.</span> In training, the Mamba-2 layer makes one fused
+      CUDA call and hands it raw weight tensors, <code>out_proj.weight</code> among them. The
+      kernel performs the convolution, the scan, the gated norm and the output projection
+      internally and returns the finished result. <code>out_proj.forward</code> is therefore never
+      called, and an adapter attached to a module whose forward never runs is not on the forward
+      path at all: it never executes, never contributes to the output and never receives a
+      gradient.</p>
+
+      <p><span class="lab">A correction I owe this page.</span> I wrote for months that both
+      projections were dead. Reading the layer implementation again while drawing the figure
+      below, <code>in_proj</code> is called as an ordinary linear layer before the fused call, so
+      an adapter there is on the forward path. The one that is bypassed is
+      <code>out_proj</code>. The guard in the training script still refuses both names, which is
+      the right behaviour for a different reason: the inference server's adapter allowlist for
+      this model class contains neither, so an adapter on either one would fail to load at scoring
+      time even if it had trained.</p>
+
+    </div>
+
+    <figure class="reveal">
+      <img src="img/nemo_mixer.svg" width="918" height="368" loading="lazy" alt="A block diagram of the Mamba-2 mixer: RMSNorm into in_proj, which projects 2688 to 10304 and splits into gate, xBC and dt, then one fused kernel call, then a residual add. A second box lists the weight tensors handed to the kernel as values rather than called as modules, including out_proj.weight, and a third box below it marks a LoRA adapter on out_proj as receiving no gradient.">
+      <figcaption>The training path of the mixer. One call, <code>mamba2_split_conv1d_scan_combined</code>,
+      does the convolution, the scan, the gated norm and the output projection, and it takes
+      <code>out_proj.weight</code> as a value rather than calling the module that owns it. Every
+      shape here is computed from the published configuration.
+      <a class="full" href="img/nemo_mixer.svg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
 
       <h3 class="shead">Step 3. Why nobody notices</h3>
 
@@ -86,9 +116,8 @@
       training is a few million parameters of zeros that will still be zeros at the end.</p>
 
       <p>It is dead twice over. Dead at training time for the reason above, and dead again at
-      scoring time, because the inference server's adapter allowlist for this model class does not
-      include those projection names either, so even a hypothetically trained adapter would not be
-      loaded.</p>
+      scoring time, because the inference server's adapter allowlist for this model class contains
+      neither projection name, so even a hypothetically trained adapter would not be loaded.</p>
 
       <h3 class="shead">Step 4. Put it in the code, not in a comment</h3>
 
@@ -136,11 +165,15 @@ max_delta = (on - off).abs().max().item()
 
     <div class="col">
       <p><span class="lab">And it has a hole, which I found writing this page.</span> The probe
-      fires only when <i>every</i> target misses. In the adapter I actually shipped, one of the
-      seven configured targets, <code>gate_proj</code>, produced <b>zero tensors</b>: it matched
-      nothing, silently, while the other six matched and kept the check green. A configured target
-      that quietly contributes nothing is the same class of defect I built the guard for, one
-      level down. The fix is to assert per target, not in aggregate, and it is not written yet.</p>
+      fires only when <i>every</i> target misses. One of the seven targets I configured,
+      <code>gate_proj</code>, matched nothing at all, while the other six matched and kept the
+      check green. Checking the configuration afterwards, the reason is structural rather than
+      accidental: this model's feed-forward activation is <code>relu2</code>, so its experts carry
+      only <code>up_proj</code> and <code>down_proj</code> and there is no gated branch for a
+      <code>gate_proj</code> to live on. I had copied a target list from a gated architecture
+      without asking whether this one had the module. A configured target that quietly contributes
+      nothing is the same class of defect the guard was built for, one level down, and the fix is
+      to assert per target rather than in aggregate. It is not written yet.</p>
 
       <h3 class="shead">Step 6. Build training data with no label noise</h3>
 
