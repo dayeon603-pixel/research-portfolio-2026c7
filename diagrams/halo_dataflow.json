@@ -1,0 +1,77 @@
+{
+  "title": "What crosses the edge of the phone, and what never does",
+  "col_width": 158,
+  "actors": [
+    {
+      "id": "phone",
+      "label": "the phone"
+    },
+    {
+      "id": "buf",
+      "label": "text held in memory"
+    },
+    {
+      "id": "clf",
+      "label": "classifier"
+    },
+    {
+      "id": "ui",
+      "label": "warning on screen"
+    },
+    {
+      "id": "srv",
+      "label": "server"
+    },
+    {
+      "id": "fam",
+      "label": "a family member"
+    }
+  ],
+  "zones": [
+    {
+      "label": "nothing here is ever sent",
+      "upto": "ui"
+    }
+  ],
+  "steps": [
+    {
+      "from": "phone",
+      "to": "buf",
+      "label": "the message, as written"
+    },
+    {
+      "from": "buf",
+      "to": "clf",
+      "label": "the same text"
+    },
+    {
+      "from": "clf",
+      "to": "ui",
+      "label": "category, score, which rules fired"
+    },
+    {
+      "self": "buf",
+      "label": "text dropped after 30 seconds"
+    },
+    {
+      "gap": 10
+    },
+    {
+      "from": "ui",
+      "to": "srv",
+      "label": "category, score, HMAC-SHA256 of the sender",
+      "note": "the text itself is not in this message and never has been"
+    },
+    {
+      "from": "srv",
+      "to": "fam",
+      "label": "a notification",
+      "style": "dead",
+      "note": "designed, not built"
+    }
+  ],
+  "notes": [
+    "hash read from src/halo/serving/family_api.py; window from docs/privacy.md",
+    "the dashed red step has no implementation behind it"
+  ]
+}

@@ -22,7 +22,8 @@ Spec::
     }
 
 ``kind`` selects the fill: ``op`` (default), ``data``, ``state``, ``guard``,
-``dead``. ``style`` is ``solid`` or ``dashed``. ``side`` nudges a label above or
+``dead``. ``subpos`` puts ``sub`` inside the box instead of under it, which a
+vertical chain needs because its arrows run through the space below each box. ``style`` is ``solid`` or ``dashed``. ``side`` nudges a label above or
 below its edge. Usage::
 
     python3 dagdiag.py spec.json out.svg
@@ -80,6 +81,7 @@ class Node:
     kind: str = "op"
     h: int = ROW_H
     span: int = 1
+    subpos: str = "below"  # "below" the box, or "in" it, under the label
 
 
 @dataclass(slots=True)
@@ -166,7 +168,7 @@ class Layout:
         for r in sorted({n.row for n in spec.nodes}):
             self.rows[r] = y
             tallest = max(n.h for n in spec.nodes if n.row == r)
-            has_sub = any(n.row == r and (n.sub or n.note) for n in spec.nodes)
+            has_sub = any(n.row == r and n.note or (n.row == r and n.sub and n.subpos != "in") for n in spec.nodes)
             y += tallest + (16 if has_sub else 0) + ROW_GAP
         self.height = y - ROW_GAP + PAD_Y + (18 * len(spec.notes))
         self.width = PAD_X * 2 + sum(self.widths) + COL_GAP * (ncol - 1)
@@ -239,9 +241,26 @@ def render(spec: Spec) -> str:
                     f"L{lx + lw + 4},{ly + lh / 2:.0f}"
                 )
             lbx, lby = (x0 + x1) / 2, min(y0, y1) - 6
+        elif a.col != b.col:
+            # both row and column change, which is what a chain wrapping from
+            # the foot of one column to the head of the next does. Going
+            # through the boxes between them is not an option, so the path
+            # leaves a side edge and turns in the channel between the columns.
+            sx, sy, sw, sh = lay.box(a)
+            tx2, ty2, tw2, th2 = lay.box(b)
+            rightward = b.col > a.col
+            x0 = (sx + sw + 4) if rightward else (sx - 4)
+            x1 = (tx2 - 6) if rightward else (tx2 + tw2 + 6)
+            y0, y1 = sy + sh / 2, ty2 + th2 / 2
+            chan = (x0 + x1) / 2
+            path = (
+                f"M{x0:.0f},{y0:.0f} L{chan:.0f},{y0:.0f} "
+                f"L{chan:.0f},{y1:.0f} L{x1:.0f},{y1:.0f}"
+            )
+            lbx, lby = chan, (y0 + y1) / 2 - 5
         else:
-            # rows differ: leave the source's top or bottom edge, turn once at
-            # the midline, and enter the target's facing edge
+            # rows differ in the same column: leave the source's top or bottom
+            # edge, turn once at the midline, and enter the target's facing edge
             sx, sy, sw, sh = lay.box(a)
             tx2, ty2, tw2, th2 = lay.box(b)
             x0, x1 = sx + sw / 2, tx2 + tw2 / 2
@@ -283,14 +302,25 @@ def render(spec: Spec) -> str:
             f'fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
         )
         lines = _wrap(n.label, max(10, int(w / 7.2)))
-        ly = y + h / 2 - (len(lines) - 1) * 7 + 4
+        inside = n.subpos == "in" and bool(n.sub)
+        sublines = _wrap(n.sub, max(14, int(w / 5.6))) if inside else []
+        block = len(lines) * 14 + (len(sublines) * 12 + 4 if inside else 0)
+        ly = y + h / 2 - block / 2 + 11
         for j, ln in enumerate(lines):
             out.append(
                 f'<text x="{x + w / 2:.0f}" y="{ly + j * 14:.0f}" '
                 f'text-anchor="middle" font-family="{SANS}" font-size="11.5" '
                 f'fill="{INK}">{_esc(ln)}</text>'
             )
-        if n.sub:
+        if inside:
+            sy = ly + len(lines) * 14 + 2
+            for j, ln in enumerate(sublines):
+                out.append(
+                    f'<text x="{x + w / 2:.0f}" y="{sy + j * 12:.0f}" '
+                    f'text-anchor="middle" font-family="{MONO}" font-size="9.5" '
+                    f'fill="{INK3}">{_esc(ln)}</text>'
+                )
+        elif n.sub:
             out.append(
                 f'<text x="{x + w / 2:.0f}" y="{y + h + 13}" '
                 f'text-anchor="middle" font-family="{MONO}" font-size="9.5" '

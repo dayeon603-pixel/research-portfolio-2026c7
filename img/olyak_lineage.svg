@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 916 420" width="916" height="420" class="arch" role="img">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6d76"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b9565b"/></marker></defs>
+<text x="18" y="17" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#15161a">Where every rule in the engine comes from</text>
+<path d="M208,79 L252,79" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M448,79 L492,79" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M208,259 L252,259" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M448,259 L492,259" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M698,79 L720,79 L720,123 L742,123" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M596,225 L596,217 L823,217 L823,209" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<rect x="18" y="48" width="186" height="62" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="111" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">식약처 고시 별표1</text>
+<text x="111" y="91" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">병용금기 성분 지정 규정, 2022-06-30 기준본</text>
+<rect x="18" y="228" width="186" height="62" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="111" y="236" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Kim et al. 2018, Ann</text>
+<text x="111" y="250" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Geriatr Med Res</text>
+<text x="111" y="266" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">Korean consensus list of</text>
+<text x="111" y="278" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">potentially inappropriate</text>
+<text x="111" y="290" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">medications</text>
+<rect x="258" y="48" width="186" height="62" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="351" y="69" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">extraction</text>
+<text x="351" y="85" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">1,130 pairs kept, 8 withdrawn, 18</text>
+<text x="351" y="97" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">unresolved</text>
+<rect x="258" y="228" width="186" height="62" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="351" y="242" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">hand digitisation,</text>
+<text x="351" y="256" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">checked against the paper</text>
+<text x="351" y="272" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">digitised 2026-07, text compared</text>
+<text x="351" y="284" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">2026-08-26</text>
+<rect x="498" y="48" width="196" height="62" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="596" y="75" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">build_dur.js</text>
+<text x="596" y="91" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">dur_data.js, 2,102 ingredient keys</text>
+<rect x="498" y="228" width="196" height="62" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="596" y="249" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">build_pim.js</text>
+<text x="596" y="265" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">pim_data.js, 63 ingredients and 18</text>
+<text x="596" y="277" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">conditions over 59 matchers</text>
+<rect x="748" y="48" width="150" height="150" rx="2" fill="#f3f0ea" stroke="#b9b2a4" stroke-width="1"/>
+<text x="823" y="113" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">the engine, one copy</text>
+<text x="823" y="127" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">shared by all three</text>
+<text x="823" y="141" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">apps</text>
+<rect x="18" y="320" width="880" height="46" rx="2" fill="#eaf1ea" stroke="#8ea98e" stroke-width="1"/>
+<text x="458" y="339" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">test_engine.js re-derives both generated files from their sources on every run and fails on any drift</text>
+<text x="458" y="355" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">277 checks, 0 failing</text>
+<text x="18" y="388" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">the mapping layer that ties each paper entry to a Korean ingredient name and drug class is mine; the paper does not carry one</text>
+<text x="18" y="403" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">doi 10.4235/agmr.2018.22.3.121</text>
+</svg>

@@ -61,20 +61,25 @@
     </div>
 
     <figure class="reveal">
-      <img src="img/halo_arch.jpg" width="1568" height="1148" loading="lazy" alt="A four-layer block diagram: sensing inputs at the top, a classification layer with an on-device model and a cloud helper, a metacognition probe layer, and an intervention layer with soft, medium and hard responses">
-      <figcaption>The four layers. Everything in the first, second and fourth is running. The third,
-      which judges the classifier's own confidence and is the stated reason the thing stays quiet
-      when unsure, <b>raises an error when called</b>. Several blocks are marked Phase&nbsp;2 in the
-      diagram itself, which is the drawing being honest about what is not wired up.
-      <a class="full" href="img/halo_arch.jpg">Open full size &#8599;</a></figcaption>
+      <img src="img/halo_arch.svg" width="984" height="300" loading="lazy" alt="A four-column block diagram. Sensing on the left: SMS and MMS text and URL and QR text are marked runs today, while voice call, messenger and bank screen are drawn in red and marked designed, not built. Classification in the middle: a rule_only backend with six detectors, 27 pattern groups and 109 compiled patterns, a solar_pro cloud backend chosen at run time, and a red box for a 2.3 billion parameter Korean model running four-bit on the device. Then a category score, benign below 0.35. On the right, a soft full-screen warning marked runs today above two red boxes for alerting a family member and holding a transfer.">
+      <figcaption>The system, with every box saying whether it runs. The red boxes have no
+      implementation behind them, so nothing measured on this page is about any of them. What is
+      running is the rule layer, and it is worth being exact about what that is: six detectors over
+      six scam categories, 27 named groups of cues, 109 compiled patterns. The counts in the
+      diagram are read out of the detector source by the script that draws it, which is why the
+      drawing cannot quietly fall behind the code the way the previous one did.
+      <a class="full" href="img/halo_arch.svg">Open full size &#8599;</a></figcaption>
     </figure>
 
     <figure class="reveal">
-      <img src="img/halo_dataflow.jpg" width="1366" height="800" loading="lazy" alt="A data-flow diagram showing message content remaining inside the phone boundary, with only a risk level crossing out of it">
-      <figcaption>How the data is meant to move. Message content stays on the phone and only a risk
-      level leaves it, which is the entire reason for wanting a small model on the device instead of
-      a cloud call. It is also the claim the running system does not yet honour.
-      <a class="full" href="img/halo_dataflow.jpg">Open full size &#8599;</a></figcaption>
+      <img src="img/halo_dataflow.svg" width="986" height="455" loading="lazy" alt="A sequence diagram across six participants. A shaded region covers the phone, the text held in memory, the classifier and the warning on screen, and is labelled nothing here is ever sent. The message arrives, passes to the classifier, and a category with a score and the rules that fired reaches the screen; the text is dropped after 30 seconds. Only the category, the score and an HMAC-SHA256 of the sender cross to the server. A final dashed red arrow to a family member is marked designed, not built.">
+      <figcaption>Where the boundary is meant to sit. The shaded region is everything that never
+      leaves the phone, and the one arrow that crosses it carries a category, a score and a keyed
+      hash of the sender, with no message text in it. The hash and the holding window in this
+      diagram are read from the serving code and the privacy note. One thing this figure does not
+      show, and the page should: in the prototype the classifier is a server the app calls, so the
+      text does leave the device today. The boundary is the design, not the build.
+      <a class="full" href="img/halo_dataflow.svg">Open full size &#8599;</a></figcaption>
     </figure>
 
     <p class="steps-title">Every version, including one that was announced and never run</p>

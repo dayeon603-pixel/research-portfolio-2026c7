@@ -1,0 +1,176 @@
+{
+  "title": "Every check 올약 runs, in the order it runs them",
+  "cols": [
+    196,
+    196,
+    196,
+    196
+  ],
+  "nodes": [
+    {
+      "id": "in",
+      "col": 0,
+      "row": 0,
+      "span": 2,
+      "kind": "data",
+      "h": 46,
+      "label": "every drug the person takes, from every source, with the conditions they entered"
+    },
+    {
+      "id": "durHits",
+      "col": 0,
+      "row": 1,
+      "span": 2,
+      "label": "National contraindicated pairs",
+      "sub": "식약처 고시 별표1 · 1,130 pairs, 2,102 ingredient keys",
+      "kind": "guard",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "ddi",
+      "col": 0,
+      "row": 2,
+      "span": 2,
+      "label": "Class-pair interactions",
+      "sub": "27 written rules, every pair of drugs tested",
+      "kind": "op",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "triples",
+      "col": 0,
+      "row": 3,
+      "span": 2,
+      "label": "Three-way combinations",
+      "sub": "1 rule, fires only if all three groups are present",
+      "kind": "op",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "durdup",
+      "col": 0,
+      "row": 4,
+      "span": 2,
+      "label": "Same-effect duplicates, gazetted",
+      "sub": "식약처 고시 · 한국의약품안전관리원 효능군중복",
+      "kind": "guard",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "dup",
+      "col": 0,
+      "row": 5,
+      "span": 2,
+      "label": "Same-effect duplicates, by class",
+      "sub": "11 rules over the class of each drug",
+      "kind": "op",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "cross",
+      "col": 2,
+      "row": 1,
+      "span": 2,
+      "label": "Duplicates across sources",
+      "sub": "exists only because every drug carries where it came from",
+      "kind": "state",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "pim1",
+      "col": 2,
+      "row": 2,
+      "span": 2,
+      "label": "Drugs to avoid in older adults",
+      "sub": "한국형 PIM 2018 표1 · 63 ingredients",
+      "kind": "op",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "durelder",
+      "col": 2,
+      "row": 3,
+      "span": 2,
+      "label": "DUR elderly-caution list",
+      "sub": "appends to the card above when one exists, instead of adding a second",
+      "kind": "state",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "pim2",
+      "col": 2,
+      "row": 4,
+      "span": 2,
+      "label": "Condition-dependent criteria",
+      "sub": "한국형 PIM 2018 표2 · 18 conditions, 59 condition-drug matchers",
+      "kind": "op",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "dedupe",
+      "col": 2,
+      "row": 5,
+      "span": 2,
+      "label": "Drop repeats by type and title",
+      "sub": "the only stage that removes a finding",
+      "kind": "data",
+      "subpos": "in",
+      "h": 64
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "durHits"
+    },
+    {
+      "from": "durHits",
+      "to": "ddi"
+    },
+    {
+      "from": "ddi",
+      "to": "triples"
+    },
+    {
+      "from": "triples",
+      "to": "durdup"
+    },
+    {
+      "from": "durdup",
+      "to": "dup"
+    },
+    {
+      "from": "dup",
+      "to": "cross"
+    },
+    {
+      "from": "cross",
+      "to": "pim1"
+    },
+    {
+      "from": "pim1",
+      "to": "durelder"
+    },
+    {
+      "from": "durelder",
+      "to": "pim2"
+    },
+    {
+      "from": "pim2",
+      "to": "dedupe"
+    }
+  ],
+  "notes": [
+    "order and calls read from facility_core.js analyze(); counts read from rules.js, pim_data.js and dur_data.js",
+    "18 gazetted pairs name an ingredient the dictionary cannot resolve and are carried as unresolved, not silently dropped"
+  ]
+}

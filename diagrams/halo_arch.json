@@ -1,0 +1,149 @@
+{
+  "title": "HALO, with what runs today separated from what is drawn",
+  "cols": [
+    168,
+    212,
+    180,
+    180
+  ],
+  "nodes": [
+    {
+      "id": "sms",
+      "col": 0,
+      "row": 0,
+      "label": "SMS and MMS text",
+      "sub": "runs today",
+      "subpos": "in",
+      "h": 56
+    },
+    {
+      "id": "url",
+      "col": 0,
+      "row": 1,
+      "label": "URL and QR text",
+      "sub": "runs today",
+      "subpos": "in",
+      "h": 56
+    },
+    {
+      "id": "other",
+      "col": 0,
+      "row": 2,
+      "kind": "dead",
+      "h": 56,
+      "label": "voice call, messenger, bank screen",
+      "sub": "designed, not built",
+      "subpos": "in"
+    },
+    {
+      "id": "rules",
+      "col": 1,
+      "row": 0,
+      "kind": "guard",
+      "h": 56,
+      "label": "rule_only backend",
+      "sub": "6 detectors, 27 pattern groups, 109 compiled patterns",
+      "subpos": "in"
+    },
+    {
+      "id": "solar",
+      "col": 1,
+      "row": 1,
+      "h": 56,
+      "label": "solar_pro backend",
+      "sub": "cloud, chosen at run time",
+      "subpos": "in"
+    },
+    {
+      "id": "ondev",
+      "col": 1,
+      "row": 2,
+      "kind": "dead",
+      "h": 56,
+      "label": "2.3B Korean model, 4-bit, on device",
+      "sub": "designed, not built",
+      "subpos": "in"
+    },
+    {
+      "id": "score",
+      "col": 2,
+      "row": 1,
+      "kind": "state",
+      "h": 56,
+      "label": "category score",
+      "sub": "benign below 0.35",
+      "subpos": "in"
+    },
+    {
+      "id": "soft",
+      "col": 3,
+      "row": 0,
+      "h": 56,
+      "label": "soft: full-screen warning",
+      "sub": "runs today",
+      "subpos": "in"
+    },
+    {
+      "id": "med",
+      "col": 3,
+      "row": 1,
+      "kind": "dead",
+      "h": 56,
+      "label": "medium: alert a family member",
+      "sub": "designed, not built",
+      "subpos": "in"
+    },
+    {
+      "id": "hard",
+      "col": 3,
+      "row": 2,
+      "kind": "dead",
+      "h": 56,
+      "label": "hard: hold the transfer",
+      "sub": "designed, not built",
+      "subpos": "in"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sms",
+      "to": "rules"
+    },
+    {
+      "from": "url",
+      "to": "rules"
+    },
+    {
+      "from": "other",
+      "to": "ondev"
+    },
+    {
+      "from": "rules",
+      "to": "score"
+    },
+    {
+      "from": "solar",
+      "to": "score"
+    },
+    {
+      "from": "ondev",
+      "to": "score"
+    },
+    {
+      "from": "score",
+      "to": "soft"
+    },
+    {
+      "from": "score",
+      "to": "med"
+    },
+    {
+      "from": "score",
+      "to": "hard"
+    }
+  ],
+  "notes": [
+    "counts read from src/halo/detectors; threshold read from src/halo/serving/backends.py",
+    "red boxes have no implementation behind them and no measurement on this page is about any of them"
+  ]
+}

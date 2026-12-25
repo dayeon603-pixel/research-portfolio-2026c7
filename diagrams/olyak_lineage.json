@@ -1,0 +1,116 @@
+{
+  "title": "Where every rule in the engine comes from",
+  "cols": [
+    186,
+    186,
+    196,
+    150
+  ],
+  "nodes": [
+    {
+      "id": "notice",
+      "col": 0,
+      "row": 0,
+      "kind": "data",
+      "h": 62,
+      "label": "식약처 고시 별표1",
+      "sub": "병용금기 성분 지정 규정, 2022-06-30 기준본",
+      "subpos": "in"
+    },
+    {
+      "id": "paper",
+      "col": 0,
+      "row": 1,
+      "kind": "data",
+      "h": 62,
+      "label": "Kim et al. 2018, Ann Geriatr Med Res",
+      "sub": "Korean consensus list of potentially inappropriate medications",
+      "subpos": "in"
+    },
+    {
+      "id": "extract",
+      "col": 1,
+      "row": 0,
+      "h": 62,
+      "label": "extraction",
+      "sub": "1,130 pairs kept, 8 withdrawn, 18 unresolved",
+      "subpos": "in"
+    },
+    {
+      "id": "digi",
+      "col": 1,
+      "row": 1,
+      "h": 62,
+      "label": "hand digitisation, checked against the paper",
+      "sub": "digitised 2026-07, text compared 2026-08-26",
+      "subpos": "in"
+    },
+    {
+      "id": "build",
+      "col": 2,
+      "row": 0,
+      "h": 62,
+      "label": "build_dur.js",
+      "sub": "dur_data.js, 2,102 ingredient keys",
+      "subpos": "in"
+    },
+    {
+      "id": "buildp",
+      "col": 2,
+      "row": 1,
+      "h": 62,
+      "label": "build_pim.js",
+      "sub": "pim_data.js, 63 ingredients and 18 conditions over 59 matchers",
+      "subpos": "in"
+    },
+    {
+      "id": "engine",
+      "col": 3,
+      "row": 0,
+      "kind": "guard",
+      "h": 150,
+      "label": "the engine, one copy shared by all three apps"
+    },
+    {
+      "id": "test",
+      "col": 0,
+      "row": 2,
+      "span": 4,
+      "kind": "state",
+      "h": 46,
+      "label": "test_engine.js re-derives both generated files from their sources on every run and fails on any drift",
+      "sub": "277 checks, 0 failing",
+      "subpos": "in"
+    }
+  ],
+  "edges": [
+    {
+      "from": "notice",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "build"
+    },
+    {
+      "from": "paper",
+      "to": "digi"
+    },
+    {
+      "from": "digi",
+      "to": "buildp"
+    },
+    {
+      "from": "build",
+      "to": "engine"
+    },
+    {
+      "from": "buildp",
+      "to": "engine"
+    }
+  ],
+  "notes": [
+    "the mapping layer that ties each paper entry to a Korean ingredient name and drug class is mine; the paper does not carry one",
+    "doi 10.4235/agmr.2018.22.3.121"
+  ]
+}
