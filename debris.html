@@ -72,6 +72,20 @@
       <a class="full" href="img/debris_ladder.png">Open full size &#8599;</a></figcaption>
     </figure>
 
+    <figure class="reveal">
+      <img src="img/debris_sweep.png" width="2320" height="819" loading="lazy" alt="Left, nine repair configurations as rows. For each, the clean damage lands near 100 and varies between 99 and 106, while the poison left behind is an open red marker at 3.84 in every single row, annotated as identical throughout. Right, the selection score plotted against clean damage: the nine points fall exactly on a dashed line of damage plus a constant.">
+      <figcaption>The offline sweep that came before any of those submissions, nine configurations
+      across two different repair families and a sixteen-fold range of strength. The red markers
+      are the point. The amount of poison left behind is <em>identical</em> in all nine, to the
+      third decimal, so no setting in either family bought any removal at all; everything that
+      moves is damage to clean detections. The right panel is the consequence. The score used to
+      pick between them is the damage plus that fixed constant, which is to say the search had been
+      ranking harm the whole time and could not have found a better repair if one existed. This is
+      why the work moved to deciding <em>which detections to keep</em> instead of trying to unlearn
+      harder.
+      <a class="full" href="img/debris_sweep.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
     <div class="col">
       <p><span class="lab">The control is the part that carries the result.</span> Ranking
       detections by how real an ensemble of unlearned models thinks they are, and keeping 617,

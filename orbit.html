@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>12 A bot, and eleven ideas that lost to it &middot; Dayeon Kang</title>
+<title>12 A bot, and seven ideas that lost to it &middot; Dayeon Kang</title>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/confidential.css?v=4">
@@ -32,7 +32,7 @@
     <div class="phead">
       <div class="pnum" aria-hidden="true">12</div>
       <div>
-        <h2><span class="vh">12 </span>A bot, and eleven ideas that lost to it</h2>
+        <h2><span class="vh">12 </span>A bot, and seven ideas that lost to it</h2>
         <p class="psub">A rollout player for a continuous-space strategy game, and what a shared bug does to a test</p>
       </div>
     </div>
@@ -74,11 +74,14 @@
       <img src="img/orbit_rates.jpg" width="2334" height="1227" loading="lazy" alt="A horizontal bar chart of seven alternatives' win rates against the rollout bot: active defence 44 per cent, opponent modelling 38, self-play 27, learned value function 0 to 12, two-ply minimax 10, cloned policy network 6, funnelling 5, all of them left of a dashed line marking 50 per cent parity.">
       <figcaption>Nothing reaches the dashed line. The self-play row is the one worth looking at,
       because inside its own training loop it was winning; 27&nbsp;per&nbsp;cent is what it scored
-      against real opponents, who did not share its flaw.
+      against real opponents, who did not share its flaw. One caveat belongs on this chart and not
+      in a footnote: the harness that produced these rates printed them and saved nothing, so these
+      seven numbers survive only in my notes and cannot be recomputed from this repository. The
+      figure below is the part that can.
       <a class="full" href="img/orbit_rates.jpg">Open full size &#8599;</a></figcaption>
     </figure>
 
-    <p class="steps-title">Seven of the alternatives, each measured against the rollout bot before being dropped</p>
+    <p class="steps-title">Every alternative, each measured against the rollout bot before being dropped</p>
     <ol class="steps">
       <li class="fail"><span class="h">Active defence</span><span class="v">win rate 44 %</span>Lost to the plain rollout bot.<span class="chip no r">Dropped</span></li>
       <li class="fail"><span class="h">Funnelling</span><span class="v">win rate 5 %</span>Lost badly.<span class="chip no r">Dropped</span></li>
@@ -98,9 +101,21 @@
       losses; the three-in-eleven above is the first eleven.</p>
     </div>
 
+    <figure class="reveal">
+      <img src="img/orbit_replays.png" width="2280" height="800" loading="lazy" alt="Left, one row per saved replay. Each row joins the most planets the best opponent ever held to the most this bot ever held, with the bot drawn black where it won and red where it lost. Every win is a row where the bot is to the right of the opponent and every loss is a row where it is to the left, several of them by twenty planets or more. Right, a bar at 0.35 with a 95 per cent interval from 0.17 to 0.59, against a dashed line at even.">
+      <figcaption>The record, recomputed from the replay files by a script, scored by the same rule
+      the competition uses. The left panel is the useful one. Every game this bot won is a game
+      where it held more planets than anyone else at some point, and every game it lost is a game
+      where it did not, several by more than twenty. That is the hoarding flaw drawn from the
+      outside: the bot banks ships instead of taking ground, and an opponent who does not do the
+      same simply takes the map. The interval on the right runs from 0.17 to 0.59, which is what
+      seventeen games buys and the reason none of this is stated more strongly.
+      <a class="full" href="img/orbit_replays.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
     <div class="absent"><span class="k">Honest status</span>Measured: a rollout bot from about 510
     to the low 800s, with the simulator parity verified to step 49 of a comet-free prefix, and
-    eleven alternatives measured and rejected against it. <b>Not on record:</b> any placement, and
+    seven alternatives measured and rejected against it. <b>Not on record:</b> any placement, and
     no result file behind the two disagreeing rating comments.</div>
 
   </div>
