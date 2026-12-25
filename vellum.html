@@ -56,13 +56,19 @@
     </div>
 
     <figure class="reveal">
-      <img src="img/vellum_ladder.png" width="1700" height="600" loading="lazy" alt="Two panels of normalised fidelity: against percentage of connections deleted weakest first, and against size reduction on a log axis. Both curves stay near 1.0 and bend only slightly below a dotted line at 0.9 at the far right">
-      <figcaption>The degradation ladder on the whole fly brain, deleting the weakest connections
-      first with exact weights kept for what remains. Three seeds lie on top of one another. What
-      matters here is what is <em>absent</em>: there is no cliff, so there is no natural place where
-      the wiring stops being compressible. Drawn by a script from
-      <code>results/m0_flywire_ladder/m0_flywire_ladder.json</code>.
-      <a class="full" href="img/vellum_ladder.png">Open full size &#8599;</a></figcaption>
+      <img src="img/vellum_pipeline.svg" width="1080" height="296" loading="lazy" alt="Three blocks left to right, transcription, pruning and log-clip, each annotated with the number of connections and bits remaining: 14,687,178 connections and 969,353,748 bits, then 95 per cent pruned to 734,359 connections and 48,467,694 bits, then two log-clip bits at 26,670,780 bits.">
+      <figcaption>The record, stage by stage, with the quantity carried at each one counted from the
+      result files, not estimated. The final column is 36.3 times below the full edge list.
+      <a class="full" href="img/vellum_pipeline.svg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <img src="img/vellum_m0.svg" width="1080" height="434" loading="lazy" alt="Two panels of normalised M0 fidelity against the fraction of connections pruned. Panel a, the 448-neuron worm over ten seeds with log-clip at four and two bits. Panel b, FlyWire at 127,400 neurons over three seeds with log-clip at four, two and one bits. A dotted line marks 0.9; every curve except one-bit log-clip stays above it until the far right.">
+      <figcaption>The gate on both organisms, pruning weakest connections first and then quantising
+      what survives. Three seeds lie on top of one another on the fly. What matters is what is
+      <em>absent</em>: there is no cliff, so there is no natural place where the wiring stops being
+      compressible. One-bit log-clip is the one code that never reaches the line.
+      <a class="full" href="img/vellum_m0.svg">Open full size &#8599;</a></figcaption>
     </figure>
 
     <div class="col">
@@ -87,6 +93,15 @@
       <li class="fail"><span class="h">Signed connection list alone</span><span class="v">0.384 unpruned</span>Falls to 0.068 once the signs are removed, so the signs carry most of it.<span class="chip no r">Lost</span></li>
     </ol>
 
+    <figure class="reveal">
+      <img src="img/vellum_ladder_svg.svg" width="1080" height="318" loading="lazy" alt="Three panels of fidelity against compression ratio below the full edge list. Panel a, the worm, with the pruning and log-clip frontier above open markers for the mirror-mean rules at equal bits. Panel b, FlyWire, with the frontier above cell-type-pair means and a shuffled-label control. Panel c, later FlyWire records against the frontier with three-seed standard deviations as error bars.">
+      <figcaption>Every structural prior plotted where it belongs, against the plain
+      prune-and-quantise frontier at equal size. Each one sits above its own scrambled control,
+      which is what makes it tempting, and each one sits below the frontier, which is what settles
+      it. Panel c carries the later records with the three-seed spread as error bars.
+      <a class="full" href="img/vellum_ladder_svg.svg">Open full size &#8599;</a></figcaption>
+    </figure>
+
     <div class="col">
       <p><span class="lab">The result that changed the question.</span> In December the proxy was
       checked against the things it is supposed to predict. A published whole-brain spiking model of
@@ -98,6 +113,28 @@
       touch-dependent direction entirely, which is the behaviour the original reproduces in six
       seeds out of six.</p>
 
+    </div>
+
+    <figure class="reveal">
+      <img src="img/vellum_behaviour.svg" width="1080" height="308" loading="lazy" alt="Three panels against compression ratio. Panel a, the firing rate of descending neuron aDN1 under Johnston's organ drive, with horizontal lines at 14.06 and 32.81 hertz and the original marked as a black circle at 23.43. Panel b, the left minus right rate difference of DNa02 during walking. Panel c, the change in body heading while walking.">
+      <figcaption>What the record costs where it is supposed to matter. Each point is a record
+      driven through a published whole-brain spiking model, with the body walked in a physics
+      simulation, averaged over thirty trials. The black circle is the intact connectome. These are
+      simulated readings on a real connectome, not an animal: no fly was measured anywhere in this
+      work.
+      <a class="full" href="img/vellum_behaviour.svg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal">
+      <img src="img/vellum_precision.svg" width="880" height="662" loading="lazy" alt="Four panels of tolerance to error in the stored connection strengths. The upper two show the aDN1 firing rate against a coefficient of variation from 0.02 to 0.3, with a line at 14.06 hertz. The lower two show the fraction of four draws meeting every requirement. A dashed vertical line marks a realistic coefficient of variation of 0.21.">
+      <figcaption>How precisely the record has to store each strength before the behaviour it
+      rebuilds stops holding. The dashed line is the error a realistic reading would carry. The
+      fractions move in steps of a quarter because each point is four draws, which is the honest
+      resolution of this measurement and not a smooth curve.
+      <a class="full" href="img/vellum_precision.svg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col">
       <p><span class="lab">So the headline is a pair, not a number.</span> 36.3 times smaller passes
       the proxy and loses the behaviour. The smallest record that keeps the behaviour costs 18.0
       times. The question stopped being how small the record can be and became what the record has

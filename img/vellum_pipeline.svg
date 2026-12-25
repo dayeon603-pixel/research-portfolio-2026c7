@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="438.48pt" height="119.736pt" viewBox="0 0 438.48 119.736" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 119.736 
+L 438.48 119.736 
+L 438.48 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 12.78 95.904 
+L 124.38 95.904 
+L 124.38 23.832 
+L 12.78 23.832 
+z
+" clip-path="url(#p7212ea746d)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 126.37782 59.868 
+Q 143.906801 59.868 160.317749 59.868 
+" clip-path="url(#p7212ea746d)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 155.517749 57.468 
+L 160.317749 59.868 
+L 155.517749 62.268 
+z
+" clip-path="url(#p7212ea746d)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 163.44 95.904 
+L 275.04 95.904 
+L 275.04 23.832 
+L 163.44 23.832 
+z
+" clip-path="url(#p7212ea746d)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 277.03782 59.868 
+Q 294.566801 59.868 310.977749 59.868 
+" clip-path="url(#p7212ea746d)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 306.177749 57.468 
+L 310.977749 59.868 
+L 306.177749 62.268 
+z
+" clip-path="url(#p7212ea746d)" style="stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 314.1 95.904 
+L 425.7 95.904 
+L 425.7 23.832 
+L 314.1 23.832 
+z
+" clip-path="url(#p7212ea746d)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="68.58" y="38.512237" transform="rotate(-0 68.58 38.512237)">Transcription</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="68.58" y="57.918762" transform="rotate(-0 68.58 57.918762)">14,687,178 connections</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="68.58" y="72.333162" transform="rotate(-0 68.58 72.333162)">969,353,748 bits</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="219.24" y="38.477081" transform="rotate(-0 219.24 38.477081)">Pruning</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="219.24" y="57.918762" transform="rotate(-0 219.24 57.918762)">734,359 connections</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="219.24" y="72.333162" transform="rotate(-0 219.24 72.333162)">48,467,694 bits</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="369.9" y="38.477081" transform="rotate(-0 369.9 38.477081)">Log-clip</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="369.9" y="57.918762" transform="rotate(-0 369.9 57.918762)">734,359 connections</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="369.9" y="72.333162" transform="rotate(-0 369.9 72.333162)">26,670,780 bits</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="369.9" y="86.747562" transform="rotate(-0 369.9 86.747562)">36.3x below full</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7212ea746d">
+   <rect x="7.2" y="7.2" width="424.08" height="105.336"/>
+  </clipPath>
+ </defs>
+</svg>

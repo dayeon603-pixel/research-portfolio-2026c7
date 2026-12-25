@@ -96,10 +96,10 @@
     </div>
 
     <figure class="reveal">
-      <img src="img/nemo_mixer.svg" width="918" height="368" loading="lazy" alt="A block diagram of the Mamba-2 mixer: RMSNorm into in_proj, which projects 2688 to 10304 and splits into gate, xBC and dt, then one fused kernel call, then a residual add. A second box lists the weight tensors handed to the kernel as values rather than called as modules, including out_proj.weight, and a third box below it marks a LoRA adapter on out_proj as receiving no gradient.">
+      <img src="img/nemo_mixer.svg" width="1080" height="433" loading="lazy" alt="A block diagram of the Mamba-2 mixer: RMSNorm into in_proj, which projects 2688 to 10304 and splits into gate, xBC and dt, then one fused kernel call, then a residual add. A second box lists the weight tensors handed to the kernel as values and never called as modules, including out_proj.weight, and a third box below it marks a LoRA adapter on out_proj as receiving no gradient.">
       <figcaption>The training path of the mixer. One call, <code>mamba2_split_conv1d_scan_combined</code>,
       does the convolution, the scan, the gated norm and the output projection, and it takes
-      <code>out_proj.weight</code> as a value rather than calling the module that owns it. Every
+      <code>out_proj.weight</code> as a value, and never calls the module that owns it. Every
       shape here is computed from the published configuration.
       <a class="full" href="img/nemo_mixer.svg">Open full size &#8599;</a></figcaption>
     </figure>
@@ -167,13 +167,13 @@ max_delta = (on - off).abs().max().item()
       <p><span class="lab">And it has a hole, which I found writing this page.</span> The probe
       fires only when <i>every</i> target misses. One of the seven targets I configured,
       <code>gate_proj</code>, matched nothing at all, while the other six matched and kept the
-      check green. Checking the configuration afterwards, the reason is structural rather than
+      check green. Checking the configuration afterwards, the reason turns out to be structural, not
       accidental: this model's feed-forward activation is <code>relu2</code>, so its experts carry
       only <code>up_proj</code> and <code>down_proj</code> and there is no gated branch for a
       <code>gate_proj</code> to live on. I had copied a target list from a gated architecture
       without asking whether this one had the module. A configured target that quietly contributes
       nothing is the same class of defect the guard was built for, one level down, and the fix is
-      to assert per target rather than in aggregate. It is not written yet.</p>
+      to assert per target instead of in aggregate. It is not written yet.</p>
 
       <h3 class="shead">Step 6. Build training data with no label noise</h3>
 
