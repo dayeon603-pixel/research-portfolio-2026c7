@@ -72,21 +72,44 @@
       <li class="fail"><span class="h">Interval coverage</span><span class="v">required at least 80 %</span>Came back at 86 %, and it is meaningless, because the interval was wide enough to cover almost anything.<span class="chip no r">Pass, and empty</span></li>
     </ol>
 
+    <figure class="reveal">
+      <img src="img/synaptic_holdout.png" width="1280" height="760" loading="lazy" alt="Ethiopia 2018 to 2023: a black observed line of GDP per capita rising gently, a blue hindcast line rising far faster above it, and a pale 90 per cent band that widens until it spans from below the observed line to well above the hindcast">
+      <figcaption>The first test drawn out year by year. The black line is what happened, the blue
+      line is what the model said from a 2017 start, and the pale band is its 90&nbsp;per&nbsp;cent
+      interval. The error grows from 4.5&nbsp;per&nbsp;cent in the first year to 37.7 in the sixth,
+      averaging the 19.2 the gate was failed on, and the band ends up 98.8&nbsp;per&nbsp;cent as
+      wide as the value it is meant to bound, which is why the coverage condition passing means
+      nothing. These are years that had already happened when the model ran, so this is a hindcast
+      and not a forecast. Drawn by <code>scripts/make_portfolio_figures.py</code>; the calibration
+      file it reads is held locally and is not in version control.
+      <a class="full" href="img/synaptic_holdout.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
     <div class="col">
       <p><span class="lab">The second test, and the baseline that beat it.</span> A second test was
       registered in December against two more recent years, with the predictions hashed and the hash
       committed before any value from those years was downloaded. The power was stated in the
       registration in advance: around twenty observations, so a pass would be weak evidence and a
-      failure would be informative. The structural model was required to beat a random walk. It did
-      not.</p>
+      failure would be informative. Three conditions had to hold together: pooled error under
+      8&nbsp;per&nbsp;cent, interval coverage of at least 80&nbsp;per&nbsp;cent, and an error no
+      worse than a trend baseline that uses nothing but the past level. The first two held, at
+      2.963&nbsp;per&nbsp;cent and 86.4. The third did not: the trend came back at
+      1.999&nbsp;per&nbsp;cent, so the structure cost accuracy instead of adding it. An AR(1)
+      model was scored alongside as a comparison and beat both at 1.782, which was not part of the
+      registered gate and does not soften the one that failed.</p>
     </div>
 
     <figure class="reveal">
-      <img src="img/synaptic_d007.png" width="1700" height="700" loading="lazy" alt="A bar comparison of three models: the structural model against a trend baseline and an autoregressive baseline, with the structural model showing the largest error and the lowest interval coverage">
-      <figcaption>The structural model against two baselines that know nothing about electricity,
-      schooling or the internet. It is beaten by both, and its interval is the one that holds least
-      often. Drawn by a script from <code>data/processed/d007_result.json</code>.
-      <a class="full" href="img/synaptic_d007.png">Open full size &#8599;</a></figcaption>
+      <img src="img/synaptic_errors.png" width="1280" height="760" loading="lazy" alt="Absolute error of the growth ratio for eleven countries at two horizons, one dot a country, three models side by side with a horizontal bar for each pooled mean and a dashed 8 per cent pass line well above every bar">
+      <figcaption>Every country's own error, at one year ahead and two, for the structural model,
+      the trend baseline it had to beat and the AR(1) comparison. One dot is one country; the bar
+      is the pooled mean. All three sit far under the 8&nbsp;per&nbsp;cent line, which is why that
+      condition passed and tells you nothing. The condition that mattered is the gap between the
+      blue bar and the orange one, and it runs the wrong way at both horizons: 1.694 against 1.103
+      at one year, 4.233 against 2.895 at two. Errors only; no level is drawn anywhere. Drawn by
+      <code>scripts/make_portfolio_figures.py</code>; the result file it reads is held locally and
+      is not in version control.
+      <a class="full" href="img/synaptic_errors.png">Open full size &#8599;</a></figcaption>
     </figure>
 
     <div class="col">
@@ -112,7 +135,7 @@
 
     <div class="absent"><span class="k">Honest status</span>Measured: a structural model
     pre-registered and tested twice on data it had never seen, failing both times, at 19.2&nbsp;percent
-    against an 8&nbsp;percent gate in the first and losing to a random walk in the second, with a
+    against an 8&nbsp;percent gate in the first and losing to a trend baseline in the second, with a
     rolling check showing every model's intervals too narrow and the structural one worst at every
     horizon. Built: a tested simulator that will not state a future level, and a fact desk that
     checks drafts against the data. Spent: both clean windows, so any revision needs a third test on

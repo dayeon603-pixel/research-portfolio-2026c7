@@ -185,6 +185,39 @@
     <a class="full" href="media/vellum_steps.gif">Full size &#8599;</a></figcaption>
   </figure>
 
+  <h3 class="shead">The brain the measurement is about</h3>
+
+  <p>Everything above is a scatter plot, which is the right way to measure the thing and a poor
+  way to see it. So here is the same connectome rendered where the neurons actually are. The
+  first clip is a published spiking model run on FlyWire v630 positions: a sugar input enters,
+  spreads, and reaches the MN9 motor neuron, whose firing rate builds in the inset against the
+  84&nbsp;Hz the intact network produces. 106,214 neurons sit in the shell and 330 of them fire in
+  this run.</p>
+
+  <figure class="reveal widefig">
+    <video src="media/vellum_flybrain.mp4" width="1440" height="712" controls muted loop playsinline preload="metadata" poster="img/vellum_flybrain_poster.jpg"></video>
+    <figcaption>One run of the spiking model on the real connectome, sixteen seconds. The
+    translucent shell is an isosurface fitted to the neuron positions, every coloured point is a
+    neuron at its own coordinates, and the inset is the MN9 rate against the intact line. A
+    simulation on a published connectome, not a recording from an animal. Rendered by
+    <code>scripts/make_brain_demo_v5.py</code>.</figcaption>
+  </figure>
+
+  <p>The second clip is the claim itself, put the hardest way I could put it. Two copies of the
+  same brain run side by side. On the left, one in ten connections is cut at random and MN9 goes
+  silent. On the right, the weakest nine in ten are thrown away and only the strongest tenth is
+  kept, and MN9 still answers at 80.4&nbsp;Hz against 84 intact. The left panel is a single draw
+  at seed 0, so it is an illustration of the mechanism and not an estimate of how often a random
+  cut kills the response; the distribution behind that lives in the scatter plots above.</p>
+
+  <figure class="reveal widefig">
+    <video src="media/vellum_pruning_compare.mp4" width="1440" height="810" controls muted loop playsinline preload="metadata" poster="img/vellum_pruning_poster.jpg"></video>
+    <figcaption>Random tenth cut against strongest tenth kept, the same spiking model on both
+    sides. Keeping ninety per cent fewer connections costs 3.6&nbsp;Hz; cutting ten per cent of
+    them at random costs all of it. A simulation on a published connectome. Rendered by
+    <code>scripts/make_brain_demo_v5.py</code>.</figcaption>
+  </figure>
+
   <p class="tl"><b>The record.</b> September to December 2026, sole investigator, on public
   connectome releases. Both falsifications were run after the compression result and are reported
   because they were run, not because they were expected.</p>
