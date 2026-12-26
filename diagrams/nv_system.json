@@ -1,0 +1,140 @@
+{
+  "title": "The decoding path: facial muscle activity to text",
+  "cols": [
+    152,
+    162,
+    164,
+    172,
+    160
+  ],
+  "nodes": [
+    {
+      "id": "emg",
+      "label": "Facial sEMG",
+      "kind": "data",
+      "col": 0,
+      "row": 1,
+      "sub": "8 channels at 1000 Hz",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "bp",
+      "label": "Band-pass 20\u2013450 Hz",
+      "col": 1,
+      "row": 1,
+      "sub": "Butterworth, order 4",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "fr",
+      "label": "Frame 40 ms, hop 10 ms",
+      "col": 2,
+      "row": 1,
+      "sub": "100 frames a second",
+      "subpos": "in",
+      "h": 64
+    },
+    {
+      "id": "td",
+      "label": "TD5 descriptors, per channel",
+      "col": 3,
+      "row": 1,
+      "sub": "log_rms, log_mav, log_wl, zc, ssc",
+      "subpos": "in",
+      "h": 72
+    },
+    {
+      "id": "enc",
+      "label": "Encoder",
+      "col": 4,
+      "row": 1,
+      "sub": "temporal convolutions\n+ channel self-attention",
+      "subpos": "in",
+      "h": 76
+    },
+    {
+      "id": "mel",
+      "label": "Predicted log-mel",
+      "kind": "data",
+      "col": 4,
+      "row": 2,
+      "sub": "80 bins, the shape Whisper expects",
+      "subpos": "in",
+      "h": 66
+    },
+    {
+      "id": "dec",
+      "label": "Whisper base.en decoder",
+      "col": 3,
+      "row": 2,
+      "sub": "fine-tuned full, not frozen",
+      "subpos": "in",
+      "h": 66
+    },
+    {
+      "id": "txt",
+      "label": "Text",
+      "kind": "data",
+      "col": 2,
+      "row": 2,
+      "sub": "open vocabulary",
+      "subpos": "in",
+      "h": 66
+    },
+    {
+      "id": "unit",
+      "label": "Auxiliary HuBERT-unit head",
+      "kind": "dead",
+      "col": 4,
+      "row": 0,
+      "sub": "100 k-means clusters, layer 6\nloss weight 0.5\nmoved WER by 0.0005",
+      "subpos": "in",
+      "h": 76
+    }
+  ],
+  "edges": [
+    {
+      "from": "emg",
+      "to": "bp"
+    },
+    {
+      "from": "bp",
+      "to": "fr"
+    },
+    {
+      "from": "fr",
+      "to": "td"
+    },
+    {
+      "from": "td",
+      "to": "enc",
+      "label": "40 x T"
+    },
+    {
+      "from": "enc",
+      "to": "unit",
+      "style": "dashed"
+    },
+    {
+      "from": "enc",
+      "to": "mel",
+      "label": "L1 loss",
+      "side": "top"
+    },
+    {
+      "from": "mel",
+      "to": "dec"
+    },
+    {
+      "from": "dec",
+      "to": "txt",
+      "label": "text CE",
+      "side": "top"
+    }
+  ],
+  "notes": [
+    "Framing and band limits read from FrameTDConfig; feature names from the TD5 tuple; model and loss weights from the run's own result file."
+  ]
+}

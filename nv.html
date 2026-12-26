@@ -63,12 +63,25 @@
     </ol>
 
     <figure class="reveal">
-      <img src="img/nv_ladder.jpg" width="1700" height="651" loading="lazy" alt="Horizontal bar chart of word error rate across seven training runs, with the two interventions that did not move it and the frontend change that did">
-      <figcaption>Each bar is a separate training run evaluated on the same held-out speakers, with
-      every value read from the results files in the repository when the figure is drawn. The bottom
-      bar is the ceiling: what the same decoder scores when it is handed clean audio in place of
-      muscle signals, which is how far the frontend still has to travel.
-      <a class="full" href="img/nv_ladder.jpg">Open full size &#8599;</a></figcaption>
+      <img src="img/nv_ablation.png" width="2400" height="900" loading="lazy" alt="A dot plot of word error rate for six systems on one axis. Frozen Whisper at 1.000 and character CTC at 0.947 sit at the right. Three arrows leave the end-to-end system at 0.634: a red one up to 0.802 for the larger decoder, a grey one down to 0.6335 for the auxiliary unit head, and a heavy black one across to 0.407 for the forty-dimensional frontend. A dashed line at 0.126 marks the oracle.">
+      <figcaption>Every system on one axis, each one a separate training run on the same corpus with
+      the same random split and the same decode budget, so the ordering is controlled. Three arrows
+      leave the end-to-end system: the larger decoder went the wrong way, the auxiliary head moved
+      the fourth decimal place, and the frontend moved the first. The dashed line is not a system.
+      It is the same decoder handed the true mel in place of a predicted one, so it measures how much
+      of what remains is the frontend's to recover. Drawn by
+      <code>figs/nv_ablation.py</code>, which reads every value out of the run's own result file.
+      <a class="full" href="img/nv_ablation.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal widefig">
+      <img src="img/nv_system.svg" width="1062" height="362" loading="lazy" alt="A block diagram of the decoding path. Facial sEMG at eight channels and 1000 hertz goes through a 20 to 450 hertz band-pass, 40 millisecond framing at a 10 millisecond hop, and five time-domain descriptors per channel, into an encoder. The encoder produces an 80-bin predicted log-mel under an L1 loss, which a fine-tuned Whisper base.en decoder reads under a cross-entropy loss to produce text. An auxiliary HuBERT-unit head hangs off the encoder, drawn in red as the branch that did nothing.">
+      <figcaption>The whole path, with the two places a loss is applied. The band limits, the window
+      and the hop are read out of <code>FrameTDConfig</code> in the repository when the figure is
+      drawn, and the five descriptor names out of the <code>TD5</code> tuple beside it, so the
+      drawing cannot drift from the code. The red branch is the auxiliary head, drawn where it
+      attaches and labelled with what it was worth.
+      <a class="full" href="img/nv_system.svg">Open full size &#8599;</a></figcaption>
     </figure>
 
     <figure class="reveal">
@@ -86,11 +99,13 @@
     <figure class="reveal widefig">
       <img src="img/nv_transcribe_sim.gif" width="1240" height="660" loading="lazy" alt="Animated replay of the decoding pipeline: a real eight-channel surface-EMG trace at the top, a read-head sweeping across it, the surface-EMG to TD5-features to Whisper-decoder pipeline below, and the decoded sentence appearing word by word, ending with its two substitution errors marked against the reference">
       <figcaption>A replay of the decoding pipeline on recorded corpus data. The surface-EMG trace is a
-      real eight-channel recording and the decoded sentence is the model's real output on a held-out
-      utterance, revealed in reading order and ending with its two substitution errors marked against
-      the reference. It is a software replay, not a live device, and the trace and the sentence are
-      shown together to convey the pipeline rather than as one matched recording. Substitutions like
-      these are 78&nbsp;percent of all errors, and the average word error on the held-out set is 0.407.
+      real eight-channel recording and the sentence is a real corpus utterance, revealed in reading
+      order with its substitutions marked against the reference. It is a software replay and not a
+      live device, and the trace and the sentence are shown together to convey the pipeline instead
+      of as one matched recording. The 0.407 it quotes is measured on a random split of the corpus
+      held out from training, which is a weaker test than a speaker the model has never heard: the
+      cross-session number further down is the one that says what happens when the conditions
+      change.
       <a class="full" href="img/nv_transcribe_sim.gif">Open full size &#8599;</a></figcaption>
     </figure>
 
@@ -101,32 +116,75 @@
     its own hardware validation, its own clinical supervision and its own approvals, and none of that
     has started.</div>
 
-    <p><span class="lab">Where it holds and where it breaks.</span> The frontend comparisons above
-    are controlled. The same frozen decoder, the same seed, the same train and test split and the
-    same corpus sit behind every bar, and only one thing changes at a time, so the drop from 0.634 to
-    0.407 isolates the frontend and nothing else. These are the study's control conditions: they are
-    what let the phoneme route, the larger decoder and the auxiliary task be read as the changes that
-    did not move the error and the frontend as the one that did. The harder test is a change of
-    condition. Fitted once and then read on a later session, the word error rate returns to about
-    0.97, and across that gap voiced and silent articulation are not statistically distinguishable
-    (unpaired test, p&nbsp;=&nbsp;0.48). This study does not find that accuracy is kept across
-    conditions. It finds the opposite and names it: the decoder generalises within a session and
-    collapses across sessions, so session-to-session repositioning of the electrodes, rather than
-    electrode material or channel count, is the barrier the next version has to clear. The
-    high-density montage is built around that one finding, fixing each electrode's geometry against
-    the face so the signal a user is calibrated against is the signal the device later reads.</p>
+    <p><span class="lab">Where it holds and where it breaks.</span> The frontend comparison is
+    controlled. The same corpus, the same random split, the same decoder size and the same decode
+    budget sit behind 0.634 and 0.407, and one thing changes between them, so the drop isolates the
+    frontend. The decoder is fine-tuned in both, which matters: left frozen it reads nothing at all
+    and scores 1.000. Those controls are what let the character-CTC route, the larger decoder and the
+    auxiliary unit head be read as the changes that did not move the error, and the frontend as the
+    one that did.</p>
 
-    <figure class="reveal">
-      <img src="img/nv_conditions.jpg" width="1700" height="530" loading="lazy" alt="Horizontal bar chart of word error rate by condition: 0.407 within one session and 0.972 across sessions, with a dashed line marking the 0.126 audio-to-text floor">
-      <figcaption>The same model and frontend, read two ways. Within a session the word error is 0.407.
-      Fitted once and read on a later session it is 0.972, almost back to where the unaltered pipeline
-      began and far above the 0.126 a perfect frontend would reach. The gap, rather than the
-      within-session number, is the honest state of the work and the reason the high-density montage
-      exists.</figcaption>
+    <p>The harder test is a change of condition, and there the picture is different. A model fitted
+    on six sessions and then read on a seventh it has never seen returns to about 0.97, and that
+    model is the from-scratch CTC decoder, not the one that scores 0.407, so the two numbers are not
+    the same system read two ways. Across that session gap, voiced and silent articulation are not
+    separable: 0.972 with a bootstrap interval of 0.967 to 0.977 against 0.975 with 0.969 to 0.981.
+    This study does not find that accuracy survives a change of conditions. It finds the opposite and
+    names it. The barrier is the electrodes going back on in a slightly different place, and not the
+    electrode material, the channel count or the absence of voicing. The high-density montage is
+    built around that one finding, fixing each electrode's geometry against the face so the signal a
+    user is calibrated against is the signal the device later reads.</p>
+
+    <figure class="reveal widefig">
+      <img src="img/nv_floor.png" width="2640" height="860" loading="lazy" alt="Three panels. In the first, two light-regularisation runs at 0.896 and 0.925 with bootstrap intervals, and a heavy-regularisation run at 1.000 drawn in red because it never fit the training set. In the second, voiced at 0.972 and silent at 0.975 on one unseen session, with intervals that overlap almost entirely. In the third, two adaptation curves against the number of utterances used to adapt, both staying at or above the no-adaptation line.">
+      <figcaption>Three separate studies went looking for the same floor from three directions, and
+      none of them moved it. Adding regularisation made the error worse, and the heavy condition
+      never fit the training data at all, so the limit is not a gap that regularisation closes.
+      Silence costs nothing that speaking aloud does not also cost. And fine-tuning on up to forty
+      utterances from the unseen session, by either recipe, never beats simply not adapting. Bars are
+      95&nbsp;percent bootstrap intervals. Together they say the limit is the scale of the data: one
+      speaker, and a few hundred to a few thousand utterances.
+      <a class="full" href="img/nv_floor.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <figure class="reveal widefig">
+      <img src="img/nv_trajectory.png" width="2400" height="880" loading="lazy" alt="Two panels of training curves. In each, a black curve of word error from the predicted mel runs nearly flat while a lower tan curve for the same decoder reading the true mel drifts upward, and the shaded area between them is labelled with what the mel prediction still costs. The right panel shades a mel warm-up phase and adds a dotted rising validation cross-entropy curve.">
+      <figcaption>What the two runs did while they trained. The flat black curve is the point: after
+      the first few evaluations the decoder stops improving, and the validation cross-entropy in the
+      right-hand panel rises while it stays flat, which is a single speaker being memorised. The tan
+      curve is the same decoder reading the true mel, and it drifts the wrong way as training goes
+      on, because a decoder being taught to read a predicted mel is slowly giving up its acoustic
+      prior. The shaded band between the two is the part of the error the frontend still owns.
+      <a class="full" href="img/nv_trajectory.png">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p><span class="lab">The part that decides whether a device may speak.</span> A model this far
+    from correct is not the deployable thing. What makes it safe to carry one is knowing when it
+    should keep quiet, so the question I measured next is whether its own confidence can be trusted
+    to decide that. It cannot, and by a wide margin. The within-session decoder states an average
+    confidence of 0.919 while it is about 7&nbsp;percent accurate, an expected calibration error of
+    0.819; the cross-session one states 0.880 at about 3&nbsp;percent accurate. Temperature scaling
+    fixes the number, pulling held-out calibration error to 0.041 and 0.009, but it is monotonic, so
+    it makes the confidence honest without making it sharper. Then the gate: speak above a
+    threshold, abstain below it. Fitted on one half and tested on the other, the within-session gate
+    abstains on the entire test half and the cross-session gate speaks on one utterance in 111 and
+    is wrong about it. Both fail safe. That is the right behaviour and it is also the verdict: at
+    this accuracy there is no threshold at which a device should open its mouth.</p>
+
+    <figure class="reveal widefig">
+      <img src="img/nv_calibration.png" width="2360" height="919" loading="lazy" alt="Two panels. The left is a reliability diagram where every confidence bin sits near zero accuracy, far below the diagonal, with the bin counts marked. The right is a risk-coverage curve for both models, staying near the top of the plot across the whole coverage range and never approaching the marked 0.30 risk ceiling.">
+      <figcaption>Left, what a stated confidence was worth. Every bin sits on the floor, including
+      the one holding 37 of the 50 within-session utterances at a mean confidence of 0.979. Right,
+      the question a device actually has to answer: if it only speaks when it is sure, how wrong is
+      it still? The curves never come down to the risk ceiling they were asked to hold. The one
+      point near zero coverage that touches the floor rests on a single utterance, which is marked,
+      because a safety threshold chosen off one example is not a safety threshold. Both panels are
+      drawn by <code>figs/nv_calibration.py</code> from the two calibration result files.
+      <a class="full" href="img/nv_calibration.png">Open full size &#8599;</a></figcaption>
     </figure>
 
     <p><span class="lab">The idea that would make it a product, not a demo.</span> A communication
-    aid should get better the more one person uses it, and it should stay silent rather than speak a
+    aid should get better the more one person uses it, and it should stay silent instead of speaking a
     word it is not sure of. The plan is a correction loop. The decoder reports a calibrated
     confidence, withholds the words it is unsure of and asks for a quick confirmation, and each
     confirmation becomes a labelled example that fine-tunes a model for that one person. The
@@ -137,7 +195,6 @@
     adaptation did not rescue the weak single-speaker model. So the correction loop is the design
     direction and the thesis, measured so far only by the frontend result above. It is not a claim
     that the device already improves with use or is safe to speak.</div>
-  </div>
 
   <h3 class="shead">The whole path, electrode to text</h3>
 
@@ -159,7 +216,7 @@
 
   <h3 class="shead">Multilingual and wireless, honestly</h3>
   <p><span class="lab">Multilingual.</span> Nothing in the pipeline is tied to English. The frontend
-  encodes muscle activation, which is physics rather than phonology, and the Whisper decoder behind it
+  encodes muscle activation, which is physics and not phonology, and the Whisper decoder behind it
   is already multilingual. Adding a language is therefore a question of data, not of architecture.
   That is a reason to expect it to port, not evidence that it does. Every number on this page is
   single-speaker English, and no non-English signal has been recorded or decoded. Multilingual is the
@@ -382,7 +439,7 @@
   the back of the neck, the band and the arms in one plane and the electronics in two blocky blocks.
   It read as a rough concept and could not drape a three-dimensional head. <b>v2</b> kept the flat
   ring but redrew the housings as smooth teardrops with a flush button and a recessed USB-C slot,
-  which is where it started to look like a product rather than a sketch. <b>v3</b> left the plane
+  which is where it started to look like a product instead of a sketch. <b>v3</b> left the plane
   entirely: the pods moved behind the ears, the band took a curve that drapes low around the nape, and
   two flexible arms now rise forward along the jawline to carry the contacts, all in the same
   coordinate frame as the head scan, so the worn view seats with about a millimetre of skin stand-off
@@ -415,6 +472,7 @@ test_emg_main_td5.c    <span class="c">// the 40-feature time-domain frontend, t
 </pre>
 
   <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 1,973 commits in version control, 211 of them on the main line and the rest on the hardware and experiment branches. The design and reading came first, before any code existed.</p>
+  </div>
 </section>
 </div>
 

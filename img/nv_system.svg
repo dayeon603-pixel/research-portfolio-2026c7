@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1062 362" width="1062" height="362" class="arch" role="img">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b6d76"/></marker><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b9565b"/></marker></defs>
+<text x="18" y="17" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="600" fill="#15161a">The decoding path: facial muscle activity to text</text>
+<path d="M174,186 L218,186" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M390,186 L434,186" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M608,186 L630,186 L630,190 L652,190" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M834,190 L856,190 L856,192 L878,192" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<text x="856" y="184" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#3d4049">40 x T</text>
+<path d="M964,151 L964,135" stroke="#b9565b" stroke-width="1" fill="none" stroke-dasharray="4 3" marker-end="url(#ahd)"/>
+<path d="M964,233 L964,249" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<text x="970" y="236" text-anchor="start" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#3d4049">L1 loss</text>
+<path d="M878,293 L857,293 L857,293 L834,293" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<path d="M652,293 L631,293 L631,293 L608,293" stroke="#6b6d76" stroke-width="1" fill="none" marker-end="url(#ah)"/>
+<text x="630" y="287" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#3d4049">text CE</text>
+<rect x="18" y="154" width="152" height="64" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="94" y="182" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Facial sEMG</text>
+<text x="94" y="198" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">8 channels at 1000 Hz</text>
+<rect x="224" y="154" width="162" height="64" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="305" y="182" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Band-pass 20–450 Hz</text>
+<text x="305" y="198" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">Butterworth, order 4</text>
+<rect x="440" y="154" width="164" height="64" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="522" y="182" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Frame 40 ms, hop 10 ms</text>
+<text x="522" y="198" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">100 frames a second</text>
+<rect x="658" y="154" width="172" height="72" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="744" y="173" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">TD5 descriptors, per</text>
+<text x="744" y="187" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">channel</text>
+<text x="744" y="203" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">log_rms, log_mav, log_wl, zc,</text>
+<text x="744" y="215" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">ssc</text>
+<rect x="884" y="154" width="160" height="76" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="964" y="182" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Encoder</text>
+<text x="964" y="198" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">temporal convolutions +</text>
+<text x="964" y="210" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">channel self-attention</text>
+<rect x="884" y="260" width="160" height="66" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="964" y="283" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Predicted log-mel</text>
+<text x="964" y="299" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">80 bins, the shape Whisper</text>
+<text x="964" y="311" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">expects</text>
+<rect x="658" y="260" width="172" height="66" rx="2" fill="#eef2f7" stroke="#9fb2c9" stroke-width="1"/>
+<text x="744" y="289" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Whisper base.en decoder</text>
+<text x="744" y="305" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">fine-tuned full, not frozen</text>
+<rect x="440" y="260" width="164" height="66" rx="2" fill="#f6eee9" stroke="#c9a28f" stroke-width="1"/>
+<text x="522" y="289" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Text</text>
+<text x="522" y="305" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">open vocabulary</text>
+<rect x="884" y="48" width="160" height="76" rx="2" fill="#f7eced" stroke="#b9565b" stroke-width="1"/>
+<text x="964" y="63" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">Auxiliary HuBERT-unit</text>
+<text x="964" y="77" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="11.5" fill="#15161a">head</text>
+<text x="964" y="93" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">100 k-means clusters, layer</text>
+<text x="964" y="105" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">6 loss weight 0.5 moved WER</text>
+<text x="964" y="117" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">by 0.0005</text>
+<text x="18" y="348" font-family="ui-monospace,'SF Mono',Menlo,monospace" font-size="9.5" fill="#6b6d76">Framing and band limits read from FrameTDConfig; feature names from the TD5 tuple; model and loss weights from the run's own result file.</text>
+</svg>
