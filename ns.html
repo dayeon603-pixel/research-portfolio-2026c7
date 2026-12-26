@@ -216,6 +216,64 @@
     </figure>
   </div>
 
+  <h3 class="shead">The design candidate the five versions led to</h3>
+
+  <p>V5 fixed the last thing V4 could not do, and left five separate fixes sitting in five
+  separate models. F3N134 is the attempt to carry all of them at once: a scraper on each tread, a
+  tether plug, a protected block for the electronics, and a smaller gear hub. The point of drawing
+  it as one body is that a fix which passes alone can still collide with another fix, and only an
+  assembled model will say so. Mass and clash both pass here. The battery-time line passes only
+  after a later change, and the margin is thin. Nothing has been printed, ordered or built, and
+  the exported solid is marked not for print.</p>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/ns_f3n134_assembled.jpg" width="1600" height="1322" loading="lazy" alt="A rendered grey tracked module seen from above and to one side, with four treads, a hinged lid, and small parts coloured to mark what changed: orange scrapers, a yellow tether plug, a magenta protected block and teal gear hubs">
+      <figcaption>F3N134 assembled. The coloured parts are the ones that changed from V5, and
+      they are coloured so that a reader can see at a glance how little of the body had to move to
+      carry four fixes.
+      <a class="full" href="img/ns_f3n134_assembled.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/ns_f3n134_exploded.jpg" width="1200" height="1546" loading="lazy" alt="The same module exploded into a vertical stack: lid, tether plug, protected block, gear hubs, chassis, treads and scrapers, with the same colour key">
+      <figcaption>The same candidate exploded. The offsets are schematic and not a build order.
+      A CAD design candidate, rendered from the exported solid by
+      <code>scripts/mb134_render.py</code>; no module has been assembled.
+      <a class="full" href="img/ns_f3n134_exploded.jpg">Full size &#8599;</a></figcaption>
+    </figure>
+  </div>
+
+  <h3 class="shead">The result that sent the problem back to the hardware</h3>
+
+  <p>A swarm this dense makes heat, and the obvious answer is to throttle it in software. I ran
+  every throttle policy I could write against two requirements at once, keeping the sortie
+  successful and keeping the thermal limit, on a held-out set and on a replicate. None of them
+  passes both. The policies that keep the limit lose almost half the success, and the ones that
+  keep success sit at roughly 0.45 violations a sortie. An oracle allowed to see the future, which
+  is the best any policy could do, lands at 0.32 success with no violations, so there is no policy
+  hiding in the space I did not search. That is a negative result about software and a
+  requirement on hardware: the heat path has to change.</p>
+
+  <figure class="reveal widefig">
+    <img src="img/ns_thermal_frontier.jpg" width="2400" height="1050" loading="lazy" alt="Two scatter panels, main and replicate, plotting success against violations per sortie for six throttle policies plus an oracle ceiling, with a dashed violation limit and a dotted success floor; no point sits in the quadrant that satisfies both">
+    <figcaption>Success against thermal violations for every throttle policy, on the held-out set
+    and on a replicate. The dashed line is the violation limit and the dotted line the success
+    floor, so the acceptable region is the upper left, and it is empty in both panels. The cross
+    is the oracle ceiling. A simulation; nothing has been built or measured. Drawn by
+    <code>scripts/mb152_figs.py</code>.
+    <a class="full" href="img/ns_thermal_frontier.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <img src="img/ns_shield_tradeoff.jpg" width="2200" height="880" loading="lazy" alt="A chart comparing success and detachment rate with and without a stop rule, showing detachment falling from 0.094 to 0.027">
+    <figcaption>A stop rule cuts simulated detachment from 0.094 to 0.027. It does not come free:
+    the test that the success rate is no worse was refuted, so this is a trade and not an
+    improvement. Whether the trade is worth making depends on how often a module actually falls
+    once it loses hold, which I have not measured, so the rule stays a candidate rather than a
+    decision.
+    <a class="full" href="img/ns_shield_tradeoff.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
   <h3 class="shead">The hardware on the bench</h3>
 
   <p>Three hardware lines run alongside the simulations. Each is at a different stage, and the
@@ -588,12 +646,8 @@
     <a class="full" href="media/ns_leo.gif">Open full size &#8599;</a></figcaption>
   </figure>
 
-  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 1,032 commits in version control. The design and reading came first, before any code existed.</p>
 
-  <figure class="reveal">
-    <img src="img/plate_ns_shape.jpg" alt="Shuffled-command control, an engineering sheet from the NeuroSwarm work" loading="lazy">
-    <figcaption><b>Shuffled-command control.</b> Negative control.</figcaption>
-  </figure>
+  <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 1,032 commits in version control. The design and reading came first, before any code existed.</p>
 </section>
 </div>
 

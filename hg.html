@@ -290,6 +290,74 @@
     <a class="full" href="img/hg_pilot_board.jpg">Full size &#8599;</a></figcaption>
   </figure>
 
+  <h3 class="shead">The drawing set a builder would be handed</h3>
+  <p>A render shows what a thing looks like. It does not tell anyone how to build it, and it
+  cannot be checked. So the room exists as a set of A3 sheets at 1:40 with dimension chains,
+  hatched sections, a title block and a notes column, all generated from the same parameter file
+  the renders come from, which is why no two of them can disagree. Nothing here has been built,
+  and the structural numbers are a screening calculation that an engineer would have to verify
+  before anyone ordered steel.</p>
+
+  <figure class="reveal widefig">
+    <img src="img/hg_dwg_section.jpg" width="2400" height="1697" loading="lazy" alt="Sheet D03, a long section through the room at 1 to 40: the crate stack six layers high with its pitch dimensioned, the roof panel and photovoltaic plane above, the vestibule and control bay at one end, footings below, with an overall 8400 millimetre dimension chain and a title block">
+    <figcaption>Sheet D03, the long section. The crate stack is six layers at a 262&nbsp;mm pitch,
+    the aisle and machine bay are set out against an 8,400&nbsp;mm chain, and the notes column
+    carries the tolerance chain that puts the cassette base at +1830 on a 10&nbsp;mm shoe. Drawn by
+    <code>hub/cad/drawings.py</code> from <code>hub_params.json</code>, which is also what the 3D
+    views above are built from.
+    <a class="full" href="img/hg_dwg_section.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/hg_dwg_plan.jpg" width="2400" height="1697" loading="lazy" alt="Sheet D02, the room floor plan at 1 to 40, showing the two zones, the crate bays, the partition door and the vestibule">
+      <figcaption>D02, the floor plan: the two zones, the bays and the partition between
+      them.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/hg_dwg_cross.jpg" width="2400" height="1697" loading="lazy" alt="Sheet D04, a cross section through the west machine bay showing the cassette, the plenum and the wall build-up">
+      <figcaption>D04, the cross section through the machine bay, where the cassette and its
+      plenum sit.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="reveal">
+    <img src="img/hg_dwg_steel.jpg" width="2400" height="1697" loading="lazy" alt="Sheet D06, the steel frame and footings, with member sizes and pad footing dimensions from the structure screening">
+    <figcaption>D06, steel and footings. The member sizes come from a screening calculation in
+    <code>STRUCTURE_SCREENING.md</code>, and the sheet says so on its face, because a screening
+    value is not a design a builder may work to.
+    <a class="full" href="img/hg_dwg_steel.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <h3 class="shead">The electrical panel, drawn from its schedule</h3>
+  <p>No schematic sheet exists for any version of this machine. What exists instead is a netlist
+  that defines the circuit and a panel layout drawn from the device schedule, which is the pair a
+  panel builder actually works from. The AC and DC columns are separated by an earthed barrier,
+  every protective device carries its curve and rating, and the heat the panel makes is budgeted
+  on its own sheet so the enclosure can be sized for it.</p>
+
+  <figure class="reveal widefig">
+    <img src="img/hg_panel_front.jpg" width="2400" height="1697" loading="lazy" alt="Sheet E01, the panel front layout: an AC 230 volt column in pink and a DC column in blue separated by a red earthed barrier, each rail labelled with its fill percentage, beside a reference label column listing every breaker curve, fuse rating and relay coil">
+    <figcaption>E01, the panel front. Each rail is dimensioned and annotated with how full it is,
+    so a spare way is visible rather than assumed, and the reference column beside it names every
+    device: breaker curves, residual-current types, fuse classes and relay coil voltages. Drawn by
+    <code>hub/electrical/panel_layout.py</code> from the device schedule.
+    <a class="full" href="img/hg_panel_front.jpg">Full size &#8599;</a></figcaption>
+  </figure>
+
+  <div class="grid2">
+    <figure class="reveal">
+      <img src="img/hg_panel_terminals.jpg" width="2400" height="1697" loading="lazy" alt="Sheet E05, the terminal strip schedule, a table drawing listing every terminal, its wire and its destination">
+      <figcaption>E05, the terminal strip schedule, cross-checked against the controller netlist so
+      a terminal cannot exist in one and not the other.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <img src="img/hg_panel_schedule.jpg" width="2400" height="1697" loading="lazy" alt="Sheet E07, the device schedule and panel heat budget, a table drawing with a watt figure against each device">
+      <figcaption>E07, the device schedule with the heat budget. The watt figures are design
+      arithmetic on datasheet values; no panel has been built or measured.</figcaption>
+    </figure>
+  </div>
+
   <p class="tl"><b>The record.</b> Worked on from 2024 to 2026, 61 commits in version control. The design and reading came first, before any code existed.</p>
 
   <p style="margin-top:26px"><b>Where it goes next.</b> A memorandum of understanding for a field pilot
