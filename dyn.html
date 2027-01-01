@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>24 AI and human dynamics &middot; Dayeon Kang</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/confidential.css?v=4">
+</head>
+<body>
+<div class="pagetop"><div class="inner">
+  <a href="index.html#work">&larr; All work</a>
+  <span class="who">Dayeon Kang &middot; research portfolio</span>
+</div></div>
+
+<div class="phero"><div class="inner">
+  <p class="eyebrow">24 &middot; Research portfolio</p>
+  <h1>AI and human dynamics</h1>
+  <p class="ptag">When people keep the power to say no to automated systems, and how to ease the fear of AI without switching off the alarm.</p>
+  <span class="pstate ">Models proved and tested, papers in preparation</span>
+</div></div>
+
+<div class="aimband"><div class="inner">
+  <span class="lbl">What it is for</span>
+  <p><span class="k">Aim</span>To find the conditions under which a society keeps its say over institutions that machines increasingly run, and to find which messages make people less afraid of AI and also better off.</p>
+</div></div>
+
+<div class="wrap">
+<section class="proj" id="dyn">
+  <div class="wrap">
+    <div class="phead">
+      <div class="pnum" aria-hidden="true">24</div>
+      <div>
+        <h2><span class="vh">24 </span>AI and human dynamics</h2>
+        <p class="psub">Formal models, written proofs, and one preregistered test against market data</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <p>This began with a plain question: people are afraid that AI will replace them, so what should anyone
+      actually tell them? Answering it turned into a set of formal models. Each result is stated as a
+      proposition, proved in writing where a proof exists, and checked by code. Where only a numerical
+      result exists, the document says so. There are 36 propositions and more than 1,500 automated
+      checks. Most propositions went through an independent review pass, and those reviews corrected several
+      of my own claims. The corrections stay in the document beside the claim they fixed. The two newest
+      propositions have not been reviewed yet.</p>
+      <p><span class="lab">Three papers.</span> Paper A audits AI-text detectors on essays written between
+      2007 and 2012, which are certainly human, to measure how often detectors accuse a person who did
+      nothing. Its preregistration is drafted and not yet registered. Paper B studies the silent equilibrium,
+      where everyone hides AI use because everyone else does, together with a survey experiment on
+      interventions. Paper C is the dynamics model with preregistered predictions. All three are in
+      preparation.</p>
+      <p><span class="lab">Prior work.</span> The fear model builds on the extended parallel process model
+      (Witte, 1992). The refusal model builds on Granovetter&rsquo;s threshold model of collective behaviour
+      (1978). The capture models formalise the argument of Kulveit and colleagues (2025) that humans can lose
+      influence gradually as institutions automate. I found no formal model joining automation, institutional
+      responsiveness and lock-in. That search was not exhaustive.</p>
+    </div>
+
+    <p class="steps-title">Many hands</p>
+    <div class="col">
+      <p>An order carried out by people fails when enough of them refuse. If K is the capacity available over
+      what the order needs, and e is the share of the work machines already do, the share of people who must
+      refuse is (K&nbsp;&minus;&nbsp;1)&nbsp;/&nbsp;((1&nbsp;&minus;&nbsp;e)&nbsp;K). Once e reaches 1/K no
+      amount of refusal blocks anything. The dotted lines mark that point for each capacity. Later
+      propositions add refusers who tire and recruit, surveillance, a captor who buys machines on a budget,
+      and the public&rsquo;s reaction when purchases are disclosed or hidden.</p>
+    </div>
+    <figure class="reveal">
+      <div class="frame"><img src="img/dyn_cliff.jpg" width="1440" height="800" loading="lazy" alt="Line chart of the share of people who must refuse against the share of enforcement done by machines, for capacities 1.1, 1.25 and 1.5. Each curve rises slowly, then steeply, and reaches 1 at a dotted line where machines do one over K of the work"></div>
+      <figcaption>Proposition 12, closed form. Each curve rises slowly at first and then steeply, and it
+      reaches 1 (everyone must refuse) at its dotted line.
+      <a class="full" href="img/dyn_cliff.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p class="steps-title">Fear that points somewhere</p>
+    <div class="col">
+      <p>In the fear model people form a belief from the public story about a job. The story can overstate the
+      real risk or understate it. A person who notices the threat acts only if they believe acting helps,
+      and otherwise stays afraid and does nothing. I compared four messages: nothing, the accurate risk, a
+      concrete way to act (efficacy), and both. The accurate risk alone moves fear and nothing else: fear
+      falls where the story was inflated and rises where it was too quiet, and welfare stays where it was.
+      This is proved. Efficacy alone, in a hyped field, leads some people to act on an inflated danger and
+      end up worse off, 18.5&nbsp;percent of them on average across the hyped fields. With both, and with
+      the message reaching everyone, welfare reaches the highest value the model allows. That is also
+      proved.</p>
+    </div>
+    <figure class="reveal">
+      <div class="frame"><img src="img/dyn_fear.jpg" width="1920" height="720" loading="lazy" alt="Two bar charts of mean fear and mean welfare loss for four messages, in hyped fields and in underrated fields"></div>
+      <figcaption>Proposition 35, field means over a grid of 441 fields, illustrative parameters. Lower is
+      better for both bars. In the underrated panel the accurate risk alone raises fear from 0.24 to 0.65 and
+      leaves the welfare loss at 0.68.
+      <a class="full" href="img/dyn_fear.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p class="steps-title">Which safety net</p>
+    <div class="col">
+      <p>A safety net that pays whatever people do makes them calmer because it makes the danger smaller for
+      them, and then fewer of them notice it. If the net also pays the same share of the cost of retraining
+      or moving, nobody&rsquo;s choice changes. The people who act still pick the right move, which I proved.
+      Only the unconditional part changes who notices, so no design gives back the lost attention. When
+      everyone already has the accurate risk and believes they can act, no net design raises welfare in any
+      field, which is also proved. A net paid only to people who retrain can buy retraining that is not worth
+      its cost.</p>
+    </div>
+    <figure class="reveal">
+      <div class="frame"><img src="img/dyn_nets.jpg" width="1440" height="840" loading="lazy" alt="Scatter of mean welfare against mean fear for six safety-net designs with everyone informed. No net sits highest on welfare; a net plus equal pay for acting sits lowest on fear"></div>
+      <figcaption>Proposition 36, everyone informed, all 441 fields. Up is better welfare and left is less
+      fear. Every design sits below &ldquo;no net&rdquo;: each one trades welfare for calm.
+      <a class="full" href="img/dyn_nets.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <p class="steps-title">Tested against data</p>
+    <div class="col">
+      <p>One channel of the model predicts that when AI tools flood a market with new work, attention per new
+      work falls. I tested this on Steam, where releases rose from 1,684 to 6,190 a quarter between 2019 and
+      2025. The analysis plan and code were committed before the data were collected. I sampled 4,760 games
+      and ran four preregistered tests, and none supported the prediction. Recent cohorts leaned the predicted
+      way, so I wrote a second plan and tested it on 21,600 games not sampled before. It did not replicate.
+      Most of the recent slope followed the calendar month, and supply explained little of it. Both results are reported
+      as nulls.</p>
+    </div>
+    <figure class="reveal">
+      <div class="frame"><img src="img/dyn_h7.jpg" width="1920" height="680" loading="lazy" alt="Two line charts by quarter from 2019 to 2025: Steam releases rising from about 1,700 to about 6,200, and the share of sampled games with five or fewer reviews in 90 days staying between about 0.4 and 0.5 with a 95 percent interval band"></div>
+      <figcaption>H7, 170 sampled games a quarter, 95&nbsp;percent bootstrap intervals. Supply nearly quadrupled
+      while the share of games that almost nobody reviewed stayed inside its band.
+      <a class="full" href="img/dyn_h7.jpg">Open full size &#8599;</a></figcaption>
+    </figure>
+
+    <div class="col"><p style="margin-top:28px"><span class="lab">Discipline.</span> Every figure on this page is
+    produced by one script from the model code and the committed result files. No number in the charts is
+    typed by hand. The model parameters are illustrative, so the propositions say what can happen and why.
+    They do not forecast any real country or job.</p></div>
+  </div>
+  <p class="tl"><b>The record.</b> Worked on from November 2026. Proofs, code and tests are kept together, and
+  the Steam plans and code were committed before the data were collected.</p>
+</section>
+</div>
+
+<nav class="pagenav" aria-label="Other projects">
+  <a href="synaptic.html">&larr; 23 SYNAPTIC</a>
+</nav>
+<footer class="legal">
+  <div class="wrap">
+    <p class="legal__notice"><strong>Confidential.</strong> This portfolio includes unpublished work, and every figure,
+    drawing, specification and screenshot in it is shared in confidence for the review of a single
+    application. Several items are the subject of provisional patent specifications that are
+    in preparation, and none is granted or issued. Please do not circulate,
+    reproduce or post any part of it.</p>
+    <p class="legal__biz"><strong>Arbiter</strong> is a business registered in the Republic of Korea.
+    상호 아비터 (Arbiter) &middot; 대표 강다연 &middot; 사업자등록번호 414-01-72904 &middot;
+    경기도 용인시 처인구 삼가로58번길 17-12, 사무실동 1층 (삼가동) &middot; 이메일 dayeon603@gmail.com</p>
+    <p class="legal__bar">&copy; 2026 Dayeon Kang. All rights reserved.</p>
+  </div>
+</footer>
+<script src="js/confidential.js?v=4" defer></script>
+</body>
+</html>
