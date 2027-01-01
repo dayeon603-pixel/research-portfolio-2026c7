@@ -257,6 +257,17 @@
     <a class="full" href="img/hg_pilot_board.jpg">Full size &#8599;</a></figcaption>
   </figure>
 
+  <p><span class="lab">The firmware that board would run.</span> The controller's code is written and has
+  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,601 tests
+  and about 1.1 million checks drive the real control loop against simulated sensors, including whole fault
+  scenarios such as a bay fire, a welded contactor and a modem that stays dead for days. A failure-mode review
+  of the design finds what those tests miss. Two things it found and I fixed in January 2027: a power cut in the
+  moment between saving a farmer's crate count and writing the deposit record lost the count, so the count is
+  now saved first and recovered at the next start, and a test cuts the power at each write in turn; and an
+  operator who answered an alarm text with ACK and then did nothing silenced it for good, so a standing alarm
+  now comes back four hours after the ACK (an assumed interval), with a new code and to the next person on the
+  list.</p>
+
   <h3 class="shead">The drawing set a builder would be handed</h3>
   <p>A render shows what a thing looks like. It does not tell anyone how to build it, and it
   cannot be checked. So the room exists as a set of A3 sheets at 1:40 with dimension chains,
