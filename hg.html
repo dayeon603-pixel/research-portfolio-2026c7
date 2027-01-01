@@ -258,7 +258,7 @@
   </figure>
 
   <p><span class="lab">The firmware that board would run.</span> The controller's code is written and has
-  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,601 tests
+  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,621 tests
   and about 1.1 million checks drive the real control loop against simulated sensors, including whole fault
   scenarios such as a bay fire, a welded contactor and a modem that stays dead for days. A failure-mode review
   of the design finds what those tests miss. Two things it found and I fixed in January 2027: a power cut in the
@@ -269,7 +269,10 @@
   list. The same review moved two paper habits into the system. The weekly and monthly maintenance rounds are now
   ticked off in the operator app with a photo, and the ledger flags a round that is overdue. And reading the CO2
   sensor's datasheet, instead of recalling it, showed that its peak current is above what the room board's
-  regulator can supply, so the sensor gets its own supply before anything is ordered.</p>
+  regulator can supply, so the sensor gets its own supply before anything is ordered. The solar side
+  gained a check too: with three panel strings feeding one charger, a blown string fuse used to go unnoticed, so the
+  firmware now compares the best solar output of the last week with the month before, counting only the minutes
+  when the battery was still taking charge, and warns when a third of the array seems to be missing.</p>
 
   <h3 class="shead">The drawing set a builder would be handed</h3>
   <p>A render shows what a thing looks like. It does not tell anyone how to build it, and it
