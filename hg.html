@@ -258,7 +258,7 @@
   </figure>
 
   <p><span class="lab">The firmware that board would run.</span> The controller's code is written and has
-  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,625 tests
+  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,632 tests
   and about 1.1 million checks drive the real control loop against simulated sensors, including whole fault
   scenarios such as a bay fire, a welded contactor and a modem that stays dead for days. A failure-mode review
   of the design finds what those tests miss. Two things it found and I fixed in January 2027: a power cut in the
@@ -276,7 +276,12 @@
   maintenance rounds now include the half-yearly and yearly checks, with the earth test twice a year so one
   reading falls at the end of the dry season, when the ground is driest. And checking the temperature probe's
   datasheet showed the firmware read each bit right at the edge of the allowed time, so it now reads with
-  margin to spare.</p>
+  margin to spare. The humidifier's water tank is a place where bacteria grow in still, warm water, and until now
+  only a monthly swab would have found it. The Hub now tracks how long the tank has held water without once running
+  empty, and asks for it to be emptied and dried after four days (an assumed limit, one day past what the tank is
+  filled for). The same pass gave the tank and drip-tray floats and the five cold-store box doors a reader on the
+  room boards, so a door left open warns after two minutes, with a loading mode that mutes only the door warnings,
+  for at most an hour.</p>
 
   <h3 class="shead">The drawing set a builder would be handed</h3>
   <p>A render shows what a thing looks like. It does not tell anyone how to build it, and it
