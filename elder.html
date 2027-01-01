@@ -200,7 +200,39 @@
     <a class="full" href="img/gn_overview.jpg">Open full size &#8599;</a></figcaption>
   </figure>
 
-  <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> The working repository is not under version control, and the public mirror carries 3 commits. The test suite passes 908 and skips 1.</p>
+  <p><span class="lab">After the finalist round.</span> The agent answers one question. The
+  project then grew into the console a city officer would open every morning: council data requests
+  answered item by item from the city's open data, with a source and a date on every number;
+  complaint replies and official letters drafted for review; a monthly status report; a hand-over
+  document for the next person in the post; a team view; and a wall display for a control room.
+  Every draft stays marked as a draft that has not been sent, and an internal review step sits
+  between writing it and releasing it.</p>
+
+  <p><span class="lab">What it is tested against.</span> Each route of the server is called as
+  every role and checked against a table of who may use it, and a route nobody has classified fails
+  the suite. Sign-in tokens can be revoked one at a time and expire after a fixed session length,
+  administrators can be made to use a second factor, and signing out in one browser tab now signs
+  the same person out of every other tab. The production page runs under a content security policy
+  with no inline script or style, and a browser test serves that exact policy to eighteen screens
+  and fails on any violation. Spreadsheet exports are guarded against formula injection, and the
+  Word and Hangul documents stay well formed whatever text is pasted into them.</p>
+
+  <p><span class="lab">On the screen.</span> Every page is checked at 320 pixels wide and with enlarged text, the main screens also in Windows
+  high-contrast mode and by keyboard alone, and the text fields with Korean input. A tab left open
+  for 432 screen changes never gains page elements or listeners, and its memory levels off after the
+  first few minutes. The first load of the main screen drops from 3.5&nbsp;MB to about 1&nbsp;MB now
+  that an unused font no longer loads and the server is set to compress.</p>
+
+  <figure class="reveal">
+    <img src="img/elder_console_wall.jpg" width="1600" height="900" loading="lazy" alt="A dark control-room display in Korean: six tiles across the top counting overdue, due this week, awaiting review, returned, approved and all records, then a district map of the share of residents aged 65 and over, a list of this week's reply deadlines, and two side panels">
+    <figcaption>The wall display on a 2,560-pixel control-room screen. Below 1,800 pixels it keeps the
+    console's normal width; on a wall it spreads the six counts, the map and the deadline list across
+    one screen. The records counted here are the sample records the test suite supplies, not city
+    records, and the interface is in Korean because its users are.
+    <a class="full" href="img/elder_console_wall.jpg">Open full size &#8599;</a></figcaption>
+  </figure>
+
+  <p class="tl" style="font:400 13.5px/1.6 var(--sans); color:var(--mute); border-left:2px solid var(--rule); padding-left:13px; margin:30px 0 0"><b>The record.</b> The working repository has been under version control since 1 January 2027, and the public mirror carries 3 commits. The server's test suite passes 3,544 and skips 4; the console's screen tests pass 1,730; the browser checks pass 101 tests of the console and 402 page-layout checks, signed out and signed in.</p>
 </section>
 </div>
 
