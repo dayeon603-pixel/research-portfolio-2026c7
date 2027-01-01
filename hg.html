@@ -258,7 +258,7 @@
   </figure>
 
   <p><span class="lab">The firmware that board would run.</span> The controller's code is written and has
-  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,632 tests
+  never run on a board, because the board has not been made. It is tested on a laptop instead: 1,645 tests
   and about 1.1 million checks drive the real control loop against simulated sensors, including whole fault
   scenarios such as a bay fire, a welded contactor and a modem that stays dead for days. A failure-mode review
   of the design finds what those tests miss. Two things it found and I fixed in January 2027: a power cut in the
@@ -281,7 +281,10 @@
   empty, and asks for it to be emptied and dried after four days (an assumed limit, one day past what the tank is
   filled for). The same pass gave the tank and drip-tray floats and the five cold-store box doors a reader on the
   room boards, so a door left open warns after two minutes, with a loading mode that mutes only the door warnings,
-  for at most an hour.</p>
+  for at most an hour. The alarm texts depend on a prepaid SIM, and a SIM that runs out of credit stops sending with
+  no warning. The Hub now asks the network for its balance once a week and warns before it runs out. Operators word
+  that answer differently, so nothing is guessed: at commissioning the engineer copies the words that come right
+  before the amount, and the Hub reads the number after them.</p>
 
   <h3 class="shead">The drawing set a builder would be handed</h3>
   <p>A render shows what a thing looks like. It does not tell anyone how to build it, and it
